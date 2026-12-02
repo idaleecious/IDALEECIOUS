@@ -1,0 +1,2289 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title id="pageTitle">IDALEECIOS - Tempahan Kek Online</title>
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        bakery: {
+                            50: '#fffaf5',
+                            100: '#fef3e7',
+                            200: '#fce4cd',
+                            300: '#f8ccaa',
+                            400: '#f2a97b',
+                            500: '#ea7f48',
+                            600: '#dc6129',
+                            700: '#b7471d',
+                            800: '#923a1c',
+                            900: '#76321b',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Plus Jakarta Sans', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif']
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FFF8F0;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: #4A3E3D;
+        }
+        .serif {
+            font-family: 'Playfair Display', serif;
+        }
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #fef3e7;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #f8ccaa;
+            border-radius: 9999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #ea7f48;
+        }
+        .glass-header {
+            background: rgba(255, 248, 240, 0.95);
+            backdrop-filter: blur(12px);
+        }
+        @media print {
+            body * {
+                visibility: hidden;
+            }
+            #receiptModalContent, #receiptModalContent * {
+                visibility: visible;
+            }
+            #receiptModalContent {
+                position: absolute;
+                left: 0;
+                top: 0;
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between selection:bg-bakery-300 selection:text-bakery-900">
+
+    <!-- APP CONTAINER -->
+    <div id="app" class="relative min-h-screen flex flex-col">
+
+        <!-- HEADER & BRANDING -->
+        <header class="sticky top-0 z-40 glass-header border-b border-bakery-200/80 shadow-sm transition-all duration-300">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3.5 flex items-center justify-between gap-4">
+                
+                <!-- Shop Profile Branding -->
+                <div class="flex items-center gap-3 cursor-pointer" onclick="window.scrollTo({top: 0, behavior: 'smooth'})">
+                    <img id="shopLogoImg" src="" alt="Logo Kedai" 
+                         class="w-12 h-12 sm:w-14 sm:h-14 rounded-full object-cover ring-2 ring-bakery-400 shadow-md transform hover:scale-105 transition"
+                         onerror="this.src='https://placehold.co/150x150/f8ccaa/76321b?text=IDALEECIOS'">
+                    <div>
+                        <h1 id="shopNameText" class="text-xl sm:text-2xl font-bold text-bakery-900 serif tracking-tight leading-tight">IDALEECIOS</h1>
+                        <p id="shopTaglineText" class="text-xs sm:text-sm text-bakery-700 font-medium opacity-90">Kek Buatan Tangan & Pencuci Mulut Premium</p>
+                    </div>
+                </div>
+
+                <!-- Right Actions: Cart Icon -->
+                <div class="flex items-center gap-2 sm:gap-4">
+                    <button onclick="toggleCartDrawer(true)" class="relative p-2.5 sm:px-4 sm:py-2.5 bg-gradient-to-r from-bakery-500 to-bakery-600 hover:from-bakery-600 hover:to-bakery-700 text-white rounded-full sm:rounded-xl shadow-md hover:shadow-lg transition flex items-center gap-2 group">
+                        <i class="fa-solid font-bold fa-basket-shopping text-lg group-hover:scale-110 transition"></i>
+                        <span class="hidden sm:inline font-semibold text-sm">Troli Tempahan</span>
+                        <span id="cartBadge" class="bg-white text-bakery-800 text-xs font-extrabold px-2 py-0.5 rounded-full shadow-inner">0</span>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN CONTENT AREA -->
+        <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-6">
+
+            <!-- EDITABLE BRANDING HERO BANNER -->
+            <div id="noticeBanner" class="mb-8 p-6 sm:p-8 md:pl-12 rounded-3xl bg-gradient-to-r from-bakery-200 via-bakery-100 to-bakery-200 border border-bakery-300/80 shadow-md relative overflow-hidden">
+                <div class="relative z-10 space-y-2 max-w-3xl">
+                    <div class="inline-block">
+                        <span id="bannerBadgeText" class="bg-bakery-600 text-white text-[11px] font-extrabold uppercase px-3 py-1 rounded-full shadow-sm tracking-wide">
+                            ✨ 100% Homebaked & Premium Quality
+                        </span>
+                    </div>
+                    <h2 id="bannerTitleText" class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-bakery-900 serif tracking-tight">
+                        IDALEECIOS BAKERY
+                    </h2>
+                    <p id="bannerDescText" class="text-xs sm:text-sm text-bakery-800 leading-relaxed font-medium">
+                        Selamat datang ke kedai kek rasmi kami! Setiap tempahan dibuat segar mengikut pilihan anda. Sila buat tempahan awal sekurang-kurangnya 2 hari sebelum tarikh majlis/pengambilan.
+                    </p>
+                </div>
+                <div class="absolute -right-6 -bottom-6 text-bakery-300/40 text-9xl pointer-events-none">
+                    <i class="fa-solid fa-cake-candles"></i>
+                </div>
+            </div>
+
+            <!-- SEARCH & CATEGORY FILTER BAR -->
+            <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-8">
+                <!-- Category Scrollable Pills -->
+                <div id="categoryContainer" class="flex items-center gap-2 overflow-x-auto pb-2 md:pb-0 scrollbar-none">
+                    <!-- Dynamic Categories will load here -->
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative min-w-[260px] md:w-72">
+                    <input type="text" id="searchInput" oninput="renderProducts()" placeholder="Cari kek atau pencuci mulut..." 
+                           class="w-full pl-10 pr-4 py-2.5 rounded-xl border border-bakery-300 bg-white/90 focus:outline-none focus:ring-2 focus:ring-bakery-500 text-sm placeholder-bakery-400 shadow-sm transition">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-3.5 text-bakery-400 text-sm"></i>
+                </div>
+            </div>
+
+            <!-- PRODUCTS GRID -->
+            <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Products dynamically rendered here -->
+            </div>
+
+            <!-- EMPTY SEARCH / NO PRODUCTS -->
+            <div id="emptyState" class="hidden text-center py-16">
+                <i class="fa-solid fa-cake-candles text-6xl text-bakery-300 mb-4 animate-bounce"></i>
+                <h3 class="text-xl font-bold text-bakery-900 mb-1">Tiada Kek Dijumpai</h3>
+                <p class="text-bakery-700 text-sm">Cuba tukar kata kunci carian atau pilih kategori jualan yang lain.</p>
+            </div>
+        </main>
+
+        <!-- FOOTER -->
+        <footer class="bg-bakery-900 text-bakery-100 border-t border-bakery-800 mt-12 py-10 px-4 sm:px-6 lg:px-8 relative">
+            <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Branding info -->
+                <div>
+                    <h2 id="footerShopName" class="text-2xl font-bold serif text-bakery-200 mb-2">IDALEECIOS</h2>
+                    <p id="footerShopDesc" class="text-xs text-bakery-300 leading-relaxed max-w-sm">
+                        Kami menyediakan pelbagai kek tempahan khas, kek hari jadi, dan pencuci mulut segar setiap hari menggunakan bahan halal premium.
+                    </p>
+                </div>
+
+                <!-- Contact & Socials -->
+                <div class="space-y-3">
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-bakery-300">Hubungi & Ikuti Kami</h3>
+                    <div class="flex items-center gap-3 text-sm">
+                        <i class="fa-brands fa-instagram text-bakery-400 text-lg w-5"></i>
+                        <a id="footerIgLink" href="#" target="_blank" class="hover:underline text-bakery-100">@idaleecios</a>
+                    </div>
+                    <div class="flex items-center gap-3 text-sm">
+                        <i class="fa-brands fa-whatsapp text-emerald-400 text-lg w-5"></i>
+                        <span id="footerPhoneText" class="text-bakery-100">60123456789</span>
+                    </div>
+                    <div class="flex items-center gap-3 text-sm">
+                        <i class="fa-solid fa-location-dot text-bakery-400 text-lg w-5"></i>
+                        <span id="footerAddressText" class="text-bakery-200">No. 12, Jalan Bakeri 1, Taman Manisan, KL</span>
+                    </div>
+                </div>
+
+                <!-- Operating Hours -->
+                <div>
+                    <h3 class="text-sm font-bold uppercase tracking-wider text-bakery-300 mb-3">Waktu Operasi Kedai</h3>
+                    <p id="footerHoursText" class="text-xs text-bakery-200 leading-relaxed">
+                        Isnin - Sabtu: 9:00 AM - 7:00 PM<br>
+                        Ahad & Cuti Umum: 10:00 AM - 4:00 PM
+                    </p>
+                </div>
+            </div>
+
+            <!-- Bottom Copyright & Hidden Seller Logins -->
+            <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-bakery-800/60 flex items-center justify-between text-xs text-bakery-400">
+                <p>&copy; <span id="currentYear"></span> <span id="footerCopyrightName">IDALEECIOS</span>. Hak Cipta Dipelihara.</p>
+                
+                <!-- Secret Seller Access Icons -->
+                <div class="flex items-center gap-3">
+                    <button onclick="openAdminModal('orders')" title="Seller Monitor Dashboard" class="opacity-60 hover:opacity-100 hover:scale-125 transition text-base p-1 text-bakery-300">
+                        📺
+                    </button>
+                    <button onclick="openAdminModal('settings')" title="Akses Seller / Admin" class="opacity-50 hover:opacity-100 hover:scale-125 transition text-sm p-1 text-bakery-400">
+                        🔒
+                    </button>
+                </div>
+            </div>
+        </footer>
+
+        <!-- CART DRAWER / BUCKET -->
+        <div id="cartDrawer" class="fixed inset-0 z-50 overflow-hidden pointer-events-none transition-all duration-300">
+            <div id="cartOverlay" onclick="toggleCartDrawer(false)" class="absolute inset-0 bg-black/40 opacity-0 transition-opacity pointer-events-none"></div>
+
+            <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
+                <div id="cartPanel" class="w-screen max-w-md bg-bakery-50 shadow-2xl flex flex-col transform translate-x-full transition-transform pointer-events-auto">
+                    <!-- Cart Header -->
+                    <div class="p-4 sm:p-6 bg-bakery-100 border-b border-bakery-200 flex items-center justify-between">
+                        <div class="flex items-center gap-2">
+                            <i class="fa-solid fa-basket-shopping text-bakery-600 text-xl"></i>
+                            <h2 class="text-lg font-bold text-bakery-900 serif">Troli Tempahan Anda</h2>
+                        </div>
+                        <button onclick="toggleCartDrawer(false)" class="p-2 text-bakery-600 hover:text-bakery-900 rounded-lg hover:bg-bakery-200/50 transition">
+                            <i class="fa-solid fa-xmark text-xl"></i>
+                        </button>
+                    </div>
+
+                    <!-- Cart Item List -->
+                    <div id="cartItemsList" class="flex-1 overflow-y-auto p-4 sm:p-6 space-y-4"></div>
+
+                    <!-- Cart Footer / Total & Checkout -->
+                    <div class="p-4 sm:p-6 bg-white border-t border-bakery-200 space-y-4">
+                        <div class="flex justify-between items-center font-bold text-lg text-bakery-900">
+                            <span>Jumlah Keseluruhan:</span>
+                            <span id="cartTotalPrice" class="text-bakery-700">RM 0.00</span>
+                        </div>
+                        <button onclick="proceedToCheckout()" id="btnCheckout" class="w-full py-3.5 bg-bakery-600 hover:bg-bakery-700 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2 text-center disabled:opacity-50 disabled:cursor-not-allowed">
+                            <span>Isi Maklumat Penerima</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- CUSTOM CAKE ORDER MODAL (DENGAN UPLOAD GAMBAR DESIGN) -->
+        <div id="customOrderModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 hidden backdrop-blur-sm">
+            <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl animate-fade-in">
+                <div class="p-5 bg-gradient-to-r from-bakery-600 to-bakery-700 text-white flex justify-between items-center">
+                    <h3 class="font-bold text-lg flex items-center gap-2">
+                        <i class="fa-solid fa-wand-magic-sparkles"></i>
+                        <span>Kustom Kek Anda</span>
+                    </h3>
+                    <button onclick="closeCustomOrderModal()" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+                </div>
+                
+                <form id="customOrderForm" onsubmit="confirmAddCustomProduct(event)" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+                    <input type="hidden" id="customProductId">
+                    
+                    <div class="flex items-center gap-3 bg-bakery-50 p-3 rounded-xl border border-bakery-200">
+                        <img id="customProductImg" src="" class="w-14 h-14 rounded-lg object-cover">
+                        <div>
+                            <h4 id="customProductName" class="font-bold text-bakery-900 text-sm"></h4>
+                            <p id="customProductPrice" class="text-xs text-bakery-700 font-semibold"></p>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-bakery-800 uppercase tracking-wider mb-1">Tulisan Atas Kek (Custom Text)</label>
+                        <input type="text" id="customText" placeholder="Cth: Selamat Hari Lahir Amira (21st)" 
+                               class="w-full px-3.5 py-2 rounded-xl border border-bakery-300 focus:ring-2 focus:ring-bakery-500 text-sm">
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-bakery-800 uppercase tracking-wider mb-1">Pilihan Warna Tema / Kek</label>
+                        <input type="text" id="customColor" placeholder="Cth: Soft Pink & Cream Gold" 
+                               class="w-full px-3.5 py-2 rounded-xl border border-bakery-300 focus:ring-2 focus:ring-bakery-500 text-sm">
+                    </div>
+
+                    <!-- UPLOAD DESIGN / LAKARAN DARI CUSTOMER -->
+                    <div>
+                        <label class="block text-xs font-bold text-bakery-800 uppercase tracking-wider mb-1">
+                            Muat Naik Gambar Design / Lakaran Contoh
+                        </label>
+                        <input type="file" id="customDesignFileInput" accept="image/*" onchange="handleCustomDesignUpload(event)"
+                               class="w-full text-xs text-bakery-800 file:mr-3 file:py-2 file:px-3 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-amber-600 file:text-white hover:file:bg-amber-700 cursor-pointer">
+                        <p class="text-[11px] text-amber-800 mt-1 font-semibold italic">* Letakkan design atau lakaran contoh (tidak wajib)</p>
+                        
+                        <div id="customDesignPreviewContainer" class="hidden mt-2 flex items-center gap-2 bg-amber-50 p-2 rounded-xl border border-amber-200">
+                            <img id="customDesignPreviewImg" src="" class="w-12 h-12 object-cover rounded-lg border">
+                            <span class="text-xs text-emerald-700 font-bold"><i class="fa-solid fa-check-circle"></i> Gambar lakaran dimuat naik!</span>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-bakery-800 uppercase tracking-wider mb-1">Permintaan Reka Bentuk / Hiasan Extra</label>
+                        <textarea id="customNotes" rows="3" placeholder="Nyatakan hiasan tambahan, lilin angka, atau alergi khas..." 
+                                  class="w-full px-3.5 py-2 rounded-xl border border-bakery-300 focus:ring-2 focus:ring-bakery-500 text-sm"></textarea>
+                    </div>
+
+                    <div class="pt-2 flex justify-end gap-3">
+                        <button type="button" onclick="closeCustomOrderModal()" class="px-4 py-2 text-sm text-bakery-700 hover:bg-bakery-100 rounded-xl">Batal</button>
+                        <button type="submit" class="px-5 py-2 bg-bakery-600 hover:bg-bakery-700 text-white text-sm font-bold rounded-xl shadow">
+                            Tambah ke Troli
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- CHECKOUT MODAL -->
+        <div id="checkoutModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 hidden backdrop-blur-sm">
+            <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl my-6 flex flex-col max-h-[90vh]">
+                <!-- Modal Header -->
+                <div class="p-5 bg-gradient-to-r from-bakery-700 to-bakery-900 text-white flex justify-between items-center">
+                    <div>
+                        <h3 class="font-bold text-lg serif">Butiran Tempahan & Penghantaran</h3>
+                        <p class="text-xs text-bakery-200">Sila lengkapkan maklumat berikut sebelum mengesahkan order</p>
+                    </div>
+                    <button onclick="closeCheckoutModal()" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+                </div>
+
+                <!-- Form Content -->
+                <form id="checkoutForm" onsubmit="handleCheckoutFormSubmit(event)" class="p-6 overflow-y-auto space-y-4">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Nama Penerima / Pelanggan *</label>
+                            <input type="text" id="custName" required placeholder="Ahmad Razak" 
+                                   class="w-full px-3.5 py-2 rounded-xl border border-bakery-300 focus:ring-2 focus:ring-bakery-500 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Nombor Telefon (WhatsApp) *</label>
+                            <input type="tel" id="custPhone" required placeholder="0123456789" 
+                                   class="w-full px-3.5 py-2 rounded-xl border border-bakery-300 focus:ring-2 focus:ring-bakery-500 text-sm">
+                        </div>
+                    </div>
+
+                    <!-- Pickup / Delivery Option -->
+                    <div>
+                        <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Kaedah Ambil / Penghantaran *</label>
+                        <select id="custDeliveryType" onchange="toggleAddressField()" class="w-full px-3.5 py-2 rounded-xl border border-bakery-300 focus:ring-2 focus:ring-bakery-500 text-sm bg-white">
+                            <option value="Self Pickup">Self Pickup (Ambil Sendiri di Kedai)</option>
+                            <option value="Delivery">Penghantaran Runner / Delivery</option>
+                        </select>
+                    </div>
+
+                    <div id="addressContainer" class="hidden">
+                        <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Alamat Penuh Penghantaran *</label>
+                        <textarea id="custAddress" rows="2" placeholder="No. Rumah, Jalan, Taman, Bandar & Poskod..." 
+                                  class="w-full px-3.5 py-2 rounded-xl border border-bakery-300 focus:ring-2 focus:ring-bakery-500 text-sm"></textarea>
+                    </div>
+
+                    <!-- Date Selection -->
+                    <div>
+                        <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">
+                            Tarikh Ambil / Penghantaran *
+                            <span class="text-bakery-600 font-normal normal-case block sm:inline text-[11px]">(Min <span id="minDaysNoticeLabel">2</span> hari notis diperlukan)</span>
+                        </label>
+                        <input type="date" id="custDate" required 
+                               class="w-full px-3.5 py-2 rounded-xl border border-bakery-300 focus:ring-2 focus:ring-bakery-500 text-sm bg-white">
+                    </div>
+
+                    <!-- Payment Method Selector -->
+                    <div>
+                        <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Kaedah Pembayaran Pilihan *</label>
+                        <div class="grid grid-cols-2 gap-3">
+                            <label class="flex items-center gap-2 border border-bakery-300 p-3 rounded-xl cursor-pointer hover:bg-bakery-50 has-[:checked]:border-bakery-600 has-[:checked]:bg-bakery-100">
+                                <input type="radio" name="paymentMethod" value="QR Code / Bank Transfer" checked onchange="togglePaymentQRSection()" class="text-bakery-600 focus:ring-bakery-500">
+                                <span class="text-xs font-bold text-bakery-900">QR Code / Transfer</span>
+                            </label>
+                            <label class="flex items-center gap-2 border border-bakery-300 p-3 rounded-xl cursor-pointer hover:bg-bakery-50 has-[:checked]:border-bakery-600 has-[:checked]:bg-bakery-100">
+                                <input type="radio" name="paymentMethod" value="Tunai / Cash" onchange="togglePaymentQRSection()" class="text-bakery-600 focus:ring-bakery-500">
+                                <span class="text-xs font-bold text-bakery-900">Tunai (Cash)</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic QR Section & Receipt Upload -->
+                    <div id="qrPaymentSection" class="bg-amber-50 border border-amber-200 rounded-xl p-4 space-y-3">
+                        <div class="text-center">
+                            <p class="text-xs font-bold text-amber-900 mb-2">Imbas QR Code Kedai Untuk Bayaran:</p>
+                            <div class="flex justify-center">
+                                <img id="checkoutQrImg" src="" class="w-44 h-44 object-contain border-2 border-white rounded-xl shadow-md bg-white" onerror="this.src='https://placehold.co/200x200/f8ccaa/76321b?text=Sila+Upload+QR+Kedai'">
+                            </div>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs font-bold text-amber-900 uppercase mb-1">
+                                Muat Naik Resit Bayaran * <span class="text-rose-600 text-[10px] lowercase">(Wajib jika pilih QR)</span>
+                            </label>
+                            <input type="file" id="receiptUploadInput" accept="image/*" onchange="handleReceiptFileSelect(event)"
+                                   class="w-full text-xs text-bakery-800 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-amber-600 file:text-white hover:file:bg-amber-700 cursor-pointer">
+                            <div id="receiptPreviewContainer" class="hidden mt-2 flex items-center gap-2">
+                                <img id="receiptPreviewImg" src="" class="w-12 h-12 object-cover rounded border">
+                                <span class="text-xs text-emerald-700 font-bold"><i class="fa-solid fa-circle-check"></i> Resit dimuat naik!</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Order Summary Box -->
+                    <div class="bg-bakery-50 p-4 rounded-xl border border-bakery-200">
+                        <h4 class="text-xs font-bold uppercase text-bakery-800 mb-2">Ringkasan Tempahan:</h4>
+                        <div id="checkoutSummaryItems" class="text-xs text-bakery-900 space-y-1 mb-2"></div>
+                        <div class="border-t border-bakery-200 pt-2 flex justify-between font-bold text-sm text-bakery-900">
+                            <span>Jumlah Bayaran:</span>
+                            <span id="checkoutSummaryTotal" class="text-bakery-700">RM 0.00</span>
+                        </div>
+                    </div>
+
+                    <!-- Confirm Order Submit Button -->
+                    <div class="pt-2">
+                        <button type="submit" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2 text-base">
+                            <i class="fa-solid fa-circle-check"></i>
+                            <span>Sahkan & Semak Tempahan</span>
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- WHATSAPP FINAL STEP CONFIRMATION MODAL -->
+        <div id="waConfirmModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 hidden backdrop-blur-sm">
+            <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-5 text-center shadow-2xl border border-bakery-200">
+                <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl shadow-inner">
+                    <i class="fa-brands fa-whatsapp animate-bounce"></i>
+                </div>
+                <div>
+                    <h3 class="font-bold text-lg text-bakery-900">Langkah Terakhir: Hantar Ke WhatsApp</h3>
+                    <p class="text-xs text-bakery-700 mt-1">
+                        Sila tekan butang di bawah untuk menghantar mesej tempahan terus ke WhatsApp seller. <strong>Order anda HANYA akan didaftarkan ke kedai selepas anda tekan butang ini.</strong>
+                    </p>
+                </div>
+
+                <div id="waConfirmSummaryBox" class="bg-bakery-50 p-3.5 rounded-xl border border-bakery-200 text-left text-xs space-y-1"></div>
+
+                <div class="space-y-2 pt-2">
+                    <button onclick="executeFinalWhatsAppOrder()" class="w-full py-3.5 bg-emerald-600 hover:bg-emerald-700 text-white font-bold rounded-xl shadow-lg transition flex items-center justify-center gap-2 text-base">
+                        <i class="fa-brands fa-whatsapp text-2xl"></i>
+                        <span>📱 Hantar Tempahan Ke WhatsApp</span>
+                    </button>
+                    <button onclick="closeWaConfirmModal()" class="w-full py-2.5 text-xs text-bakery-700 hover:bg-bakery-100 rounded-xl font-bold">
+                        Batal / Betulkan Maklumat
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- POPUP LIHAT RESIT & PERINCIAN SELLER (INTERAKTIF & CETAK) -->
+        <div id="viewReceiptModal" class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/75 hidden backdrop-blur-sm">
+            <div class="bg-white rounded-2xl max-w-xl w-full p-5 sm:p-6 space-y-4 text-center max-h-[92vh] overflow-y-auto shadow-2xl">
+                <div class="flex justify-between items-center border-b pb-3">
+                    <h3 class="font-bold text-base text-bakery-900 flex items-center gap-2">
+                        <i class="fa-solid fa-receipt text-bakery-600"></i>
+                        <span>Tiket Tempahan & Resit Bayaran</span>
+                    </h3>
+                    <button onclick="document.getElementById('viewReceiptModal').classList.add('hidden')" class="text-bakery-600 hover:text-bakery-900">
+                        <i class="fa-solid fa-xmark text-xl"></i>
+                    </button>
+                </div>
+                
+                <div id="receiptModalContent" class="space-y-4">
+                    <!-- Dynamic image content (Receipt and/or Custom Design) -->
+                </div>
+
+                <div class="pt-3 flex justify-end gap-2 border-t">
+                    <button onclick="printReceiptContent()" class="px-5 py-2.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-xl shadow flex items-center gap-2">
+                        <i class="fa-solid fa-print text-sm"></i> Cetak / Simpan PDF
+                    </button>
+                    <button onclick="document.getElementById('viewReceiptModal').classList.add('hidden')" class="px-4 py-2.5 bg-bakery-100 text-bakery-800 text-xs font-bold rounded-xl hover:bg-bakery-200">
+                        Tutup
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- POPUP KATEGORI JUALAN KEDAI -->
+        <div id="categoryModal" class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/70 hidden backdrop-blur-sm">
+            <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-bakery-200">
+                <div class="p-4 bg-bakery-800 text-white flex justify-between items-center">
+                    <h3 id="categoryModalTitle" class="font-bold text-sm">Tambah Kategori Jualan Baru</h3>
+                    <button onclick="closeCategoryModal()" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+                </div>
+                <form id="categoryForm" onsubmit="saveCategorySubmit(event)" class="p-5 space-y-4">
+                    <input type="hidden" id="categoryOldName">
+                    <div>
+                        <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Nama Kategori *</label>
+                        <input type="text" id="categoryInputName" required placeholder="Cth: Cheese Cake, Brownies" class="w-full px-3.5 py-2 rounded-xl border border-bakery-300 text-xs">
+                    </div>
+                    <div class="flex justify-end gap-2 pt-2">
+                        <button type="button" onclick="closeCategoryModal()" class="px-4 py-2 text-xs text-bakery-700 hover:bg-bakery-100 rounded-xl">Batal</button>
+                        <button type="submit" class="px-5 py-2 bg-bakery-600 hover:bg-bakery-700 text-white text-xs font-bold rounded-xl shadow">Simpan Kategori</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- SELLER ADMIN LOGIN & DASHBOARD MODAL -->
+        <div id="adminModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 hidden backdrop-blur-sm">
+            <div class="bg-white rounded-2xl max-w-5xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
+                
+                <!-- Admin Header -->
+                <div class="p-4 sm:p-5 bg-bakery-900 text-white flex justify-between items-center">
+                    <div class="flex items-center gap-3">
+                        <span class="text-2xl">🔒</span>
+                        <div>
+                            <h3 id="adminModalShopTitle" class="font-bold text-lg serif">Panel Kawalan Seller Kedai (IDALEECIOS)</h3>
+                            <p class="text-xs text-bakery-300">Pengurusan Jualan, Order Queue, & Tetapan Kedai</p>
+                        </div>
+                    </div>
+                    <button onclick="closeAdminModal()" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+                </div>
+
+                <!-- LOGIN SECTION -->
+                <div id="adminLoginSection" class="p-8 max-w-md mx-auto w-full my-auto space-y-4">
+                    <div class="text-center">
+                        <i class="fa-solid fa-user-shield text-4xl text-bakery-600 mb-2"></i>
+                        <h4 class="font-bold text-lg text-bakery-900">Log Masuk Pemilik Kedai</h4>
+                        <p class="text-xs text-bakery-600">Sila masukkan kelayakan pengurus kedai anda.</p>
+                    </div>
+                    <form onsubmit="handleAdminLogin(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Username</label>
+                            <input type="text" id="adminUser" required placeholder="Default: admin" 
+                                   class="w-full px-3.5 py-2.5 rounded-xl border border-bakery-300 focus:ring-2 focus:ring-bakery-500 text-sm">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Password</label>
+                            <div class="relative">
+                                <input type="password" id="adminPass" required placeholder="Default: admin123" 
+                                       class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-bakery-300 focus:ring-2 focus:ring-bakery-500 text-sm">
+                                <button type="button" id="btnShowLoginPass"
+                                        title="Tekan & Tahan untuk lihat password"
+                                        class="absolute right-3 top-3 text-bakery-400 hover:text-bakery-700 cursor-pointer select-none">
+                                    <i class="fa-solid fa-eye text-sm"></i>
+                                </button>
+                            </div>
+                        </div>
+                        <div id="loginErrorMsg" class="hidden text-xs text-rose-600 font-bold text-center">
+                            Username atau Password tidak sah!
+                        </div>
+                        <button type="submit" class="w-full py-3 bg-bakery-600 hover:bg-bakery-700 text-white font-bold rounded-xl shadow">
+                            Log Masuk Dashboard
+                        </button>
+                    </form>
+                </div>
+
+                <!-- DASHBOARD SECTION -->
+                <div id="adminDashboardSection" class="hidden flex-1 overflow-y-auto p-4 sm:p-6 space-y-6">
+                    
+                    <!-- Navigation Tabs -->
+                    <div class="flex items-center justify-between border-b border-bakery-200 pb-3 flex-wrap gap-2">
+                        <div class="flex gap-2 overflow-x-auto">
+                            <button id="tabBtnOrders" onclick="switchAdminTab('orders')" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-bakery-600 text-white transition flex items-center gap-1.5">
+                                <span>📺 Order Monitor</span>
+                            </button>
+                            <button id="tabBtnProducts" onclick="switchAdminTab('products')" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-bakery-100 text-bakery-800 hover:bg-bakery-200 transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-cake-candles"></i>
+                                <span>Edit Jualan & Kategori</span>
+                            </button>
+                            <button id="tabBtnSettings" onclick="switchAdminTab('settings')" class="px-3.5 py-2 text-xs font-bold rounded-xl bg-bakery-100 text-bakery-800 hover:bg-bakery-200 transition flex items-center gap-1.5">
+                                <i class="fa-solid fa-gear"></i>
+                                <span>Tetapan Kedai & Branding</span>
+                            </button>
+                        </div>
+                        <button onclick="logoutAdmin()" class="text-xs text-rose-600 hover:underline font-bold">Logout</button>
+                    </div>
+
+                    <!-- TAB 1: ORDER MONITOR & SEARCH HISTORY -->
+                    <div id="tabContentOrders" class="space-y-6">
+                        <!-- Stat Cards -->
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                            <div class="bg-gradient-to-br from-amber-500 to-amber-600 text-white p-4 rounded-2xl shadow">
+                                <div id="statCard1Label" class="text-xs uppercase font-bold opacity-80">Order Aktif Dalam Queue</div>
+                                <div id="statTotalOrders" class="text-3xl font-extrabold mt-1">0</div>
+                            </div>
+                            <div class="bg-gradient-to-br from-emerald-600 to-emerald-700 text-white p-4 rounded-2xl shadow">
+                                <div id="statCard2Label" class="text-xs uppercase font-bold opacity-80">Nilai Order Aktif (Gross)</div>
+                                <div id="statTotalRevenue" class="text-3xl font-extrabold mt-1">RM 0.00</div>
+                            </div>
+                            <div class="bg-gradient-to-br from-indigo-600 to-indigo-700 text-white p-4 rounded-2xl shadow">
+                                <div id="statCard3Label" class="text-xs uppercase font-bold opacity-80">Anggaran Untung Aktif</div>
+                                <div id="statTotalProfit" class="text-3xl font-extrabold mt-1">RM 0.00</div>
+                            </div>
+                        </div>
+
+                        <!-- Search Bar, Filters & Monthly Date Picker -->
+                        <div class="flex flex-col lg:flex-row justify-between items-center gap-3 bg-bakery-50 p-4 rounded-2xl border border-bakery-200">
+                            <!-- Order Search Box -->
+                            <div class="relative w-full lg:w-72">
+                                <input type="text" id="adminOrderSearchInput" oninput="renderAdminDashboard()" 
+                                       placeholder="Cari Nama, Tarikh (DD/MM/YYYY) atau No Giliran..." 
+                                       class="w-full pl-9 pr-4 py-2 rounded-xl border border-bakery-300 text-xs bg-white focus:ring-2 focus:ring-bakery-500">
+                                <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-bakery-400 text-xs"></i>
+                            </div>
+
+                            <!-- Filter Tabs: Order Aktif vs Sejarah Selesai -->
+                            <div class="flex items-center gap-2 w-full lg:w-auto justify-center">
+                                <button onclick="setOrderFilter('active')" id="orderFilterActiveBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-bakery-600 text-white shadow-sm">
+                                    Order Aktif
+                                </button>
+                                <button onclick="setOrderFilter('history')" id="orderFilterHistoryBtn" class="px-3.5 py-1.5 rounded-lg text-xs font-bold bg-bakery-100 text-bakery-800">
+                                    Sejarah / Selesai
+                                </button>
+                            </div>
+
+                            <!-- Filter Bulan & Tahun -->
+                            <div id="historyMonthFilterContainer" class="hidden flex items-center gap-2">
+                                <label class="text-xs font-bold text-bakery-800">Bulan/Tahun:</label>
+                                <input type="month" id="historyMonthPicker" onchange="renderAdminDashboard()" class="px-2.5 py-1.5 rounded-lg border border-bakery-300 text-xs bg-white font-bold text-bakery-900">
+                                <button onclick="resetMonthFilter()" class="text-[11px] font-bold text-bakery-600 hover:underline">Semua</button>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <div class="w-full lg:w-auto text-right">
+                                <button id="btnClearCurrentView" onclick="confirmClearSelectedViewOrders()" class="text-xs bg-rose-100 text-rose-700 hover:bg-rose-200 px-3.5 py-2 rounded-xl font-bold flex items-center gap-1.5 justify-center w-full lg:w-auto">
+                                    <i class="fa-solid fa-trash"></i>
+                                    <span id="btnClearViewText">Padam Semua Order Aktif</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Orders List Table -->
+                        <div class="bg-white border border-bakery-200 rounded-2xl overflow-hidden shadow-sm">
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-xs text-bakery-800">
+                                    <thead class="bg-bakery-100 text-bakery-900 font-bold uppercase border-b border-bakery-200">
+                                        <tr>
+                                            <th class="p-3">No. Giliran</th>
+                                            <th class="p-3">Masa & Tarikh Order</th>
+                                            <th class="p-3">Pelanggan</th>
+                                            <th class="p-3">Pengambilan / Due</th>
+                                            <th class="p-3">Item Tempahan</th>
+                                            <th class="p-3">Bayaran</th>
+                                            <th class="p-3">Resit/Lakaran</th>
+                                            <th class="p-3">Status</th>
+                                            <th class="p-3 text-right">Tindakan</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="ordersTableBody" class="divide-y divide-bakery-100"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 2: PRODUCT MANAGEMENT & CATEGORY MANAGEMENT -->
+                    <div id="tabContentProducts" class="hidden space-y-6">
+                        <!-- Category Bar Manager -->
+                        <div class="bg-bakery-50 p-4 rounded-2xl border border-bakery-200 space-y-3">
+                            <div class="flex justify-between items-center flex-wrap gap-2">
+                                <h4 class="font-bold text-bakery-900 text-xs uppercase tracking-wider">Urus Kategori Jualan Kedai</h4>
+                                <button onclick="openCategoryModal()" class="px-3 py-1.5 bg-emerald-600 hover:bg-emerald-700 text-white text-xs font-bold rounded-lg shadow flex items-center gap-1">
+                                    <i class="fa-solid fa-plus text-xs"></i>
+                                    <span>Tambah Kategori Baru</span>
+                                </button>
+                            </div>
+                            <div id="adminCategoryPills" class="flex items-center gap-2 overflow-x-auto pb-1"></div>
+                        </div>
+
+                        <div class="flex justify-between items-center">
+                            <h4 class="font-bold text-bakery-900">Senarai Item Jualan</h4>
+                            <button onclick="openProductFormModal()" class="px-4 py-2 bg-bakery-600 hover:bg-bakery-700 text-white text-xs font-bold rounded-xl shadow flex items-center gap-1.5">
+                                <i class="fa-solid fa-plus"></i>
+                                <span>Tambah Jualan Baru</span>
+                            </button>
+                        </div>
+
+                        <!-- Admin Products List Table -->
+                        <div class="bg-white border border-bakery-200 rounded-2xl overflow-hidden shadow-sm">
+                            <div class="overflow-x-auto">
+                                <table class="w-full text-left text-xs text-bakery-800">
+                                    <thead class="bg-bakery-100 text-bakery-900 font-bold uppercase border-b border-bakery-200">
+                                        <tr>
+                                            <th class="p-3">Gambar</th>
+                                            <th class="p-3">Nama Kek / Produk</th>
+                                            <th class="p-3">Kategori</th>
+                                            <th class="p-3">Harga (RM)</th>
+                                            <th class="p-3">Kos (RM)</th>
+                                            <th class="p-3">Badge</th>
+                                            <th class="p-3">Custom</th>
+                                            <th class="p-3 text-right">Tindakan</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="adminProductsTableBody" class="divide-y divide-bakery-100"></tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- TAB 3: SHOP SETTINGS, BRANDING & QR UPLOAD -->
+                    <div id="tabContentSettings" class="hidden space-y-6">
+                        <form onsubmit="saveShopSettings(event)" class="bg-white border border-bakery-200 rounded-2xl p-6 space-y-6">
+                            
+                            <!-- Banner & Branding Settings -->
+                            <div class="space-y-4">
+                                <h4 class="font-bold text-bakery-900 text-sm border-b border-bakery-200 pb-2">
+                                    <i class="fa-solid fa-bullhorn text-bakery-600 mr-1"></i> Edit Banner Notis Awam & Branding Homepage
+                                </h4>
+                                
+                                <div>
+                                    <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Highlight Badge (Atas Kiri Banner)</label>
+                                    <input type="text" id="settingBannerBadge" required placeholder="Cth: ✨ 100% Homebaked & Premium Quality" class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Tajuk Utama Banner (Tulisan Besar Tengah)</label>
+                                    <input type="text" id="settingBannerTitle" required placeholder="Cth: IDALEECIOS BAKERY" class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs font-bold">
+                                </div>
+                                <div>
+                                    <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Penerangan Notis Kedai (Tulisan Kecil Bawah)</label>
+                                    <textarea id="settingBannerDesc" rows="2" required placeholder="Penerangan atau mesej khas untuk pelanggan..." class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs"></textarea>
+                                </div>
+                            </div>
+
+                            <hr class="border-bakery-200">
+
+                            <!-- General Shop Settings -->
+                            <div class="space-y-4">
+                                <h4 class="font-bold text-bakery-900 text-sm border-b border-bakery-200 pb-2">
+                                    <i class="fa-solid fa-sliders text-bakery-600 mr-1"></i> Tetapan Maklumat Kedai & WhatsApp
+                                </h4>
+                                
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Nama Kedai / Branding Footer *</label>
+                                        <input type="text" id="settingShopName" required class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs font-bold">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Tagline Kedai *</label>
+                                        <input type="text" id="settingShopTagline" required class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs">
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">No WhatsApp Owner *</label>
+                                        <input type="text" id="settingWhatsapp" required placeholder="60123456789" class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs font-bold">
+                                        <p class="text-[11px] text-amber-800 font-semibold mt-1">
+                                            ⚠️ Mesti bermula dengan kod negara <strong>60</strong> (Contoh: <strong>60123456789</strong>).
+                                        </p>
+                                    </div>
+
+                                    <div>
+                                        <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Min. Hari Notis Tempahan (Hari)</label>
+                                        <input type="number" id="settingMinDays" min="0" required class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Muat Naik Logo Kedai (Upload File)</label>
+                                        <input type="file" accept="image/*" onchange="handleLogoFileUpload(event)" class="w-full text-xs text-bakery-800 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:bg-bakery-200 file:text-bakery-900 cursor-pointer">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Muat Naik Gambar QR Code Kedai (Upload File)</label>
+                                        <input type="file" accept="image/*" onchange="handleQrFileUpload(event)" class="w-full text-xs text-bakery-800 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:bg-amber-200 file:text-amber-900 cursor-pointer">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Penerangan / Bio Footer Kedai *</label>
+                                    <textarea id="settingFooterDesc" rows="2" required placeholder="Tuliskan ayat penerangan kedai di bahagian footer..." class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs"></textarea>
+                                </div>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Instagram Handle</label>
+                                        <input type="text" id="settingIg" required class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Waktu Operasi Kedai</label>
+                                        <input type="text" id="settingHours" required class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs">
+                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Alamat Penuh Kedai</label>
+                                    <input type="text" id="settingAddress" required class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs">
+                                </div>
+                            </div>
+
+                            <hr class="border-bakery-200">
+
+                            <!-- Admin Credentials Change -->
+                            <div class="space-y-4">
+                                <h4 class="font-bold text-bakery-900 text-sm">
+                                    <i class="fa-solid fa-key text-bakery-600 mr-1"></i> Tukar Kelayakan Akses Seller (Login Admin)
+                                </h4>
+
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                    <div>
+                                        <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Username Baru</label>
+                                        <input type="text" id="settingAdminUser" required class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs">
+                                    </div>
+                                    <div>
+                                        <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Password Baru</label>
+                                        <div class="relative">
+                                            <input type="password" id="settingAdminPass" required class="w-full pl-3 pr-9 py-2 rounded-xl border border-bakery-300 text-xs">
+                                            <button type="button" id="btnShowSettingPass"
+                                                    title="Tekan & Tahan untuk lihat password"
+                                                    class="absolute right-2.5 top-2 text-bakery-400 hover:text-bakery-700 cursor-pointer select-none">
+                                                <i class="fa-solid fa-eye text-xs"></i>
+                                            </button>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="pt-3">
+                                <button type="submit" class="px-6 py-2.5 bg-bakery-600 hover:bg-bakery-700 text-white text-xs font-bold rounded-xl shadow">
+                                    Simpan Perubahan Tetapan
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- ADD / EDIT PRODUCT MODAL FOR SELLER -->
+        <div id="productFormModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 hidden backdrop-blur-sm">
+            <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
+                <div class="p-4 bg-bakery-800 text-white flex justify-between items-center">
+                    <h3 id="productFormTitle" class="font-bold text-base">Tambah Produk Jualan Baru</h3>
+                    <button onclick="closeProductFormModal()" class="text-white/80 hover:text-white"><i class="fa-solid fa-xmark text-xl"></i></button>
+                </div>
+                
+                <form id="productForm" onsubmit="saveProduct(event)" class="p-6 space-y-4 max-h-[80vh] overflow-y-auto">
+                    <input type="hidden" id="prodEditId">
+                    
+                    <div>
+                        <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Nama Kek / Jualan *</label>
+                        <input type="text" id="prodName" required placeholder="Cth: Kek Red Velvet IDALEECIOS" 
+                               class="w-full px-3.5 py-2 rounded-xl border border-bakery-300 text-xs">
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Harga Jual (RM) *</label>
+                            <input type="number" step="0.01" id="prodPrice" required placeholder="85.00" 
+                                   class="w-full px-3.5 py-2 rounded-xl border border-bakery-300 text-xs">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Kos Modal (RM) *</label>
+                            <input type="number" step="0.01" id="prodCost" required placeholder="35.00" 
+                                   class="w-full px-3.5 py-2 rounded-xl border border-bakery-300 text-xs">
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-2 gap-3">
+                        <div>
+                            <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Kategori *</label>
+                            <select id="prodCategorySelect" required class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs bg-white"></select>
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Badge Highlight (Opsional)</label>
+                            <input type="text" id="prodBadge" placeholder="Cth: Best Seller, 10% OFF" 
+                                   class="w-full px-3.5 py-2 rounded-xl border border-bakery-300 text-xs">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Muat Naik Gambar Produk (Upload File) *</label>
+                        <input type="file" id="prodImgFileInput" accept="image/*" onchange="handleProductImgUpload(event)"
+                               class="w-full text-xs text-bakery-800 file:mr-3 file:py-2 file:px-4 file:rounded-xl file:border-0 file:text-xs file:font-bold file:bg-bakery-600 file:text-white hover:file:bg-bakery-700 cursor-pointer">
+                        <div id="prodImgPreviewContainer" class="hidden mt-2">
+                            <img id="prodImgPreview" src="" class="w-20 h-20 object-cover rounded-xl border">
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Penerangan Ringkas Produk</label>
+                        <textarea id="prodDesc" rows="2" placeholder="Dibuat dari bahan asli butter premium..." 
+                                  class="w-full px-3.5 py-2 rounded-xl border border-bakery-300 text-xs"></textarea>
+                    </div>
+
+                    <div class="bg-bakery-50 p-3 rounded-xl border border-bakery-200">
+                        <label class="flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="prodAllowCustom" class="rounded text-bakery-600 focus:ring-bakery-500 w-4 h-4">
+                            <span class="text-xs font-bold text-bakery-900">Aktifkan Pilihan Custom Design (Minta Text/Design Dari Pelanggan)</span>
+                        </label>
+                    </div>
+
+                    <div class="pt-2 flex justify-end gap-3">
+                        <button type="button" onclick="closeProductFormModal()" class="px-4 py-2 text-xs text-bakery-700 hover:bg-bakery-100 rounded-xl">Batal</button>
+                        <button type="submit" class="px-5 py-2 bg-bakery-600 hover:bg-bakery-700 text-white text-xs font-bold rounded-xl shadow">
+                            Simpan Jualan
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+
+        <!-- CONFIRM DIALOG MODAL (For Safe Delete) -->
+        <div id="confirmDialogModal" class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/70 hidden backdrop-blur-sm">
+            <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
+                <i class="fa-solid fa-triangle-exclamation text-4xl text-rose-500 animate-pulse"></i>
+                <h3 id="confirmDialogTitle" class="font-bold text-base text-bakery-900">Pengesahan Memadam Data</h3>
+                <p id="confirmDialogMsg" class="text-xs text-bakery-700">Adakah anda pasti mahu meneruskan tindakan ini?</p>
+                <div class="flex justify-center gap-3 pt-2">
+                    <button onclick="closeConfirmDialog(false)" class="px-4 py-2 text-xs font-bold text-bakery-700 bg-bakery-100 hover:bg-bakery-200 rounded-xl">Batal</button>
+                    <button id="btnConfirmAction" onclick="closeConfirmDialog(true)" class="px-4 py-2 text-xs font-bold text-white bg-rose-600 hover:bg-rose-700 rounded-xl shadow">Padam Sekarang</button>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- FIREBASE REALTIME DATABASE MODULE INTEGRATION -->
+    <script type="module">
+        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
+        import { getDatabase, ref, set, onValue, push, remove, update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
+
+        // Realtime Firebase Credentials
+        const firebaseConfig = {
+            apiKey: "AIzaSyA90P9xq8X2fuANJqfot9kDIbFrQcZTdbk",
+            authDomain: "idaleecious.firebaseapp.com",
+            databaseURL: "https://idaleecious-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "idaleecious",
+            storageBucket: "idaleecious.firebasestorage.app",
+            messagingSenderId: "759800418830",
+            appId: "1:759800418830:web:914e360c32bffdcbd1225f",
+            measurementId: "G-SNH5PYMVT7"
+        };
+
+        const app = initializeApp(firebaseConfig);
+        const db = getDatabase(app);
+
+        // Expose Firebase DB references globally for inline functions
+        window.fbDB = db;
+        window.fbRef = ref;
+        window.fbSet = set;
+        window.fbPush = push;
+        window.fbRemove = remove;
+        window.fbUpdate = update;
+
+        // Firebase Sync Listeners
+        onValue(ref(db, 'idaleecios/settings'), (snapshot) => {
+            if (snapshot.exists()) {
+                window.settings = snapshot.val();
+                localStorage.setItem('bakery_settings', JSON.stringify(window.settings));
+                window.applyShopSettingsUI();
+            }
+        });
+
+        onValue(ref(db, 'idaleecios/categories'), (snapshot) => {
+            if (snapshot.exists()) {
+                window.categories = Object.values(snapshot.val());
+                localStorage.setItem('bakery_categories', JSON.stringify(window.categories));
+                window.renderCategories();
+                if (window.isAdminLoggedIn) window.renderAdminCategoryPills();
+            }
+        });
+
+        onValue(ref(db, 'idaleecios/products'), (snapshot) => {
+            if (snapshot.exists()) {
+                const data = snapshot.val();
+                window.products = Object.keys(data).map(k => ({ id: k, ...data[k] }));
+                localStorage.setItem('bakery_products', JSON.stringify(window.products));
+                window.renderProducts();
+                if (window.isAdminLoggedIn) window.renderAdminProductsTable();
+            } else {
+                window.products = [];
+                window.renderProducts();
+            }
+        });
+
+        onValue(ref(db, 'idaleecios/orders'), (snapshot) => {
+            if (snapshot.exists()) {
+                const data = snapshot.val();
+                window.orders = Object.keys(data).map(k => ({ fbId: k, ...data[k] })).reverse();
+                localStorage.setItem('bakery_orders', JSON.stringify(window.orders));
+                if (window.isAdminLoggedIn) window.renderAdminDashboard();
+            } else {
+                window.orders = [];
+                if (window.isAdminLoggedIn) window.renderAdminDashboard();
+            }
+        });
+    </script>
+
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
+    <script>
+        /* ----------------------------------------------------
+           HELPER FNS: FILE READER & UTILS
+        ---------------------------------------------------- */
+        function fileToDataURL(file, maxWidth = 800, quality = 0.7) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
+
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
+        }
+
+        function createSvgDataUrl(text, bg="#f8ccaa", color="#76321b") {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="${bg}"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="bold" fill="${color}">${text}</text></svg>`;
+            return 'data:image/svg+xml;base64,' + btoa(svg);
+        }
+
+        function formatTimestamp(isoString) {
+            if (!isoString) return '-';
+            const d = new Date(isoString);
+            const dateStr = d.toLocaleDateString('ms-MY', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            const timeStr = d.toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', hour12: true });
+            return `${dateStr} (${timeStr})`;
+        }
+
+        function sanitizeMalaysiaPhone(phoneStr) {
+            if (!phoneStr) return '60123456789';
+            let clean = phoneStr.replace(/[^0-9]/g, '');
+            if (clean.startsWith('0')) {
+                clean = '60' + clean.slice(1);
+            } else if (!clean.startsWith('60')) {
+                clean = '60' + clean;
+            }
+            return clean;
+        }
+
+        /* ----------------------------------------------------
+           DEFAULT INITIAL DATA & STATE
+        ---------------------------------------------------- */
+        const DEFAULT_SETTINGS = {
+            shopName: "IDALEECIOS",
+            shopTagline: "Kek Buatan Tangan & Pencuci Mulut Premium",
+            bannerBadge: "✨ 100% Homebaked & Premium Quality",
+            bannerTitle: "IDALEECIOS BAKERY",
+            bannerDesc: "Selamat datang ke kedai kek rasmi kami! Setiap tempahan dibuat segar mengikut pilihan anda. Sila buat tempahan awal sekurang-kurangnya 2 hari sebelum tarikh majlis/pengambilan.",
+            footerDesc: "Kami menyediakan pelbagai kek tempahan khas, kek hari jadi, dan pencuci mulut segar setiap hari menggunakan bahan halal premium.",
+            whatsapp: "60123456789",
+            minDaysNotice: 2,
+            logoUrl: createSvgDataUrl("IDALEECIOS"),
+            qrUrl: createSvgDataUrl("QR DuitNow IDALEECIOS", "#fce4cd", "#dc6129"),
+            ig: "@idaleecios",
+            address: "No. 12, Jalan Bakeri 1, Taman Manisan, Kuala Lumpur",
+            hours: "Isnin - Sabtu: 9:00 AM - 7:00 PM | Ahad: 10:00 AM - 4:00 PM",
+            adminUser: "admin",
+            adminPass: "admin123"
+        };
+
+        const DEFAULT_CATEGORIES = ["Custom Cakes", "Birthday Cakes", "Cupcakes", "Pastries"];
+
+        const INITIAL_PRODUCTS = [
+            {
+                id: "prod-1",
+                name: "IDALEECIOS Biscoff Salted Caramel",
+                price: 95.00,
+                costPrice: 40.00,
+                category: "Custom Cakes",
+                badge: "Best Seller",
+                allowCustom: true,
+                image: createSvgDataUrl("Biscoff Cake", "#fce4cd", "#b7471d"),
+                description: "Kek span vanila berlapis karamel masin dan taburan biskut Biscoff crunchy."
+            },
+            {
+                id: "prod-2",
+                name: "Chocolate Fudge Layer Cake",
+                price: 88.00,
+                costPrice: 35.00,
+                category: "Birthday Cakes",
+                badge: "Popular",
+                allowCustom: true,
+                image: createSvgDataUrl("Chocolate Fudge", "#76321b", "#fffaf5"),
+                description: "Kek coklat lembap padat dengan topping ganache coklat gelap premium 70%."
+            }
+        ];
+
+        // Global State
+        window.settings = JSON.parse(localStorage.getItem('bakery_settings')) || DEFAULT_SETTINGS;
+        window.categories = JSON.parse(localStorage.getItem('bakery_categories')) || DEFAULT_CATEGORIES;
+        window.products = JSON.parse(localStorage.getItem('bakery_products')) || INITIAL_PRODUCTS;
+        window.orders = JSON.parse(localStorage.getItem('bakery_orders')) || [];
+        let cart = JSON.parse(localStorage.getItem('bakery_cart')) || [];
+        let queueCounter = parseInt(localStorage.getItem('bakery_queue_counter')) || 1001;
+        
+        let currentCategory = "All";
+        let currentAdminCategoryFilter = "All";
+        let currentOrderFilter = "active";
+        window.isAdminLoggedIn = false;
+        
+        let tempReceiptBase64 = null;
+        let tempCustomDesignBase64 = null;
+        let tempProductImgBase64 = null;
+        let pendingConfirmCallback = null;
+        let pendingOrderData = null;
+
+        /* ----------------------------------------------------
+           INITIALIZATION & EYE BUTTON SETUP
+        ---------------------------------------------------- */
+        window.onload = function() {
+            document.getElementById('currentYear').textContent = new Date().getFullYear();
+            applyShopSettingsUI();
+            renderCategories();
+            renderProducts();
+            updateCartUI();
+
+            setupHoldToViewPassword('btnShowLoginPass', 'adminPass');
+            setupHoldToViewPassword('btnShowSettingPass', 'settingAdminPass');
+        };
+
+        function setupHoldToViewPassword(btnId, inputId) {
+            const btn = document.getElementById(btnId);
+            const input = document.getElementById(inputId);
+            if (!btn || !input) return;
+
+            const showPass = (e) => {
+                e.preventDefault();
+                input.type = 'text';
+            };
+            const hidePass = (e) => {
+                e.preventDefault();
+                input.type = 'password';
+            };
+
+            btn.addEventListener('mousedown', showPass);
+            btn.addEventListener('mouseup', hidePass);
+            btn.addEventListener('mouseleave', hidePass);
+
+            btn.addEventListener('touchstart', showPass, { passive: false });
+            btn.addEventListener('touchend', hidePass, { passive: false });
+        }
+
+        /* ----------------------------------------------------
+           GLOBAL SHOP SETTINGS RENDER
+        ---------------------------------------------------- */
+        window.applyShopSettingsUI = function() {
+            const currentName = window.settings.shopName || "IDALEECIOS";
+            
+            document.getElementById('pageTitle').textContent = `${currentName} - Tempahan Kek Online`;
+            document.getElementById('shopNameText').textContent = currentName;
+            document.getElementById('shopTaglineText').textContent = window.settings.shopTagline;
+            document.getElementById('shopLogoImg').src = window.settings.logoUrl;
+
+            document.getElementById('bannerBadgeText').textContent = window.settings.bannerBadge || "✨ 100% Homebaked & Premium Quality";
+            document.getElementById('bannerTitleText').textContent = window.settings.bannerTitle || `${currentName} BAKERY`;
+            document.getElementById('bannerDescText').textContent = window.settings.bannerDesc || "Selamat datang ke kedai kek rasmi kami!";
+
+            document.getElementById('footerShopName').textContent = currentName;
+            document.getElementById('footerShopDesc').textContent = window.settings.footerDesc || "Kami menyediakan pelbagai kek tempahan khas, kek hari jadi, dan pencuci mulut segar setiap hari menggunakan bahan halal premium.";
+            document.getElementById('footerCopyrightName').textContent = currentName;
+            document.getElementById('adminModalShopTitle').textContent = `Panel Kawalan Seller Kedai (${currentName})`;
+            
+            document.getElementById('footerIgLink').textContent = window.settings.ig;
+            document.getElementById('footerIgLink').href = `https://instagram.com/${window.settings.ig.replace('@', '')}`;
+            
+            const cleanPhone = sanitizeMalaysiaPhone(window.settings.whatsapp);
+            document.getElementById('footerPhoneText').textContent = `+${cleanPhone}`;
+            document.getElementById('footerAddressText').textContent = window.settings.address;
+            document.getElementById('footerHoursText').innerHTML = window.settings.hours.replace('|', '<br>');
+
+            document.getElementById('minDaysNoticeLabel').textContent = window.settings.minDaysNotice || 2;
+            document.getElementById('checkoutQrImg').src = window.settings.qrUrl || DEFAULT_SETTINGS.qrUrl;
+        };
+
+        /* ----------------------------------------------------
+           CATEGORY & PRODUCT RENDER
+        ---------------------------------------------------- */
+        window.renderCategories = function() {
+            const container = document.getElementById('categoryContainer');
+            const catList = ["All", ...window.categories];
+
+            container.innerHTML = catList.map(cat => {
+                const active = cat === currentCategory;
+                return `
+                    <button onclick="selectCategory('${cat}')" 
+                            class="px-4 py-2 rounded-full text-xs font-bold whitespace-nowrap transition-all ${
+                                active 
+                                ? 'bg-bakery-600 text-white shadow-md scale-105' 
+                                : 'bg-white text-bakery-800 hover:bg-bakery-200 border border-bakery-200'
+                            }">
+                        ${cat === 'All' ? ' Semua Jualan' : cat}
+                    </button>
+                `;
+            }).join('');
+        };
+
+        function selectCategory(cat) {
+            currentCategory = cat;
+            window.renderCategories();
+            window.renderProducts();
+        }
+
+        window.renderProducts = function() {
+            const searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
+            const grid = document.getElementById('productsGrid');
+            const emptyState = document.getElementById('emptyState');
+
+            const filtered = window.products.filter(p => {
+                const matchesCategory = currentCategory === 'All' || p.category === currentCategory;
+                const matchesSearch = p.name.toLowerCase().includes(searchQuery) || (p.description || '').toLowerCase().includes(searchQuery);
+                return matchesCategory && matchesSearch;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = '';
+                emptyState.classList.remove('hidden');
+                return;
+            }
+
+            emptyState.classList.add('hidden');
+            grid.innerHTML = filtered.map(p => `
+                <div class="bg-white rounded-2xl overflow-hidden border border-bakery-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-bakery-100">
+                            <img src="${p.image}" alt="${p.name}" 
+                                 class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            
+                            ${p.badge ? `
+                                <span class="absolute top-3 right-3 bg-gradient-to-r from-bakery-600 to-bakery-700 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shadow-md tracking-wider">
+                                    ${p.badge}
+                                </span>
+                            ` : ''}
+
+                            ${p.allowCustom ? `
+                                <span class="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm text-bakery-900 text-[10px] font-bold px-2 py-0.5 rounded-md shadow flex items-center gap-1">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i> Boleh Custom 🎨
+                                </span>
+                            ` : ''}
+                        </div>
+
+                        <div class="p-4 space-y-2">
+                            <div class="text-[11px] font-bold text-bakery-500 uppercase tracking-wider">${p.category}</div>
+                            <h3 class="font-bold text-bakery-900 text-base group-hover:text-bakery-600 transition leading-snug">${p.name}</h3>
+                            <p class="text-xs text-bakery-700/80 line-clamp-2 leading-relaxed">${p.description || ''}</p>
+                        </div>
+                    </div>
+
+                    <div class="p-4 pt-0 flex items-center justify-between mt-3">
+                        <div>
+                            <span class="text-xs text-bakery-600 font-bold">RM</span>
+                            <span class="text-xl font-extrabold text-bakery-900">${parseFloat(p.price).toFixed(2)}</span>
+                        </div>
+                        
+                        <button onclick="handleAddToCartClick('${p.id}')" 
+                                class="px-3.5 py-2 rounded-xl ${p.allowCustom ? 'bg-amber-600 hover:bg-amber-700' : 'bg-bakery-600 hover:bg-bakery-700'} text-white font-bold text-xs shadow-md hover:shadow-lg transition flex items-center gap-1.5">
+                            <i class="fa-solid ${p.allowCustom ? 'fa-pen-to-square' : 'fa-cart-plus'} text-sm"></i>
+                            <span>${p.allowCustom ? 'Kustom Kek' : '+ Troli'}</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        };
+
+        /* ----------------------------------------------------
+           CART / BUCKET LOGIC
+        ---------------------------------------------------- */
+        function toggleCartDrawer(open) {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartOverlay');
+            const panel = document.getElementById('cartPanel');
+
+            if (open) {
+                drawer.classList.remove('pointer-events-none');
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+                overlay.classList.add('opacity-100');
+                panel.classList.remove('translate-x-full');
+            } else {
+                overlay.classList.remove('opacity-100');
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+                panel.classList.add('translate-x-full');
+                setTimeout(() => drawer.classList.add('pointer-events-none'), 300);
+            }
+        }
+
+        function handleAddToCartClick(prodId) {
+            const product = window.products.find(p => p.id === prodId);
+            if (!product) return;
+
+            if (product.allowCustom) {
+                openCustomOrderModal(product);
+            } else {
+                addToCart(product, null);
+            }
+        }
+
+        function addToCart(product, customDetails = null) {
+            const cartItemId = customDetails ? `${product.id}-custom-${Date.now()}` : product.id;
+            const existingIndex = cart.findIndex(item => !item.customDetails && item.id === product.id);
+
+            if (existingIndex > -1 && !customDetails) {
+                cart[existingIndex].qty += 1;
+            } else {
+                cart.push({
+                    cartItemId: cartItemId,
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    costPrice: product.costPrice || (product.price * 0.4),
+                    image: product.image,
+                    qty: 1,
+                    customDetails: customDetails
+                });
+            }
+
+            saveCart();
+            updateCartUI();
+            toggleCartDrawer(true);
+        }
+
+        function updateCartQty(cartItemId, delta) {
+            const item = cart.find(i => (i.cartItemId || i.id) === cartItemId);
+            if (item) {
+                item.qty += delta;
+                if (item.qty <= 0) {
+                    cart = cart.filter(i => (i.cartItemId || i.id) !== cartItemId);
+                }
+            }
+            saveCart();
+            updateCartUI();
+        }
+
+        function removeCartItem(cartItemId) {
+            cart = cart.filter(i => (i.cartItemId || i.id) !== cartItemId);
+            saveCart();
+            updateCartUI();
+        }
+
+        function saveCart() {
+            localStorage.setItem('bakery_cart', JSON.stringify(cart));
+        }
+
+        function updateCartUI() {
+            const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
+            const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+
+            document.getElementById('cartBadge').textContent = totalCount;
+            document.getElementById('cartTotalPrice').textContent = `RM ${totalPrice.toFixed(2)}`;
+            document.getElementById('btnCheckout').disabled = cart.length === 0;
+
+            const listContainer = document.getElementById('cartItemsList');
+            if (cart.length === 0) {
+                listContainer.innerHTML = `
+                    <div class="text-center py-12 text-bakery-500">
+                        <i class="fa-solid fa-basket-shopping text-5xl mb-3 opacity-40"></i>
+                        <p class="text-sm font-semibold">Troli anda masih kosong.</p>
+                        <p class="text-xs">Sila tambah kek jualan ke dalam troli.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            listContainer.innerHTML = cart.map(item => {
+                const keyId = item.cartItemId || item.id;
+                return `
+                    <div class="bg-white p-3.5 rounded-xl border border-bakery-200 shadow-sm flex gap-3 relative">
+                        <img src="${item.image}" class="w-16 h-16 rounded-lg object-cover bg-bakery-100 flex-shrink-0">
+                        <div class="flex-1 min-w-0">
+                            <h4 class="font-bold text-bakery-900 text-xs truncate">${item.name}</h4>
+                            <div class="text-xs font-extrabold text-bakery-700 mt-0.5">RM ${(item.price * item.qty).toFixed(2)}</div>
+                            
+                            ${item.customDetails ? `
+                                <div class="mt-1 bg-amber-50 p-1.5 rounded text-[10px] text-amber-900 border border-amber-200 space-y-0.5">
+                                    ${item.customDetails.text ? `<div><strong>Text:</strong> ${item.customDetails.text}</div>` : ''}
+                                    ${item.customDetails.color ? `<div><strong>Warna:</strong> ${item.customDetails.color}</div>` : ''}
+                                    ${item.customDetails.designImg ? `<div class="text-emerald-700 font-bold"><i class="fa-solid fa-image"></i> Gambar Lakaran Attached</div>` : ''}
+                                </div>
+                            ` : ''}
+
+                            <div class="flex items-center gap-2 mt-2">
+                                <button onclick="updateCartQty('${keyId}', -1)" class="w-6 h-6 bg-bakery-100 hover:bg-bakery-200 rounded text-bakery-900 font-bold text-xs">-</button>
+                                <span class="text-xs font-bold w-4 text-center">${item.qty}</span>
+                                <button onclick="updateCartQty('${keyId}', 1)" class="w-6 h-6 bg-bakery-100 hover:bg-bakery-200 rounded text-bakery-900 font-bold text-xs">+</button>
+                            </div>
+                        </div>
+                        <button onclick="removeCartItem('${keyId}')" class="text-bakery-400 hover:text-rose-600 p-1 self-start">
+                            <i class="fa-solid fa-trash text-xs"></i>
+                        </button>
+                    </div>
+                `;
+            }).join('');
+        }
+
+        /* ----------------------------------------------------
+           CUSTOM CAKE MODAL
+        ---------------------------------------------------- */
+        function openCustomOrderModal(product) {
+            document.getElementById('customProductId').value = product.id;
+            document.getElementById('customProductName').textContent = product.name;
+            document.getElementById('customProductPrice').textContent = `RM ${parseFloat(product.price).toFixed(2)}`;
+            document.getElementById('customProductImg').src = product.image;
+
+            document.getElementById('customText').value = '';
+            document.getElementById('customColor').value = '';
+            document.getElementById('customNotes').value = '';
+            
+            tempCustomDesignBase64 = null;
+            document.getElementById('customDesignFileInput').value = '';
+            document.getElementById('customDesignPreviewContainer').classList.add('hidden');
+
+            document.getElementById('customOrderModal').classList.remove('hidden');
+        }
+
+        function closeCustomOrderModal() {
+            document.getElementById('customOrderModal').classList.add('hidden');
+        }
+
+        async function handleCustomDesignUpload(e) {
+            const file = e.target.files[0];
+            if (file) {
+                try {
+                    tempCustomDesignBase64 = await fileToDataURL(file, 600, 0.7);
+                    document.getElementById('customDesignPreviewImg').src = tempCustomDesignBase64;
+                    document.getElementById('customDesignPreviewContainer').classList.remove('hidden');
+                } catch (err) {
+                    alert("Gagal membaca gambar lakaran!");
+                }
+            }
+        }
+
+        function confirmAddCustomProduct(e) {
+            e.preventDefault();
+            const prodId = document.getElementById('customProductId').value;
+            const product = window.products.find(p => p.id === prodId);
+            if (!product) return;
+
+            const customDetails = {
+                text: document.getElementById('customText').value.trim(),
+                color: document.getElementById('customColor').value.trim(),
+                notes: document.getElementById('customNotes').value.trim(),
+                designImg: tempCustomDesignBase64
+            };
+
+            addToCart(product, customDetails);
+            closeCustomOrderModal();
+        }
+
+        /* ----------------------------------------------------
+           CHECKOUT & WHATSAPP CONFIRMATION FLOW
+        ---------------------------------------------------- */
+        function proceedToCheckout() {
+            if (cart.length === 0) return;
+            toggleCartDrawer(false);
+
+            const minDays = window.settings.minDaysNotice || 2;
+            const today = new Date();
+            const minDate = new Date(today);
+            minDate.setDate(today.getDate() + minDays);
+
+            const minDateStr = minDate.toISOString().split('T')[0];
+            const dateInput = document.getElementById('custDate');
+            dateInput.min = minDateStr;
+            dateInput.value = minDateStr;
+
+            tempReceiptBase64 = null;
+            document.getElementById('receiptUploadInput').value = '';
+            document.getElementById('receiptPreviewContainer').classList.add('hidden');
+
+            togglePaymentQRSection();
+
+            const summaryContainer = document.getElementById('checkoutSummaryItems');
+            const totalContainer = document.getElementById('checkoutSummaryTotal');
+            const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+
+            summaryContainer.innerHTML = cart.map(i => `
+                <div class="flex justify-between">
+                    <span>${i.qty}x ${i.name} ${i.customDetails ? '(Custom)' : ''}</span>
+                    <span class="font-semibold">RM ${(i.price * i.qty).toFixed(2)}</span>
+                </div>
+            `).join('');
+
+            totalContainer.textContent = `RM ${totalPrice.toFixed(2)}`;
+            document.getElementById('checkoutModal').classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkoutModal').classList.add('hidden');
+        }
+
+        function togglePaymentQRSection() {
+            const method = document.querySelector('input[name="paymentMethod"]:checked').value;
+            const qrSection = document.getElementById('qrPaymentSection');
+            const receiptInput = document.getElementById('receiptUploadInput');
+
+            if (method.includes('QR')) {
+                qrSection.classList.remove('hidden');
+                receiptInput.required = true;
+            } else {
+                qrSection.classList.add('hidden');
+                receiptInput.required = false;
+            }
+        }
+
+        function toggleAddressField() {
+            const type = document.getElementById('custDeliveryType').value;
+            const container = document.getElementById('addressContainer');
+            const addressInput = document.getElementById('custAddress');
+            if (type === 'Delivery') {
+                container.classList.remove('hidden');
+                addressInput.required = true;
+            } else {
+                container.classList.add('hidden');
+                addressInput.required = false;
+            }
+        }
+
+        async function handleReceiptFileSelect(e) {
+            const file = e.target.files[0];
+            if (file) {
+                try {
+                    tempReceiptBase64 = await fileToDataURL(file, 600, 0.6);
+                    document.getElementById('receiptPreviewImg').src = tempReceiptBase64;
+                    document.getElementById('receiptPreviewContainer').classList.remove('hidden');
+                } catch (err) {
+                    alert("Gagal membaca fail resit. Sila cuba lagi.");
+                }
+            }
+        }
+
+        function handleCheckoutFormSubmit(e) {
+            e.preventDefault();
+
+            const name = document.getElementById('custName').value.trim();
+            const phone = document.getElementById('custPhone').value.trim();
+            const deliveryType = document.getElementById('custDeliveryType').value;
+            const address = document.getElementById('custAddress').value.trim();
+            const date = document.getElementById('custDate').value;
+            const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
+
+            if (paymentMethod.includes('QR') && !tempReceiptBase64) {
+                alert("Sila muat naik resit bayaran QR anda terlebih dahulu!");
+                return;
+            }
+
+            const queueNo = `#IDL-${String(queueCounter).padStart(3, '0')}`;
+            const totalPrice = cart.reduce((sum, i) => sum + (i.price * i.qty), 0);
+            const totalCost = cart.reduce((sum, i) => sum + ((i.costPrice || (i.price * 0.4)) * i.qty), 0);
+            const createdTimestamp = new Date().toISOString();
+
+            pendingOrderData = {
+                queueNo: queueNo,
+                dateCreated: createdTimestamp,
+                customerName: name,
+                customerPhone: phone,
+                deliveryType: deliveryType,
+                address: deliveryType === 'Delivery' ? address : 'Self Pickup Kedai',
+                dueDate: date,
+                paymentMethod: paymentMethod,
+                receiptImg: paymentMethod.includes('QR') ? tempReceiptBase64 : null,
+                items: [...cart],
+                totalAmount: totalPrice,
+                totalCost: totalCost,
+                profit: totalPrice - totalCost,
+                status: 'Pending'
+            };
+
+            const waSummary = document.getElementById('waConfirmSummaryBox');
+            waSummary.innerHTML = `
+                <div><strong>No. Giliran Tempahan:</strong> <span class="text-bakery-700 font-extrabold">${queueNo}</span></div>
+                <div><strong>Penerima:</strong> ${name} (${phone})</div>
+                <div><strong>Tarikh Due:</strong> ${date} (${deliveryType})</div>
+                <div><strong>Bayaran:</strong> ${paymentMethod}</div>
+                <div><strong>Jumlah Order:</strong> RM ${totalPrice.toFixed(2)} (${cart.length} item)</div>
+            `;
+
+            closeCheckoutModal();
+            document.getElementById('waConfirmModal').classList.remove('hidden');
+        }
+
+        function closeWaConfirmModal() {
+            document.getElementById('waConfirmModal').classList.add('hidden');
+            document.getElementById('checkoutModal').classList.remove('hidden');
+        }
+
+        function executeFinalWhatsAppOrder() {
+            if (!pendingOrderData) return;
+
+            queueCounter++;
+            localStorage.setItem('bakery_queue_counter', queueCounter.toString());
+
+            // Save to Firebase Realtime Database
+            if (window.fbDB && window.fbPush && window.fbRef) {
+                const newOrderRef = window.fbPush(window.fbRef(window.fbDB, 'idaleecios/orders'));
+                window.fbSet(newOrderRef, pendingOrderData);
+            }
+
+            let waMsg = `*TEMPAHAN KEK BARU - ${pendingOrderData.queueNo}*\n`;
+            waMsg += `Kedai: ${window.settings.shopName}\n`;
+            waMsg += `Masa Order: ${formatTimestamp(pendingOrderData.dateCreated)}\n`;
+            waMsg += `------------------------------------\n`;
+            waMsg += `*NAMA:* ${pendingOrderData.customerName}\n`;
+            waMsg += `*NO. TEL:* ${pendingOrderData.customerPhone}\n`;
+            waMsg += `*TARIKH AMBIL/DUE:* ${pendingOrderData.dueDate}\n`;
+            waMsg += `*KAEDAH:* ${pendingOrderData.deliveryType}\n`;
+            if (pendingOrderData.deliveryType === 'Delivery') {
+                waMsg += `*ALAMAT:* ${pendingOrderData.address}\n`;
+            }
+            waMsg += `*BAYARAN:* ${pendingOrderData.paymentMethod}\n`;
+            if (pendingOrderData.paymentMethod.includes('QR')) {
+                waMsg += `*STATUS RESIT:* Resit Telah Dimuat Naik Ke Sistem Kedai ✅\n`;
+            }
+            waMsg += `------------------------------------\n`;
+            waMsg += `*SENARAI ITEM TEMPAHAN:*\n`;
+
+            pendingOrderData.items.forEach((item, index) => {
+                waMsg += `${index + 1}. *${item.name}* (${item.qty}x) - RM ${(item.price * item.qty).toFixed(2)}\n`;
+                if (item.customDetails) {
+                    if (item.customDetails.text) waMsg += `   - Tulisan: "${item.customDetails.text}"\n`;
+                    if (item.customDetails.color) waMsg += `   - Warna: ${item.customDetails.color}\n`;
+                    if (item.customDetails.designImg) waMsg += `   - Gambar Lakaran: Dimuat naik ke sistem ✅\n`;
+                    if (item.customDetails.notes) waMsg += `   - Nota: ${item.customDetails.notes}\n`;
+                }
+            });
+
+            waMsg += `------------------------------------\n`;
+            waMsg += `*JUMLAH KESELURUHAN:* RM ${pendingOrderData.totalAmount.toFixed(2)}\n\n`;
+            waMsg += `Terima kasih! Sila semak tempahan saya.`;
+
+            cart = [];
+            saveCart();
+            updateCartUI();
+            pendingOrderData = null;
+            document.getElementById('waConfirmModal').classList.add('hidden');
+
+            const cleanPhone = sanitizeMalaysiaPhone(window.settings.whatsapp);
+            const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(waMsg)}`;
+            window.open(waUrl, '_blank');
+        }
+
+        /* ----------------------------------------------------
+           CONFIRM DIALOG MODAL HELPER
+        ---------------------------------------------------- */
+        function openConfirmDialog(title, msg, onConfirm) {
+            document.getElementById('confirmDialogTitle').textContent = title;
+            document.getElementById('confirmDialogMsg').textContent = msg;
+            pendingConfirmCallback = onConfirm;
+            document.getElementById('confirmDialogModal').classList.remove('hidden');
+        }
+
+        function closeConfirmDialog(isConfirmed) {
+            document.getElementById('confirmDialogModal').classList.add('hidden');
+            if (isConfirmed && pendingConfirmCallback) {
+                pendingConfirmCallback();
+            }
+            pendingConfirmCallback = null;
+        }
+
+        /* ----------------------------------------------------
+           POPUP MODAL UNTUK TAMBAH / EDIT KATEGORI
+        ---------------------------------------------------- */
+        function openCategoryModal(oldCat = null) {
+            document.getElementById('categoryForm').reset();
+            if (oldCat) {
+                document.getElementById('categoryModalTitle').textContent = `Edit Nama Kategori`;
+                document.getElementById('categoryOldName').value = oldCat;
+                document.getElementById('categoryInputName').value = oldCat;
+            } else {
+                document.getElementById('categoryModalTitle').textContent = `Tambah Kategori Jualan Baru`;
+                document.getElementById('categoryOldName').value = '';
+            }
+            document.getElementById('categoryModal').classList.remove('hidden');
+        }
+
+        function closeCategoryModal() {
+            document.getElementById('categoryModal').classList.add('hidden');
+        }
+
+        function saveCategorySubmit(e) {
+            e.preventDefault();
+            const oldCat = document.getElementById('categoryOldName').value;
+            const newCat = document.getElementById('categoryInputName').value.trim();
+
+            if (!newCat) return;
+
+            if (oldCat) {
+                const index = window.categories.indexOf(oldCat);
+                if (index > -1) {
+                    window.categories[index] = newCat;
+                    window.products.forEach(p => { if (p.category === oldCat) p.category = newCat; });
+                }
+            } else {
+                if (!window.categories.includes(newCat)) {
+                    window.categories.push(newCat);
+                }
+            }
+
+            // Sync Firebase Realtime
+            if (window.fbDB && window.fbSet && window.fbRef) {
+                window.fbSet(window.fbRef(window.fbDB, 'idaleecios/categories'), window.categories);
+            }
+
+            window.renderCategories();
+            renderAdminCategoryPills();
+            window.renderAdminProductsTable();
+            closeCategoryModal();
+        }
+
+        /* ----------------------------------------------------
+           SELLER ADMIN DASHBOARD & MONITORING
+        ---------------------------------------------------- */
+        function openAdminModal(defaultTab = 'orders') {
+            document.getElementById('adminModal').classList.remove('hidden');
+            if (window.isAdminLoggedIn) {
+                document.getElementById('adminLoginSection').classList.add('hidden');
+                document.getElementById('adminDashboardSection').classList.remove('hidden');
+                switchAdminTab(defaultTab);
+            } else {
+                document.getElementById('adminLoginSection').classList.remove('hidden');
+                document.getElementById('adminDashboardSection').classList.add('hidden');
+            }
+        }
+
+        function closeAdminModal() {
+            document.getElementById('adminModal').classList.add('hidden');
+        }
+
+        function handleAdminLogin(e) {
+            e.preventDefault();
+            const u = document.getElementById('adminUser').value;
+            const p = document.getElementById('adminPass').value;
+
+            if (u === window.settings.adminUser && p === window.settings.adminPass) {
+                window.isAdminLoggedIn = true;
+                document.getElementById('loginErrorMsg').classList.add('hidden');
+                openAdminModal('orders');
+            } else {
+                document.getElementById('loginErrorMsg').classList.remove('hidden');
+            }
+        }
+
+        function logoutAdmin() {
+            window.isAdminLoggedIn = false;
+            openAdminModal();
+        }
+
+        function switchAdminTab(tab) {
+            const tabs = ['orders', 'products', 'settings'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tabBtn${t.charAt(0).toUpperCase() + t.slice(1)}`);
+                const content = document.getElementById(`tabContent${t.charAt(0).toUpperCase() + t.slice(1)}`);
+                if (t === tab) {
+                    btn.className = "px-3.5 py-2 text-xs font-bold rounded-xl bg-bakery-600 text-white transition flex items-center gap-1.5";
+                    content.classList.remove('hidden');
+                } else {
+                    btn.className = "px-3.5 py-2 text-xs font-bold rounded-xl bg-bakery-100 text-bakery-800 hover:bg-bakery-200 transition flex items-center gap-1.5";
+                    content.classList.add('hidden');
+                }
+            });
+
+            if (tab === 'orders') renderAdminDashboard();
+            if (tab === 'products') {
+                renderAdminCategoryPills();
+                renderAdminProductsTable();
+            }
+            if (tab === 'settings') loadSettingsFormValues();
+        }
+
+        /* TAB 1: ORDER MONITORING */
+        function setOrderFilter(filter) {
+            currentOrderFilter = filter;
+            document.getElementById('orderFilterActiveBtn').className = filter === 'active' ? "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-bakery-600 text-white shadow-sm" : "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-bakery-100 text-bakery-800";
+            document.getElementById('orderFilterHistoryBtn').className = filter === 'history' ? "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-bakery-600 text-white shadow-sm" : "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-bakery-100 text-bakery-800";
+            
+            const monthContainer = document.getElementById('historyMonthFilterContainer');
+            const clearBtnText = document.getElementById('btnClearViewText');
+
+            if (filter === 'history') {
+                monthContainer.classList.remove('hidden');
+                clearBtnText.textContent = "Padam Sejarah Order Selesai";
+                document.getElementById('statCard1Label').textContent = "Jumlah Order Selesai";
+                document.getElementById('statCard2Label').textContent = "Jumlah Hasil Jualan (Selesai)";
+                document.getElementById('statCard3Label').textContent = "Jumlah Keuntungan (Selesai)";
+            } else {
+                monthContainer.classList.add('hidden');
+                clearBtnText.textContent = "Padam Semua Order Aktif";
+                document.getElementById('statCard1Label').textContent = "Order Aktif Dalam Queue";
+                document.getElementById('statCard2Label').textContent = "Nilai Order Aktif (Gross)";
+                document.getElementById('statCard3Label').textContent = "Anggaran Untung Aktif";
+            }
+
+            renderAdminDashboard();
+        }
+
+        function resetMonthFilter() {
+            document.getElementById('historyMonthPicker').value = '';
+            renderAdminDashboard();
+        }
+
+        window.renderAdminDashboard = function() {
+            const searchQuery = (document.getElementById('adminOrderSearchInput')?.value || '').toLowerCase().trim();
+            const selectedMonthVal = document.getElementById('historyMonthPicker')?.value;
+
+            const targetOrders = window.orders.filter(o => {
+                const isHistory = o.status === 'Completed';
+                const matchesTab = (currentOrderFilter === 'history') ? isHistory : !isHistory;
+                
+                let matchesMonth = true;
+                if (currentOrderFilter === 'history' && selectedMonthVal && o.dateCreated) {
+                    const orderMonthStr = o.dateCreated.substring(0, 7);
+                    matchesMonth = (orderMonthStr === selectedMonthVal);
+                }
+
+                const formattedDateStr = formatTimestamp(o.dateCreated).toLowerCase();
+                const matchesName = (o.customerName || '').toLowerCase().includes(searchQuery);
+                const matchesQueue = (o.queueNo || '').toLowerCase().includes(searchQuery);
+                const matchesDate = formattedDateStr.includes(searchQuery) || (o.dueDate || '').includes(searchQuery);
+
+                return matchesTab && matchesMonth && (matchesName || matchesQueue || matchesDate);
+            });
+
+            const count = targetOrders.length;
+            const totalRevenue = targetOrders.reduce((sum, o) => sum + o.totalAmount, 0);
+            const totalProfit = targetOrders.reduce((sum, o) => sum + o.profit, 0);
+
+            document.getElementById('statTotalOrders').textContent = count;
+            document.getElementById('statTotalRevenue').textContent = `RM ${totalRevenue.toFixed(2)}`;
+            document.getElementById('statTotalProfit').textContent = `RM ${totalProfit.toFixed(2)}`;
+
+            const tableBody = document.getElementById('ordersTableBody');
+            if (targetOrders.length === 0) {
+                tableBody.innerHTML = `<tr><td colspan="9" class="text-center py-8 text-bakery-500">Tiada rekod tempahan dijumpai.</td></tr>`;
+                return;
+            }
+
+            tableBody.innerHTML = targetOrders.map(o => {
+                const hasDesignImg = o.items.some(i => i.customDetails && i.customDetails.designImg);
+                const hasReceipt = !!o.receiptImg;
+
+                return `
+                    <tr class="hover:bg-bakery-50">
+                        <td class="p-3 font-extrabold text-bakery-700">${o.queueNo}</td>
+                        <td class="p-3 font-medium text-bakery-800">${formatTimestamp(o.dateCreated)}</td>
+                        <td class="p-3">
+                            <div class="font-bold text-bakery-900">${o.customerName}</div>
+                            <div class="text-[10px] text-bakery-600">${o.customerPhone}</div>
+                        </td>
+                        <td class="p-3">
+                            <div class="font-bold text-bakery-900">${o.dueDate}</div>
+                            <div class="text-[10px] text-bakery-600">${o.deliveryType}</div>
+                        </td>
+                        <td class="p-3">
+                            <div class="space-y-0.5">
+                                ${o.items.map(i => `<div class="text-[11px]">• ${i.qty}x ${i.name}</div>`).join('')}
+                            </div>
+                        </td>
+                        <td class="p-3 font-bold text-bakery-900">
+                            <div>RM ${o.totalAmount.toFixed(2)}</div>
+                            <div class="text-[9px] text-bakery-500">${o.paymentMethod}</div>
+                        </td>
+                        <td class="p-3">
+                            ${(hasReceipt || hasDesignImg) ? `
+                                <button onclick="viewOrderDetailsAndReceipt('${o.queueNo}')" class="px-2.5 py-1 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg text-[10px] font-bold flex items-center gap-1 shadow-sm">
+                                    <i class="fa-solid fa-eye"></i> Lihat
+                                </button>
+                            ` : '<span class="text-gray-400 text-[10px]">-</span>'}
+                        </td>
+                        <td class="p-3">
+                            <select onchange="updateOrderStatus('${o.fbId}', this.value)" class="text-[11px] font-bold p-1 rounded border border-bakery-300 bg-white">
+                                <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>⏳ Pending</option>
+                                <option value="In Progress" ${o.status === 'In Progress' ? 'selected' : ''}>👩‍🍳 In Progress</option>
+                                <option value="Ready" ${o.status === 'Ready' ? 'selected' : ''}>✅ Ready</option>
+                                <option value="Completed" ${o.status === 'Completed' ? 'selected' : ''}>🎉 Completed</option>
+                            </select>
+                        </td>
+                        <td class="p-3 text-right">
+                            <button onclick="deleteSingleOrder('${o.fbId}')" class="text-rose-600 hover:text-rose-800 font-bold text-xs">Padam</button>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+        };
+
+        function viewOrderDetailsAndReceipt(queueNo) {
+            const order = window.orders.find(o => o.queueNo === queueNo);
+            if (!order) return;
+
+            const content = document.getElementById('receiptModalContent');
+            
+            let itemsHtml = order.items.map((item, idx) => `
+                <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-bakery-50/50'} text-xs text-bakery-900">
+                    <td class="p-2.5 font-bold text-left border-b border-bakery-100">
+                        ${item.name}
+                        ${item.customDetails ? `
+                            <div class="mt-1 bg-amber-50 p-2 rounded-lg text-[10px] text-amber-900 border border-amber-200 space-y-0.5">
+                                ${item.customDetails.text ? `<div><strong>Tulisan:</strong> "${item.customDetails.text}"</div>` : ''}
+                                ${item.customDetails.color ? `<div><strong>Warna:</strong> ${item.customDetails.color}</div>` : ''}
+                                ${item.customDetails.notes ? `<div><strong>Nota:</strong> ${item.customDetails.notes}</div>` : ''}
+                            </div>
+                        ` : ''}
+                    </td>
+                    <td class="p-2.5 text-center border-b border-bakery-100">${item.qty}</td>
+                    <td class="p-2.5 text-right border-b border-bakery-100">RM ${parseFloat(item.price).toFixed(2)}</td>
+                    <td class="p-2.5 text-right font-bold border-b border-bakery-100">RM ${(item.price * item.qty).toFixed(2)}</td>
+                </tr>
+            `).join('');
+
+            let html = `
+                <div class="text-left bg-white border border-bakery-200 p-4 sm:p-5 rounded-2xl space-y-4 shadow-sm" id="printableInvoiceCard">
+                    <!-- Header Kedai -->
+                    <div class="flex justify-between items-start border-b border-bakery-200 pb-3">
+                        <div>
+                            <h2 class="text-xl font-extrabold text-bakery-900 serif">${window.settings.shopName}</h2>
+                            <p class="text-[11px] text-bakery-600 font-medium">${window.settings.shopTagline}</p>
+                            <p class="text-[10px] text-bakery-500 mt-0.5">Tel: +${sanitizeMalaysiaPhone(window.settings.whatsapp)}</p>
+                        </div>
+                        <div class="text-right">
+                            <span class="inline-block bg-bakery-700 text-white font-extrabold px-3 py-1 rounded-lg text-sm shadow-sm">
+                                ${order.queueNo}
+                            </span>
+                            <div class="text-[10px] text-bakery-500 mt-1">Status: <strong>${order.status}</strong></div>
+                        </div>
+                    </div>
+
+                    <!-- Info Pelanggan & Masa -->
+                    <div class="grid grid-cols-2 gap-3 text-xs text-bakery-800 bg-bakery-50/70 p-3 rounded-xl border border-bakery-200/60">
+                        <div>
+                            <div class="text-[10px] uppercase font-bold text-bakery-500">Nama Pelanggan:</div>
+                            <div class="font-bold text-bakery-900">${order.customerName}</div>
+                            <div class="text-[11px] text-bakery-700">${order.customerPhone}</div>
+                        </div>
+                        <div>
+                            <div class="text-[10px] uppercase font-bold text-bakery-500">Masa Order Dibuat:</div>
+                            <div class="font-bold text-bakery-900">${formatTimestamp(order.dateCreated)}</div>
+                        </div>
+                        <div>
+                            <div class="text-[10px] uppercase font-bold text-bakery-500">Tarikh Ambil / Due:</div>
+                            <div class="font-bold text-emerald-700">${order.dueDate}</div>
+                            <div class="text-[10px] text-bakery-600">(${order.deliveryType})</div>
+                        </div>
+                        <div>
+                            <div class="text-[10px] uppercase font-bold text-bakery-500">Kaedah Bayaran:</div>
+                            <div class="font-bold text-bakery-900">${order.paymentMethod}</div>
+                        </div>
+                        ${order.deliveryType === 'Delivery' ? `
+                            <div class="col-span-2 border-t border-bakery-200/60 pt-1.5">
+                                <div class="text-[10px] uppercase font-bold text-bakery-500">Alamat Penghantaran:</div>
+                                <div class="text-xs text-bakery-900 font-medium">${order.address}</div>
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <!-- Jadual Produk -->
+                    <div>
+                        <div class="text-xs font-bold text-bakery-900 mb-2 uppercase tracking-wide">Pecahan Item Tempahan:</div>
+                        <div class="overflow-x-auto border border-bakery-200 rounded-xl">
+                            <table class="w-full">
+                                <thead class="bg-bakery-100 text-bakery-900 text-[11px] font-bold uppercase">
+                                    <tr>
+                                        <th class="p-2 text-left">Item</th>
+                                        <th class="p-2 text-center">Kuantiti</th>
+                                        <th class="p-2 text-right">Harga</th>
+                                        <th class="p-2 text-right">Jumlah</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    ${itemsHtml}
+                                </tbody>
+                                <tfoot>
+                                    <tr class="bg-bakery-100/70 font-extrabold text-xs text-bakery-900">
+                                        <td colspan="3" class="p-2.5 text-right uppercase">Jumlah Keseluruhan:</td>
+                                        <td class="p-2.5 text-right text-emerald-700 text-sm">RM ${order.totalAmount.toFixed(2)}</td>
+                                    </tr>
+                                </tfoot>
+                            </table>
+                        </div>
+                    </div>
+
+                    <!-- Lampiran Resit / Design -->
+                    ${order.receiptImg ? `
+                        <div class="space-y-1.5 pt-2">
+                            <div class="text-xs font-bold text-bakery-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-receipt text-amber-600"></i>
+                                <span>Resit Bayaran QR / Transfer:</span>
+                            </div>
+                            <div class="p-2 bg-gray-50 border rounded-xl flex justify-center">
+                                <img src="${order.receiptImg}" class="max-h-64 object-contain rounded-lg shadow-sm">
+                            </div>
+                        </div>
+                    ` : ''}
+
+                    ${order.items.some(i => i.customDetails && i.customDetails.designImg) ? `
+                        <div class="space-y-1.5 pt-2">
+                            <div class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
+                                <i class="fa-solid fa-image text-amber-600"></i>
+                                <span>Lakaran Contoh Design Custom Pelanggan:</span>
+                            </div>
+                            <div class="grid grid-cols-1 gap-2">
+                                ${order.items.filter(i => i.customDetails && i.customDetails.designImg).map(i => `
+                                    <div class="p-2 bg-amber-50/60 border border-amber-200 rounded-xl text-center space-y-1">
+                                        <div class="text-[11px] font-bold text-amber-900">${i.name}</div>
+                                        <img src="${i.customDetails.designImg}" class="max-h-64 mx-auto object-contain rounded-lg shadow-sm">
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    ` : ''}
+                </div>
+            `;
+
+            content.innerHTML = html;
+            document.getElementById('viewReceiptModal').classList.remove('hidden');
+        }
+
+        function printReceiptContent() {
+            window.print();
+        }
+
+        function updateOrderStatus(fbId, status) {
+            if (window.fbDB && window.fbUpdate && window.fbRef && fbId) {
+                window.fbUpdate(window.fbRef(window.fbDB, `idaleecios/orders/${fbId}`), { status: status });
+            }
+        }
+
+        function deleteSingleOrder(fbId) {
+            openConfirmDialog("Padam Order Ini?", "Adakah anda pasti mahu memadam rekod tempahan ini?", () => {
+                if (window.fbDB && window.fbRemove && window.fbRef && fbId) {
+                    window.fbRemove(window.fbRef(window.fbDB, `idaleecios/orders/${fbId}`));
+                }
+            });
+        }
+
+        function confirmClearSelectedViewOrders() {
+            if (currentOrderFilter === 'history') {
+                openConfirmDialog(
+                    "Padam SEJARAH Order Selesai?",
+                    "AMARAN: Ini akan memadam semua rekod Sejarah Order Selesai sahaja.",
+                    () => {
+                        window.orders.forEach(o => {
+                            if (o.status === 'Completed' && o.fbId) {
+                                window.fbRemove(window.fbRef(window.fbDB, `idaleecios/orders/${o.fbId}`));
+                            }
+                        });
+                    }
+                );
+            } else {
+                openConfirmDialog(
+                    "Padam SEMUA Order Aktif?",
+                    "AMARAN: Ini akan memadam semua rekod Order Aktif yang sedang berjalan.",
+                    () => {
+                        window.orders.forEach(o => {
+                            if (o.status !== 'Completed' && o.fbId) {
+                                window.fbRemove(window.fbRef(window.fbDB, `idaleecios/orders/${o.fbId}`));
+                            }
+                        });
+                    }
+                );
+            }
+        }
+
+        /* TAB 2: PRODUCT MANAGEMENT & CATEGORIES */
+        window.renderAdminCategoryPills = function() {
+            const container = document.getElementById('adminCategoryPills');
+            const catList = ["All", ...window.categories];
+
+            container.innerHTML = catList.map(cat => {
+                const active = cat === currentAdminCategoryFilter;
+                return `
+                    <div class="flex items-center gap-1 bg-white border border-bakery-200 rounded-full px-3 py-1 shadow-sm">
+                        <button onclick="filterAdminCategory('${cat}')" class="text-xs font-bold ${active ? 'text-bakery-600' : 'text-bakery-800'}">
+                            ${cat === 'All' ? 'Semua' : cat}
+                        </button>
+                        ${cat !== 'All' ? `
+                            <button onclick="openCategoryModal('${cat}')" class="text-[10px] text-bakery-400 hover:text-bakery-800 ml-1"><i class="fa-solid fa-pen"></i></button>
+                            <button onclick="deleteCategory('${cat}')" class="text-[10px] text-rose-400 hover:text-rose-700"><i class="fa-solid fa-xmark"></i></button>
+                        ` : ''}
+                    </div>
+                `;
+            }).join('');
+        };
+
+        function filterAdminCategory(cat) {
+            currentAdminCategoryFilter = cat;
+            renderAdminCategoryPills();
+            renderAdminProductsTable();
+        }
+
+        function deleteCategory(cat) {
+            openConfirmDialog(`Padam Kategori '${cat}'?`, "Kategori ini akan dipadamkan daripada pilihan kedai.", () => {
+                window.categories = window.categories.filter(c => c !== cat);
+                if (window.fbDB && window.fbSet && window.fbRef) {
+                    window.fbSet(window.fbRef(window.fbDB, 'idaleecios/categories'), window.categories);
+                }
+                if (currentAdminCategoryFilter === cat) currentAdminCategoryFilter = 'All';
+                if (currentCategory === cat) currentCategory = 'All';
+                window.renderCategories();
+                window.renderProducts();
+                renderAdminCategoryPills();
+                renderAdminProductsTable();
+            });
+        }
+
+        window.renderAdminProductsTable = function() {
+            const tableBody = document.getElementById('adminProductsTableBody');
+            const filteredProducts = window.products.filter(p => currentAdminCategoryFilter === 'All' || p.category === currentAdminCategoryFilter);
+
+            tableBody.innerHTML = filteredProducts.map(p => `
+                <tr class="hover:bg-bakery-50">
+                    <td class="p-3">
+                        <img src="${p.image}" class="w-10 h-10 rounded-lg object-cover bg-bakery-100">
+                    </td>
+                    <td class="p-3 font-bold text-bakery-900">${p.name}</td>
+                    <td class="p-3"><span class="bg-bakery-100 px-2 py-0.5 rounded text-[10px] font-semibold">${p.category}</span></td>
+                    <td class="p-3 font-bold text-emerald-700">RM ${parseFloat(p.price).toFixed(2)}</td>
+                    <td class="p-3 text-bakery-600">RM ${parseFloat(p.costPrice || 0).toFixed(2)}</td>
+                    <td class="p-3">
+                        ${p.badge ? `<span class="bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded font-bold">${p.badge}</span>` : '-'}
+                    </td>
+                    <td class="p-3 font-semibold">
+                        ${p.allowCustom ? '<span class="text-emerald-600 font-bold">Ya 🎨</span>' : 'Tidak'}
+                    </td>
+                    <td class="p-3 text-right space-x-2">
+                        <button onclick="editProduct('${p.id}')" class="text-bakery-600 hover:underline font-bold">Edit</button>
+                        <button onclick="deleteProduct('${p.id}')" class="text-rose-600 hover:underline font-bold">Padam</button>
+                    </td>
+                </tr>
+            `).join('');
+        };
+
+        function populateCategoryDropdown(selectedCat = "") {
+            const select = document.getElementById('prodCategorySelect');
+            select.innerHTML = window.categories.map(c => `<option value="${c}" ${c === selectedCat ? 'selected' : ''}>${c}</option>`).join('');
+        }
+
+        function openProductFormModal(prodId = null) {
+            document.getElementById('productForm').reset();
+            document.getElementById('prodEditId').value = '';
+            tempProductImgBase64 = null;
+            document.getElementById('prodImgPreviewContainer').classList.add('hidden');
+            populateCategoryDropdown();
+
+            if (prodId) {
+                const p = window.products.find(item => item.id === prodId);
+                if (p) {
+                    document.getElementById('productFormTitle').textContent = "Edit Jualan Produk";
+                    document.getElementById('prodEditId').value = p.id;
+                    document.getElementById('prodName').value = p.name;
+                    document.getElementById('prodPrice').value = p.price;
+                    document.getElementById('prodCost').value = p.costPrice || (p.price * 0.4);
+                    populateCategoryDropdown(p.category);
+                    document.getElementById('prodBadge').value = p.badge || '';
+                    document.getElementById('prodDesc').value = p.description || '';
+                    document.getElementById('prodAllowCustom').checked = !!p.allowCustom;
+                    tempProductImgBase64 = p.image;
+                    document.getElementById('prodImgPreview').src = p.image;
+                    document.getElementById('prodImgPreviewContainer').classList.remove('hidden');
+                }
+            } else {
+                document.getElementById('productFormTitle').textContent = "Tambah Produk Jualan Baru";
+            }
+            document.getElementById('productFormModal').classList.remove('hidden');
+        }
+
+        function closeProductFormModal() {
+            document.getElementById('productFormModal').classList.add('hidden');
+        }
+
+        async function handleProductImgUpload(e) {
+            const file = e.target.files[0];
+            if (file) {
+                try {
+                    tempProductImgBase64 = await fileToDataURL(file, 600, 0.7);
+                    document.getElementById('prodImgPreview').src = tempProductImgBase64;
+                    document.getElementById('prodImgPreviewContainer').classList.remove('hidden');
+                } catch (err) {
+                    alert("Gagal membaca gambar produk!");
+                }
+            }
+        }
+
+        function saveProduct(e) {
+            e.preventDefault();
+            const editId = document.getElementById('prodEditId').value;
+            
+            if (!tempProductImgBase64) {
+                alert("Sila muat naik gambar produk terlebih dahulu!");
+                return;
+            }
+
+            const keyId = editId || `prod-${Date.now()}`;
+            const newProd = {
+                name: document.getElementById('prodName').value.trim(),
+                price: parseFloat(document.getElementById('prodPrice').value),
+                costPrice: parseFloat(document.getElementById('prodCost').value),
+                category: document.getElementById('prodCategorySelect').value,
+                badge: document.getElementById('prodBadge').value.trim(),
+                image: tempProductImgBase64,
+                description: document.getElementById('prodDesc').value.trim(),
+                allowCustom: document.getElementById('prodAllowCustom').checked
+            };
+
+            if (window.fbDB && window.fbSet && window.fbRef) {
+                window.fbSet(window.fbRef(window.fbDB, `idaleecios/products/${keyId}`), newProd);
+            }
+
+            closeProductFormModal();
+        }
+
+        function editProduct(id) {
+            openProductFormModal(id);
+        }
+
+        function deleteProduct(id) {
+            openConfirmDialog("Padam Produk Ini?", "Item jualan ini akan dipadamkan daripada katalog kedai.", () => {
+                if (window.fbDB && window.fbRemove && window.fbRef) {
+                    window.fbRemove(window.fbRef(window.fbDB, `idaleecios/products/${id}`));
+                }
+            });
+        }
+
+        /* TAB 3: SHOP SETTINGS & FILE UPLOADS */
+        function loadSettingsFormValues() {
+            document.getElementById('settingShopName').value = window.settings.shopName || "IDALEECIOS";
+            document.getElementById('settingShopTagline').value = window.settings.shopTagline;
+
+            document.getElementById('settingBannerBadge').value = window.settings.bannerBadge || "✨ 100% Homebaked & Premium Quality";
+            document.getElementById('settingBannerTitle').value = window.settings.bannerTitle || "IDALEECIOS BAKERY";
+            document.getElementById('settingBannerDesc').value = window.settings.bannerDesc || "Selamat datang ke kedai kek rasmi kami!";
+            
+            document.getElementById('settingFooterDesc').value = window.settings.footerDesc || "Kami menyediakan pelbagai kek tempahan khas, kek hari jadi, dan pencuci mulut segar setiap hari menggunakan bahan halal premium.";
+
+            document.getElementById('settingWhatsapp').value = window.settings.whatsapp;
+            document.getElementById('settingMinDays').value = window.settings.minDaysNotice;
+            document.getElementById('settingIg').value = window.settings.ig;
+            document.getElementById('settingAddress').value = window.settings.address;
+            document.getElementById('settingHours').value = window.settings.hours;
+            document.getElementById('settingAdminUser').value = window.settings.adminUser;
+            document.getElementById('settingAdminPass').value = window.settings.adminPass;
+        }
+
+        async function handleLogoFileUpload(e) {
+            const file = e.target.files[0];
+            if (file) {
+                window.settings.logoUrl = await fileToDataURL(file, 400, 0.7);
+            }
+        }
+
+        async function handleQrFileUpload(e) {
+            const file = e.target.files[0];
+            if (file) {
+                window.settings.qrUrl = await fileToDataURL(file, 600, 0.8);
+            }
+        }
+
+        function saveShopSettings(e) {
+            e.preventDefault();
+
+            window.settings.shopName = document.getElementById('settingShopName').value.trim();
+            window.settings.shopTagline = document.getElementById('settingShopTagline').value.trim();
+
+            window.settings.bannerBadge = document.getElementById('settingBannerBadge').value.trim();
+            window.settings.bannerTitle = document.getElementById('settingBannerTitle').value.trim();
+            window.settings.bannerDesc = document.getElementById('settingBannerDesc').value.trim();
+            window.settings.footerDesc = document.getElementById('settingFooterDesc').value.trim();
+
+            const rawPhone = document.getElementById('settingWhatsapp').value.trim();
+            window.settings.whatsapp = sanitizeMalaysiaPhone(rawPhone);
+
+            window.settings.minDaysNotice = parseInt(document.getElementById('settingMinDays').value) || 2;
+            window.settings.ig = document.getElementById('settingIg').value.trim();
+            window.settings.address = document.getElementById('settingAddress').value.trim();
+            window.settings.hours = document.getElementById('settingHours').value.trim();
+            window.settings.adminUser = document.getElementById('settingAdminUser').value.trim();
+            window.settings.adminPass = document.getElementById('settingAdminPass').value.trim();
+
+            if (window.fbDB && window.fbSet && window.fbRef) {
+                window.fbSet(window.fbRef(window.fbDB, 'idaleecios/settings'), window.settings);
+            }
+
+            window.applyShopSettingsUI();
+            alert("Tetapan kedai & branding berjaya dikemaskini di SELURUH laman web!");
+        }
+    </script>
+</body>
+</html>
