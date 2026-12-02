@@ -4,13 +4,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title id="pageTitle">IDALEECIOS - Tempahan Kek Online</title>
-    
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
-    
     <!-- FontAwesome Icons -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -211,9 +208,11 @@
                 
                 <!-- Secret Seller Access Icons -->
                 <div class="flex items-center gap-3">
+                    <!-- Monitor Dashboard Icon -->
                     <button onclick="openAdminModal('orders')" title="Seller Monitor Dashboard" class="opacity-60 hover:opacity-100 hover:scale-125 transition text-base p-1 text-bakery-300">
                         📺
                     </button>
+                    <!-- Admin Edit Products & Settings Lock Icon -->
                     <button onclick="openAdminModal('settings')" title="Akses Seller / Admin" class="opacity-50 hover:opacity-100 hover:scale-125 transition text-sm p-1 text-bakery-400">
                         🔒
                     </button>
@@ -486,7 +485,7 @@
             </div>
         </div>
 
-        <!-- POPUP KATEGORI JUALAN KEDAI -->
+        <!-- POPUP KATEGORI JUALAN KEDAI (SEPARATE TOP Z-INDEX MODAL z-[9999]) -->
         <div id="categoryModal" class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/70 hidden backdrop-blur-sm">
             <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-bakery-200">
                 <div class="p-4 bg-bakery-800 text-white flex justify-between items-center">
@@ -541,6 +540,7 @@
                             <div class="relative">
                                 <input type="password" id="adminPass" required placeholder="Default: admin123" 
                                        class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-bakery-300 focus:ring-2 focus:ring-bakery-500 text-sm">
+                                <!-- Press & Hold Eye Button -->
                                 <button type="button" id="btnShowLoginPass"
                                         title="Tekan & Tahan untuk lihat password"
                                         class="absolute right-3 top-3 text-bakery-400 hover:text-bakery-700 cursor-pointer select-none">
@@ -616,14 +616,14 @@
                                 </button>
                             </div>
 
-                            <!-- Filter Bulan & Tahun -->
+                            <!-- Filter Bulan & Tahun (Tunjuk Bila View History) -->
                             <div id="historyMonthFilterContainer" class="hidden flex items-center gap-2">
                                 <label class="text-xs font-bold text-bakery-800">Bulan/Tahun:</label>
                                 <input type="month" id="historyMonthPicker" onchange="renderAdminDashboard()" class="px-2.5 py-1.5 rounded-lg border border-bakery-300 text-xs bg-white font-bold text-bakery-900">
                                 <button onclick="resetMonthFilter()" class="text-[11px] font-bold text-bakery-600 hover:underline">Semua</button>
                             </div>
 
-                            <!-- Action Buttons -->
+                            <!-- Padam Safe Action Buttons -->
                             <div class="w-full lg:w-auto text-right">
                                 <button id="btnClearCurrentView" onclick="confirmClearSelectedViewOrders()" class="text-xs bg-rose-100 text-rose-700 hover:bg-rose-200 px-3.5 py-2 rounded-xl font-bold flex items-center gap-1.5 justify-center w-full lg:w-auto">
                                     <i class="fa-solid fa-trash"></i>
@@ -741,11 +741,12 @@
                                         <input type="text" id="settingShopTagline" required class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs">
                                     </div>
 
+                                    <!-- WhatsApp Phone Number with helper note -->
                                     <div>
                                         <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">No WhatsApp Owner *</label>
                                         <input type="text" id="settingWhatsapp" required placeholder="60123456789" class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs font-bold">
                                         <p class="text-[11px] text-amber-800 font-semibold mt-1">
-                                            ⚠️ Mesti bermula dengan kod negara <strong>60</strong> (Contoh: <strong>60123456789</strong>).
+                                            ⚠️ Mesti bermula dengan kod negara <strong>60</strong> (Contoh: <strong>60123456789</strong>). Sistem akan menukar nombor 01X secara automatik.
                                         </p>
                                     </div>
 
@@ -763,6 +764,7 @@
                                     </div>
                                 </div>
 
+                                <!-- Dynamic Footer Description Edit Field -->
                                 <div>
                                     <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Penerangan / Bio Footer Kedai *</label>
                                     <textarea id="settingFooterDesc" rows="2" required placeholder="Tuliskan ayat penerangan kedai di bahagian footer..." class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs"></textarea>
@@ -787,7 +789,7 @@
 
                             <hr class="border-bakery-200">
 
-                            <!-- Admin Credentials Change -->
+                            <!-- Admin Credentials Change with Hold Eye Button -->
                             <div class="space-y-4">
                                 <h4 class="font-bold text-bakery-900 text-sm">
                                     <i class="fa-solid fa-key text-bakery-600 mr-1"></i> Tukar Kelayakan Akses Seller (Login Admin)
@@ -802,6 +804,7 @@
                                         <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Password Baru</label>
                                         <div class="relative">
                                             <input type="password" id="settingAdminPass" required class="w-full pl-3 pr-9 py-2 rounded-xl border border-bakery-300 text-xs">
+                                            <!-- Press & Hold Eye Button for Setting Pass -->
                                             <button type="button" id="btnShowSettingPass"
                                                     title="Tekan & Tahan untuk lihat password"
                                                     class="absolute right-2.5 top-2 text-bakery-400 hover:text-bakery-700 cursor-pointer select-none">
@@ -913,82 +916,10 @@
 
     </div>
 
-    <!-- FIREBASE REALTIME DATABASE MODULE INTEGRATION -->
-    <script type="module">
-        import { initializeApp } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-app.js";
-        import { getDatabase, ref, set, onValue, push, remove, update } from "https://www.gstatic.com/firebasejs/10.8.0/firebase-database.js";
-
-        // Realtime Firebase Credentials
-        const firebaseConfig = {
-            apiKey: "AIzaSyA90P9xq8X2fuANJqfot9kDIbFrQcZTdbk",
-            authDomain: "idaleecious.firebaseapp.com",
-            databaseURL: "https://idaleecious-default-rtdb.asia-southeast1.firebasedatabase.app",
-            projectId: "idaleecious",
-            storageBucket: "idaleecious.firebasestorage.app",
-            messagingSenderId: "759800418830",
-            appId: "1:759800418830:web:914e360c32bffdcbd1225f",
-            measurementId: "G-SNH5PYMVT7"
-        };
-
-        const app = initializeApp(firebaseConfig);
-        const db = getDatabase(app);
-
-        // Expose Firebase DB references globally for inline functions
-        window.fbDB = db;
-        window.fbRef = ref;
-        window.fbSet = set;
-        window.fbPush = push;
-        window.fbRemove = remove;
-        window.fbUpdate = update;
-
-        // Firebase Sync Listeners
-        onValue(ref(db, 'idaleecios/settings'), (snapshot) => {
-            if (snapshot.exists()) {
-                window.settings = snapshot.val();
-                localStorage.setItem('bakery_settings', JSON.stringify(window.settings));
-                window.applyShopSettingsUI();
-            }
-        });
-
-        onValue(ref(db, 'idaleecios/categories'), (snapshot) => {
-            if (snapshot.exists()) {
-                window.categories = Object.values(snapshot.val());
-                localStorage.setItem('bakery_categories', JSON.stringify(window.categories));
-                window.renderCategories();
-                if (window.isAdminLoggedIn) window.renderAdminCategoryPills();
-            }
-        });
-
-        onValue(ref(db, 'idaleecios/products'), (snapshot) => {
-            if (snapshot.exists()) {
-                const data = snapshot.val();
-                window.products = Object.keys(data).map(k => ({ id: k, ...data[k] }));
-                localStorage.setItem('bakery_products', JSON.stringify(window.products));
-                window.renderProducts();
-                if (window.isAdminLoggedIn) window.renderAdminProductsTable();
-            } else {
-                window.products = [];
-                window.renderProducts();
-            }
-        });
-
-        onValue(ref(db, 'idaleecios/orders'), (snapshot) => {
-            if (snapshot.exists()) {
-                const data = snapshot.val();
-                window.orders = Object.keys(data).map(k => ({ fbId: k, ...data[k] })).reverse();
-                localStorage.setItem('bakery_orders', JSON.stringify(window.orders));
-                if (window.isAdminLoggedIn) window.renderAdminDashboard();
-            } else {
-                window.orders = [];
-                if (window.isAdminLoggedIn) window.renderAdminDashboard();
-            }
-        });
-    </script>
-
     <!-- JAVASCRIPT APPLICATION LOGIC -->
     <script>
         /* ----------------------------------------------------
-           HELPER FNS: FILE READER & UTILS
+           HELPER FNS: FILE READER TO DATA URL & SANITIZATION
         ---------------------------------------------------- */
         function fileToDataURL(file, maxWidth = 800, quality = 0.7) {
             return new Promise((resolve, reject) => {
@@ -1044,7 +975,7 @@
         }
 
         /* ----------------------------------------------------
-           DEFAULT INITIAL DATA & STATE
+           DEFAULT INITIAL DATA & STATE FOR IDALEECIOS
         ---------------------------------------------------- */
         const DEFAULT_SETTINGS = {
             shopName: "IDALEECIOS",
@@ -1088,21 +1019,32 @@
                 allowCustom: true,
                 image: createSvgDataUrl("Chocolate Fudge", "#76321b", "#fffaf5"),
                 description: "Kek coklat lembap padat dengan topping ganache coklat gelap premium 70%."
+            },
+            {
+                id: "prod-3",
+                name: "Strawberry Shortcake",
+                price: 78.00,
+                costPrice: 30.00,
+                category: "Birthday Cakes",
+                badge: "Fresh Fruit",
+                allowCustom: true,
+                image: createSvgDataUrl("Strawberry Shortcake", "#fde047", "#dc6129"),
+                description: "Kek span gebu dilapisi krim segar Jepun dan hirisan buah strawberi segar."
             }
         ];
 
-        // Global State
-        window.settings = JSON.parse(localStorage.getItem('bakery_settings')) || DEFAULT_SETTINGS;
-        window.categories = JSON.parse(localStorage.getItem('bakery_categories')) || DEFAULT_CATEGORIES;
-        window.products = JSON.parse(localStorage.getItem('bakery_products')) || INITIAL_PRODUCTS;
-        window.orders = JSON.parse(localStorage.getItem('bakery_orders')) || [];
+        // Persistent State
+        let settings = JSON.parse(localStorage.getItem('bakery_settings')) || DEFAULT_SETTINGS;
+        let categories = JSON.parse(localStorage.getItem('bakery_categories')) || DEFAULT_CATEGORIES;
+        let products = JSON.parse(localStorage.getItem('bakery_products')) || INITIAL_PRODUCTS;
+        let orders = JSON.parse(localStorage.getItem('bakery_orders')) || [];
         let cart = JSON.parse(localStorage.getItem('bakery_cart')) || [];
         let queueCounter = parseInt(localStorage.getItem('bakery_queue_counter')) || 1001;
         
         let currentCategory = "All";
         let currentAdminCategoryFilter = "All";
         let currentOrderFilter = "active";
-        window.isAdminLoggedIn = false;
+        let isAdminLoggedIn = false;
         
         let tempReceiptBase64 = null;
         let tempCustomDesignBase64 = null;
@@ -1147,43 +1089,43 @@
         }
 
         /* ----------------------------------------------------
-           GLOBAL SHOP SETTINGS RENDER
+           GLOBAL SHOP SETTINGS & DYNAMIC BRANDING RENDER
         ---------------------------------------------------- */
-        window.applyShopSettingsUI = function() {
-            const currentName = window.settings.shopName || "IDALEECIOS";
+        function applyShopSettingsUI() {
+            const currentName = settings.shopName || "IDALEECIOS";
             
             document.getElementById('pageTitle').textContent = `${currentName} - Tempahan Kek Online`;
             document.getElementById('shopNameText').textContent = currentName;
-            document.getElementById('shopTaglineText').textContent = window.settings.shopTagline;
-            document.getElementById('shopLogoImg').src = window.settings.logoUrl;
+            document.getElementById('shopTaglineText').textContent = settings.shopTagline;
+            document.getElementById('shopLogoImg').src = settings.logoUrl;
 
-            document.getElementById('bannerBadgeText').textContent = window.settings.bannerBadge || "✨ 100% Homebaked & Premium Quality";
-            document.getElementById('bannerTitleText').textContent = window.settings.bannerTitle || `${currentName} BAKERY`;
-            document.getElementById('bannerDescText').textContent = window.settings.bannerDesc || "Selamat datang ke kedai kek rasmi kami!";
+            document.getElementById('bannerBadgeText').textContent = settings.bannerBadge || "✨ 100% Homebaked & Premium Quality";
+            document.getElementById('bannerTitleText').textContent = settings.bannerTitle || `${currentName} BAKERY`;
+            document.getElementById('bannerDescText').textContent = settings.bannerDesc || "Selamat datang ke kedai kek rasmi kami!";
 
             document.getElementById('footerShopName').textContent = currentName;
-            document.getElementById('footerShopDesc').textContent = window.settings.footerDesc || "Kami menyediakan pelbagai kek tempahan khas, kek hari jadi, dan pencuci mulut segar setiap hari menggunakan bahan halal premium.";
+            document.getElementById('footerShopDesc').textContent = settings.footerDesc || "Kami menyediakan pelbagai kek tempahan khas, kek hari jadi, dan pencuci mulut segar setiap hari menggunakan bahan halal premium.";
             document.getElementById('footerCopyrightName').textContent = currentName;
             document.getElementById('adminModalShopTitle').textContent = `Panel Kawalan Seller Kedai (${currentName})`;
             
-            document.getElementById('footerIgLink').textContent = window.settings.ig;
-            document.getElementById('footerIgLink').href = `https://instagram.com/${window.settings.ig.replace('@', '')}`;
+            document.getElementById('footerIgLink').textContent = settings.ig;
+            document.getElementById('footerIgLink').href = `https://instagram.com/${settings.ig.replace('@', '')}`;
             
-            const cleanPhone = sanitizeMalaysiaPhone(window.settings.whatsapp);
+            const cleanPhone = sanitizeMalaysiaPhone(settings.whatsapp);
             document.getElementById('footerPhoneText').textContent = `+${cleanPhone}`;
-            document.getElementById('footerAddressText').textContent = window.settings.address;
-            document.getElementById('footerHoursText').innerHTML = window.settings.hours.replace('|', '<br>');
+            document.getElementById('footerAddressText').textContent = settings.address;
+            document.getElementById('footerHoursText').innerHTML = settings.hours.replace('|', '<br>');
 
-            document.getElementById('minDaysNoticeLabel').textContent = window.settings.minDaysNotice || 2;
-            document.getElementById('checkoutQrImg').src = window.settings.qrUrl || DEFAULT_SETTINGS.qrUrl;
-        };
+            document.getElementById('minDaysNoticeLabel').textContent = settings.minDaysNotice || 2;
+            document.getElementById('checkoutQrImg').src = settings.qrUrl || DEFAULT_SETTINGS.qrUrl;
+        }
 
         /* ----------------------------------------------------
            CATEGORY & PRODUCT RENDER
         ---------------------------------------------------- */
-        window.renderCategories = function() {
+        function renderCategories() {
             const container = document.getElementById('categoryContainer');
-            const catList = ["All", ...window.categories];
+            const catList = ["All", ...categories];
 
             container.innerHTML = catList.map(cat => {
                 const active = cat === currentCategory;
@@ -1198,22 +1140,22 @@
                     </button>
                 `;
             }).join('');
-        };
+        }
 
         function selectCategory(cat) {
             currentCategory = cat;
-            window.renderCategories();
-            window.renderProducts();
+            renderCategories();
+            renderProducts();
         }
 
-        window.renderProducts = function() {
+        function renderProducts() {
             const searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
             const grid = document.getElementById('productsGrid');
             const emptyState = document.getElementById('emptyState');
 
-            const filtered = window.products.filter(p => {
+            const filtered = products.filter(p => {
                 const matchesCategory = currentCategory === 'All' || p.category === currentCategory;
-                const matchesSearch = p.name.toLowerCase().includes(searchQuery) || (p.description || '').toLowerCase().includes(searchQuery);
+                const matchesSearch = p.name.toLowerCase().includes(searchQuery) || p.description.toLowerCase().includes(searchQuery);
                 return matchesCategory && matchesSearch;
             });
 
@@ -1247,7 +1189,7 @@
                         <div class="p-4 space-y-2">
                             <div class="text-[11px] font-bold text-bakery-500 uppercase tracking-wider">${p.category}</div>
                             <h3 class="font-bold text-bakery-900 text-base group-hover:text-bakery-600 transition leading-snug">${p.name}</h3>
-                            <p class="text-xs text-bakery-700/80 line-clamp-2 leading-relaxed">${p.description || ''}</p>
+                            <p class="text-xs text-bakery-700/80 line-clamp-2 leading-relaxed">${p.description}</p>
                         </div>
                     </div>
 
@@ -1265,10 +1207,10 @@
                     </div>
                 </div>
             `).join('');
-        };
+        }
 
         /* ----------------------------------------------------
-           CART / BUCKET LOGIC
+           CART / BUCKET DRAWER LOGIC
         ---------------------------------------------------- */
         function toggleCartDrawer(open) {
             const drawer = document.getElementById('cartDrawer');
@@ -1289,7 +1231,7 @@
         }
 
         function handleAddToCartClick(prodId) {
-            const product = window.products.find(p => p.id === prodId);
+            const product = products.find(p => p.id === prodId);
             if (!product) return;
 
             if (product.allowCustom) {
@@ -1436,7 +1378,7 @@
         function confirmAddCustomProduct(e) {
             e.preventDefault();
             const prodId = document.getElementById('customProductId').value;
-            const product = window.products.find(p => p.id === prodId);
+            const product = products.find(p => p.id === prodId);
             if (!product) return;
 
             const customDetails = {
@@ -1457,7 +1399,7 @@
             if (cart.length === 0) return;
             toggleCartDrawer(false);
 
-            const minDays = window.settings.minDaysNotice || 2;
+            const minDays = settings.minDaysNotice || 2;
             const today = new Date();
             const minDate = new Date(today);
             minDate.setDate(today.getDate() + minDays);
@@ -1532,6 +1474,7 @@
             }
         }
 
+        // STEP 1: FORM SUBMIT -> SHOW WHATSAPP CONFIRMATION MODAL (NOT SAVED YET)
         function handleCheckoutFormSubmit(e) {
             e.preventDefault();
 
@@ -1552,6 +1495,7 @@
             const totalCost = cart.reduce((sum, i) => sum + ((i.costPrice || (i.price * 0.4)) * i.qty), 0);
             const createdTimestamp = new Date().toISOString();
 
+            // Prepare Order Object (Pending confirmation)
             pendingOrderData = {
                 queueNo: queueNo,
                 dateCreated: createdTimestamp,
@@ -1569,6 +1513,7 @@
                 status: 'Pending'
             };
 
+            // Display Summary in Final Confirmation Modal
             const waSummary = document.getElementById('waConfirmSummaryBox');
             waSummary.innerHTML = `
                 <div><strong>No. Giliran Tempahan:</strong> <span class="text-bakery-700 font-extrabold">${queueNo}</span></div>
@@ -1587,20 +1532,21 @@
             document.getElementById('checkoutModal').classList.remove('hidden');
         }
 
+        // STEP 2: USER CLICKS "HANTAR WA" -> SAVE TO STORAGE & OPEN WA DIRECTLY
         function executeFinalWhatsAppOrder() {
             if (!pendingOrderData) return;
 
+            // Increment and persist counter
             queueCounter++;
             localStorage.setItem('bakery_queue_counter', queueCounter.toString());
 
-            // Save to Firebase Realtime Database
-            if (window.fbDB && window.fbPush && window.fbRef) {
-                const newOrderRef = window.fbPush(window.fbRef(window.fbDB, 'idaleecios/orders'));
-                window.fbSet(newOrderRef, pendingOrderData);
-            }
+            // Save order to LocalStorage
+            orders.unshift(pendingOrderData);
+            localStorage.setItem('bakery_orders', JSON.stringify(orders));
 
+            // Generate WhatsApp Text
             let waMsg = `*TEMPAHAN KEK BARU - ${pendingOrderData.queueNo}*\n`;
-            waMsg += `Kedai: ${window.settings.shopName}\n`;
+            waMsg += `Kedai: ${settings.shopName}\n`;
             waMsg += `Masa Order: ${formatTimestamp(pendingOrderData.dateCreated)}\n`;
             waMsg += `------------------------------------\n`;
             waMsg += `*NAMA:* ${pendingOrderData.customerName}\n`;
@@ -1631,13 +1577,15 @@
             waMsg += `*JUMLAH KESELURUHAN:* RM ${pendingOrderData.totalAmount.toFixed(2)}\n\n`;
             waMsg += `Terima kasih! Sila semak tempahan saya.`;
 
+            // Reset cart & temporary state
             cart = [];
             saveCart();
             updateCartUI();
             pendingOrderData = null;
             document.getElementById('waConfirmModal').classList.add('hidden');
 
-            const cleanPhone = sanitizeMalaysiaPhone(window.settings.whatsapp);
+            // Open WhatsApp
+            const cleanPhone = sanitizeMalaysiaPhone(settings.whatsapp);
             const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(waMsg)}`;
             window.open(waUrl, '_blank');
         }
@@ -1661,7 +1609,7 @@
         }
 
         /* ----------------------------------------------------
-           POPUP MODAL UNTUK TAMBAH / EDIT KATEGORI
+           POPUP MODAL UNTUK TAMBAH / EDIT KATEGORI (z-[9999])
         ---------------------------------------------------- */
         function openCategoryModal(oldCat = null) {
             document.getElementById('categoryForm').reset();
@@ -1688,25 +1636,26 @@
             if (!newCat) return;
 
             if (oldCat) {
-                const index = window.categories.indexOf(oldCat);
+                const index = categories.indexOf(oldCat);
                 if (index > -1) {
-                    window.categories[index] = newCat;
-                    window.products.forEach(p => { if (p.category === oldCat) p.category = newCat; });
+                    categories[index] = newCat;
+                    products.forEach(p => { if (p.category === oldCat) p.category = newCat; });
+                    if (currentAdminCategoryFilter === oldCat) currentAdminCategoryFilter = newCat;
+                    if (currentCategory === oldCat) currentCategory = newCat;
                 }
             } else {
-                if (!window.categories.includes(newCat)) {
-                    window.categories.push(newCat);
+                if (!categories.includes(newCat)) {
+                    categories.push(newCat);
                 }
             }
 
-            // Sync Firebase Realtime
-            if (window.fbDB && window.fbSet && window.fbRef) {
-                window.fbSet(window.fbRef(window.fbDB, 'idaleecios/categories'), window.categories);
-            }
-
-            window.renderCategories();
+            localStorage.setItem('bakery_categories', JSON.stringify(categories));
+            localStorage.setItem('bakery_products', JSON.stringify(products));
+            
+            renderCategories();
+            renderProducts();
             renderAdminCategoryPills();
-            window.renderAdminProductsTable();
+            renderAdminProductsTable();
             closeCategoryModal();
         }
 
@@ -1715,7 +1664,7 @@
         ---------------------------------------------------- */
         function openAdminModal(defaultTab = 'orders') {
             document.getElementById('adminModal').classList.remove('hidden');
-            if (window.isAdminLoggedIn) {
+            if (isAdminLoggedIn) {
                 document.getElementById('adminLoginSection').classList.add('hidden');
                 document.getElementById('adminDashboardSection').classList.remove('hidden');
                 switchAdminTab(defaultTab);
@@ -1734,8 +1683,8 @@
             const u = document.getElementById('adminUser').value;
             const p = document.getElementById('adminPass').value;
 
-            if (u === window.settings.adminUser && p === window.settings.adminPass) {
-                window.isAdminLoggedIn = true;
+            if (u === settings.adminUser && p === settings.adminPass) {
+                isAdminLoggedIn = true;
                 document.getElementById('loginErrorMsg').classList.add('hidden');
                 openAdminModal('orders');
             } else {
@@ -1744,7 +1693,7 @@
         }
 
         function logoutAdmin() {
-            window.isAdminLoggedIn = false;
+            isAdminLoggedIn = false;
             openAdminModal();
         }
 
@@ -1770,7 +1719,7 @@
             if (tab === 'settings') loadSettingsFormValues();
         }
 
-        /* TAB 1: ORDER MONITORING */
+        /* TAB 1: ORDER MONITORING & HISTORY WITH MONTH/YEAR FILTER */
         function setOrderFilter(filter) {
             currentOrderFilter = filter;
             document.getElementById('orderFilterActiveBtn').className = filter === 'active' ? "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-bakery-600 text-white shadow-sm" : "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-bakery-100 text-bakery-800";
@@ -1801,11 +1750,11 @@
             renderAdminDashboard();
         }
 
-        window.renderAdminDashboard = function() {
+        function renderAdminDashboard() {
             const searchQuery = (document.getElementById('adminOrderSearchInput')?.value || '').toLowerCase().trim();
             const selectedMonthVal = document.getElementById('historyMonthPicker')?.value;
 
-            const targetOrders = window.orders.filter(o => {
+            const targetOrders = orders.filter(o => {
                 const isHistory = o.status === 'Completed';
                 const matchesTab = (currentOrderFilter === 'history') ? isHistory : !isHistory;
                 
@@ -1838,6 +1787,8 @@
             }
 
             tableBody.innerHTML = targetOrders.map(o => {
+                const originalIndex = orders.findIndex(item => item.queueNo === o.queueNo);
+                
                 const hasDesignImg = o.items.some(i => i.customDetails && i.customDetails.designImg);
                 const hasReceipt = !!o.receiptImg;
 
@@ -1870,7 +1821,7 @@
                             ` : '<span class="text-gray-400 text-[10px]">-</span>'}
                         </td>
                         <td class="p-3">
-                            <select onchange="updateOrderStatus('${o.fbId}', this.value)" class="text-[11px] font-bold p-1 rounded border border-bakery-300 bg-white">
+                            <select onchange="updateOrderStatus(${originalIndex}, this.value)" class="text-[11px] font-bold p-1 rounded border border-bakery-300 bg-white">
                                 <option value="Pending" ${o.status === 'Pending' ? 'selected' : ''}>⏳ Pending</option>
                                 <option value="In Progress" ${o.status === 'In Progress' ? 'selected' : ''}>👩‍🍳 In Progress</option>
                                 <option value="Ready" ${o.status === 'Ready' ? 'selected' : ''}>✅ Ready</option>
@@ -1878,15 +1829,16 @@
                             </select>
                         </td>
                         <td class="p-3 text-right">
-                            <button onclick="deleteSingleOrder('${o.fbId}')" class="text-rose-600 hover:text-rose-800 font-bold text-xs">Padam</button>
+                            <button onclick="deleteSingleOrder(${originalIndex})" class="text-rose-600 hover:text-rose-800 font-bold text-xs">Padam</button>
                         </td>
                     </tr>
                 `;
             }).join('');
-        };
+        }
 
+        /* POPUP LIHAT RESIT & DESIGN IMAGE (HIGH Z-INDEX z-[9999]) */
         function viewOrderDetailsAndReceipt(queueNo) {
-            const order = window.orders.find(o => o.queueNo === queueNo);
+            const order = orders.find(o => o.queueNo === queueNo);
             if (!order) return;
 
             const content = document.getElementById('receiptModalContent');
@@ -1914,9 +1866,9 @@
                     <!-- Header Kedai -->
                     <div class="flex justify-between items-start border-b border-bakery-200 pb-3">
                         <div>
-                            <h2 class="text-xl font-extrabold text-bakery-900 serif">${window.settings.shopName}</h2>
-                            <p class="text-[11px] text-bakery-600 font-medium">${window.settings.shopTagline}</p>
-                            <p class="text-[10px] text-bakery-500 mt-0.5">Tel: +${sanitizeMalaysiaPhone(window.settings.whatsapp)}</p>
+                            <h2 class="text-xl font-extrabold text-bakery-900 serif">${settings.shopName}</h2>
+                            <p class="text-[11px] text-bakery-600 font-medium">${settings.shopTagline}</p>
+                            <p class="text-[10px] text-bakery-500 mt-0.5">Tel: +${sanitizeMalaysiaPhone(settings.whatsapp)}</p>
                         </div>
                         <div class="text-right">
                             <span class="inline-block bg-bakery-700 text-white font-extrabold px-3 py-1 rounded-lg text-sm shadow-sm">
@@ -2005,7 +1957,7 @@
                                         <div class="text-[11px] font-bold text-amber-900">${i.name}</div>
                                         <img src="${i.customDetails.designImg}" class="max-h-64 mx-auto object-contain rounded-lg shadow-sm">
                                     </div>
-                                `).join('')}
+                                me`).join('')}
                             </div>
                         </div>
                     ` : ''}
@@ -2020,17 +1972,17 @@
             window.print();
         }
 
-        function updateOrderStatus(fbId, status) {
-            if (window.fbDB && window.fbUpdate && window.fbRef && fbId) {
-                window.fbUpdate(window.fbRef(window.fbDB, `idaleecios/orders/${fbId}`), { status: status });
-            }
+        function updateOrderStatus(index, status) {
+            orders[index].status = status;
+            localStorage.setItem('bakery_orders', JSON.stringify(orders));
+            renderAdminDashboard();
         }
 
-        function deleteSingleOrder(fbId) {
+        function deleteSingleOrder(index) {
             openConfirmDialog("Padam Order Ini?", "Adakah anda pasti mahu memadam rekod tempahan ini?", () => {
-                if (window.fbDB && window.fbRemove && window.fbRef && fbId) {
-                    window.fbRemove(window.fbRef(window.fbDB, `idaleecios/orders/${fbId}`));
-                }
+                orders.splice(index, 1);
+                localStorage.setItem('bakery_orders', JSON.stringify(orders));
+                renderAdminDashboard();
             });
         }
 
@@ -2038,34 +1990,30 @@
             if (currentOrderFilter === 'history') {
                 openConfirmDialog(
                     "Padam SEJARAH Order Selesai?",
-                    "AMARAN: Ini akan memadam semua rekod Sejarah Order Selesai sahaja.",
+                    "AMARAN: Ini akan memadam semua rekod Sejarah Order Selesai sahaja. Data order aktif TIDAK akan terjejas.",
                     () => {
-                        window.orders.forEach(o => {
-                            if (o.status === 'Completed' && o.fbId) {
-                                window.fbRemove(window.fbRef(window.fbDB, `idaleecios/orders/${o.fbId}`));
-                            }
-                        });
+                        orders = orders.filter(o => o.status !== 'Completed');
+                        localStorage.setItem('bakery_orders', JSON.stringify(orders));
+                        renderAdminDashboard();
                     }
                 );
             } else {
                 openConfirmDialog(
                     "Padam SEMUA Order Aktif?",
-                    "AMARAN: Ini akan memadam semua rekod Order Aktif yang sedang berjalan.",
+                    "AMARAN: Ini akan memadam semua rekod Order Aktif yang sedang berjalan. Sejarah Order Selesai TIDAK akan terjejas.",
                     () => {
-                        window.orders.forEach(o => {
-                            if (o.status !== 'Completed' && o.fbId) {
-                                window.fbRemove(window.fbRef(window.fbDB, `idaleecios/orders/${o.fbId}`));
-                            }
-                        });
+                        orders = orders.filter(o => o.status === 'Completed');
+                        localStorage.setItem('bakery_orders', JSON.stringify(orders));
+                        renderAdminDashboard();
                     }
                 );
             }
         }
 
         /* TAB 2: PRODUCT MANAGEMENT & CATEGORIES */
-        window.renderAdminCategoryPills = function() {
+        function renderAdminCategoryPills() {
             const container = document.getElementById('adminCategoryPills');
-            const catList = ["All", ...window.categories];
+            const catList = ["All", ...categories];
 
             container.innerHTML = catList.map(cat => {
                 const active = cat === currentAdminCategoryFilter;
@@ -2081,7 +2029,7 @@
                     </div>
                 `;
             }).join('');
-        };
+        }
 
         function filterAdminCategory(cat) {
             currentAdminCategoryFilter = cat;
@@ -2091,22 +2039,20 @@
 
         function deleteCategory(cat) {
             openConfirmDialog(`Padam Kategori '${cat}'?`, "Kategori ini akan dipadamkan daripada pilihan kedai.", () => {
-                window.categories = window.categories.filter(c => c !== cat);
-                if (window.fbDB && window.fbSet && window.fbRef) {
-                    window.fbSet(window.fbRef(window.fbDB, 'idaleecios/categories'), window.categories);
-                }
+                categories = categories.filter(c => c !== cat);
+                localStorage.setItem('bakery_categories', JSON.stringify(categories));
                 if (currentAdminCategoryFilter === cat) currentAdminCategoryFilter = 'All';
                 if (currentCategory === cat) currentCategory = 'All';
-                window.renderCategories();
-                window.renderProducts();
+                renderCategories();
+                renderProducts();
                 renderAdminCategoryPills();
                 renderAdminProductsTable();
             });
         }
 
-        window.renderAdminProductsTable = function() {
+        function renderAdminProductsTable() {
             const tableBody = document.getElementById('adminProductsTableBody');
-            const filteredProducts = window.products.filter(p => currentAdminCategoryFilter === 'All' || p.category === currentAdminCategoryFilter);
+            const filteredProducts = products.filter(p => currentAdminCategoryFilter === 'All' || p.category === currentAdminCategoryFilter);
 
             tableBody.innerHTML = filteredProducts.map(p => `
                 <tr class="hover:bg-bakery-50">
@@ -2129,11 +2075,11 @@
                     </td>
                 </tr>
             `).join('');
-        };
+        }
 
         function populateCategoryDropdown(selectedCat = "") {
             const select = document.getElementById('prodCategorySelect');
-            select.innerHTML = window.categories.map(c => `<option value="${c}" ${c === selectedCat ? 'selected' : ''}>${c}</option>`).join('');
+            select.innerHTML = categories.map(c => `<option value="${c}" ${c === selectedCat ? 'selected' : ''}>${c}</option>`).join('');
         }
 
         function openProductFormModal(prodId = null) {
@@ -2144,7 +2090,7 @@
             populateCategoryDropdown();
 
             if (prodId) {
-                const p = window.products.find(item => item.id === prodId);
+                const p = products.find(item => item.id === prodId);
                 if (p) {
                     document.getElementById('productFormTitle').textContent = "Edit Jualan Produk";
                     document.getElementById('prodEditId').value = p.id;
@@ -2191,8 +2137,8 @@
                 return;
             }
 
-            const keyId = editId || `prod-${Date.now()}`;
             const newProd = {
+                id: editId || `prod-${Date.now()}`,
                 name: document.getElementById('prodName').value.trim(),
                 price: parseFloat(document.getElementById('prodPrice').value),
                 costPrice: parseFloat(document.getElementById('prodCost').value),
@@ -2203,10 +2149,17 @@
                 allowCustom: document.getElementById('prodAllowCustom').checked
             };
 
-            if (window.fbDB && window.fbSet && window.fbRef) {
-                window.fbSet(window.fbRef(window.fbDB, `idaleecios/products/${keyId}`), newProd);
+            if (editId) {
+                const index = products.findIndex(p => p.id === editId);
+                if (index > -1) products[index] = newProd;
+            } else {
+                products.push(newProd);
             }
 
+            localStorage.setItem('bakery_products', JSON.stringify(products));
+            renderCategories();
+            renderProducts();
+            renderAdminProductsTable();
             closeProductFormModal();
         }
 
@@ -2216,72 +2169,71 @@
 
         function deleteProduct(id) {
             openConfirmDialog("Padam Produk Ini?", "Item jualan ini akan dipadamkan daripada katalog kedai.", () => {
-                if (window.fbDB && window.fbRemove && window.fbRef) {
-                    window.fbRemove(window.fbRef(window.fbDB, `idaleecios/products/${id}`));
-                }
+                products = products.filter(p => p.id !== id);
+                localStorage.setItem('bakery_products', JSON.stringify(products));
+                renderCategories();
+                renderProducts();
+                renderAdminProductsTable();
             });
         }
 
-        /* TAB 3: SHOP SETTINGS & FILE UPLOADS */
+        /* TAB 3: SHOP SETTINGS, BRANDING & FILE UPLOADS */
         function loadSettingsFormValues() {
-            document.getElementById('settingShopName').value = window.settings.shopName || "IDALEECIOS";
-            document.getElementById('settingShopTagline').value = window.settings.shopTagline;
+            document.getElementById('settingShopName').value = settings.shopName || "IDALEECIOS";
+            document.getElementById('settingShopTagline').value = settings.shopTagline;
 
-            document.getElementById('settingBannerBadge').value = window.settings.bannerBadge || "✨ 100% Homebaked & Premium Quality";
-            document.getElementById('settingBannerTitle').value = window.settings.bannerTitle || "IDALEECIOS BAKERY";
-            document.getElementById('settingBannerDesc').value = window.settings.bannerDesc || "Selamat datang ke kedai kek rasmi kami!";
+            document.getElementById('settingBannerBadge').value = settings.bannerBadge || "✨ 100% Homebaked & Premium Quality";
+            document.getElementById('settingBannerTitle').value = settings.bannerTitle || "IDALEECIOS BAKERY";
+            document.getElementById('settingBannerDesc').value = settings.bannerDesc || "Selamat datang ke kedai kek rasmi kami!";
             
-            document.getElementById('settingFooterDesc').value = window.settings.footerDesc || "Kami menyediakan pelbagai kek tempahan khas, kek hari jadi, dan pencuci mulut segar setiap hari menggunakan bahan halal premium.";
+            document.getElementById('settingFooterDesc').value = settings.footerDesc || "Kami menyediakan pelbagai kek tempahan khas, kek hari jadi, dan pencuci mulut segar setiap hari menggunakan bahan halal premium.";
 
-            document.getElementById('settingWhatsapp').value = window.settings.whatsapp;
-            document.getElementById('settingMinDays').value = window.settings.minDaysNotice;
-            document.getElementById('settingIg').value = window.settings.ig;
-            document.getElementById('settingAddress').value = window.settings.address;
-            document.getElementById('settingHours').value = window.settings.hours;
-            document.getElementById('settingAdminUser').value = window.settings.adminUser;
-            document.getElementById('settingAdminPass').value = window.settings.adminPass;
+            document.getElementById('settingWhatsapp').value = settings.whatsapp;
+            document.getElementById('settingMinDays').value = settings.minDaysNotice;
+            document.getElementById('settingIg').value = settings.ig;
+            document.getElementById('settingAddress').value = settings.address;
+            document.getElementById('settingHours').value = settings.hours;
+            document.getElementById('settingAdminUser').value = settings.adminUser;
+            document.getElementById('settingAdminPass').value = settings.adminPass;
         }
 
         async function handleLogoFileUpload(e) {
             const file = e.target.files[0];
             if (file) {
-                window.settings.logoUrl = await fileToDataURL(file, 400, 0.7);
+                settings.logoUrl = await fileToDataURL(file, 400, 0.7);
             }
         }
 
         async function handleQrFileUpload(e) {
             const file = e.target.files[0];
             if (file) {
-                window.settings.qrUrl = await fileToDataURL(file, 600, 0.8);
+                settings.qrUrl = await fileToDataURL(file, 600, 0.8);
             }
         }
 
         function saveShopSettings(e) {
             e.preventDefault();
 
-            window.settings.shopName = document.getElementById('settingShopName').value.trim();
-            window.settings.shopTagline = document.getElementById('settingShopTagline').value.trim();
+            settings.shopName = document.getElementById('settingShopName').value.trim();
+            settings.shopTagline = document.getElementById('settingShopTagline').value.trim();
 
-            window.settings.bannerBadge = document.getElementById('settingBannerBadge').value.trim();
-            window.settings.bannerTitle = document.getElementById('settingBannerTitle').value.trim();
-            window.settings.bannerDesc = document.getElementById('settingBannerDesc').value.trim();
-            window.settings.footerDesc = document.getElementById('settingFooterDesc').value.trim();
+            settings.bannerBadge = document.getElementById('settingBannerBadge').value.trim();
+            settings.bannerTitle = document.getElementById('settingBannerTitle').value.trim();
+            settings.bannerDesc = document.getElementById('settingBannerDesc').value.trim();
+            settings.footerDesc = document.getElementById('settingFooterDesc').value.trim();
 
             const rawPhone = document.getElementById('settingWhatsapp').value.trim();
-            window.settings.whatsapp = sanitizeMalaysiaPhone(rawPhone);
+            settings.whatsapp = sanitizeMalaysiaPhone(rawPhone);
 
-            window.settings.minDaysNotice = parseInt(document.getElementById('settingMinDays').value) || 2;
-            window.settings.ig = document.getElementById('settingIg').value.trim();
-            window.settings.address = document.getElementById('settingAddress').value.trim();
-            window.settings.hours = document.getElementById('settingHours').value.trim();
-            window.settings.adminUser = document.getElementById('settingAdminUser').value.trim();
-            window.settings.adminPass = document.getElementById('settingAdminPass').value.trim();
+            settings.minDaysNotice = parseInt(document.getElementById('settingMinDays').value) || 2;
+            settings.ig = document.getElementById('settingIg').value.trim();
+            settings.address = document.getElementById('settingAddress').value.trim();
+            settings.hours = document.getElementById('settingHours').value.trim();
+            settings.adminUser = document.getElementById('settingAdminUser').value.trim();
+            settings.adminPass = document.getElementById('settingAdminPass').value.trim();
 
-            if (window.fbDB && window.fbSet && window.fbRef) {
-                window.fbSet(window.fbRef(window.fbDB, 'idaleecios/settings'), window.settings);
-            }
-
-            window.applyShopSettingsUI();
+            localStorage.setItem('bakery_settings', JSON.stringify(settings));
+            applyShopSettingsUI();
             alert("Tetapan kedai & branding berjaya dikemaskini di SELURUH laman web!");
         }
     </script>
