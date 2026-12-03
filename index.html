@@ -13,10 +13,6 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Firebase SDK Browser Compat Version -->
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
-    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
-
     <script>
         tailwind.config = {
             theme: {
@@ -88,12 +84,6 @@
 </head>
 <body class="min-h-screen flex flex-col justify-between selection:bg-bakery-300 selection:text-bakery-900">
 
-    <!-- TOAST NOTIFICATION MODEN -->
-    <div id="toastNotification" class="fixed top-5 right-5 z-[10000] hidden flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-2xl text-white font-bold text-xs transition-all duration-300">
-        <i id="toastIcon" class="text-base"></i>
-        <span id="toastMsg"></span>
-    </div>
-
     <!-- APP CONTAINER -->
     <div id="app" class="relative min-h-screen flex flex-col">
 
@@ -114,10 +104,10 @@
 
                 <!-- Right Actions: Cart Icon -->
                 <div class="flex items-center gap-2 sm:gap-4">
-                    <button type="button" onclick="toggleCartDrawer(true)" class="relative z-50 p-2.5 sm:px-4 sm:py-2.5 bg-gradient-to-r from-bakery-500 to-bakery-600 hover:from-bakery-600 hover:to-bakery-700 text-white rounded-full sm:rounded-xl shadow-md hover:shadow-lg transition flex items-center gap-2 group cursor-pointer select-none">
-                        <i class="fa-solid font-bold fa-basket-shopping text-lg group-hover:scale-110 transition pointer-events-none"></i>
-                        <span class="hidden sm:inline font-semibold text-sm pointer-events-none">Troli Tempahan</span>
-                        <span id="cartBadge" class="bg-white text-bakery-800 text-xs font-extrabold px-2 py-0.5 rounded-full shadow-inner pointer-events-none">0</span>
+                    <button onclick="toggleCartDrawer(true)" class="relative p-2.5 sm:px-4 sm:py-2.5 bg-gradient-to-r from-bakery-500 to-bakery-600 hover:from-bakery-600 hover:to-bakery-700 text-white rounded-full sm:rounded-xl shadow-md hover:shadow-lg transition flex items-center gap-2 group">
+                        <i class="fa-solid font-bold fa-basket-shopping text-lg group-hover:scale-110 transition"></i>
+                        <span class="hidden sm:inline font-semibold text-sm">Troli Tempahan</span>
+                        <span id="cartBadge" class="bg-white text-bakery-800 text-xs font-extrabold px-2 py-0.5 rounded-full shadow-inner">0</span>
                     </button>
                 </div>
             </div>
@@ -185,20 +175,16 @@
                     </p>
                 </div>
 
-                <!-- Contact & Social Links (Direct Clickable Links) -->
+                <!-- Contact & Socials -->
                 <div class="space-y-3">
                     <h3 class="text-sm font-bold uppercase tracking-wider text-bakery-300">Hubungi & Ikuti Kami</h3>
                     <div class="flex items-center gap-3 text-sm">
                         <i class="fa-brands fa-instagram text-bakery-400 text-lg w-5"></i>
-                        <a id="footerIgLink" href="#" target="_blank" rel="noopener noreferrer" class="hover:underline text-bakery-100 font-semibold">@idaleecios</a>
-                    </div>
-                    <div class="flex items-center gap-3 text-sm">
-                        <i class="fa-brands fa-tiktok text-rose-400 text-lg w-5"></i>
-                        <a id="footerTiktokLink" href="#" target="_blank" rel="noopener noreferrer" class="hover:underline text-bakery-100 font-semibold">@idaleecios</a>
+                        <a id="footerIgLink" href="#" target="_blank" class="hover:underline text-bakery-100">@idaleecios</a>
                     </div>
                     <div class="flex items-center gap-3 text-sm">
                         <i class="fa-brands fa-whatsapp text-emerald-400 text-lg w-5"></i>
-                        <span id="footerPhoneText" class="text-bakery-100 font-semibold">60123456789</span>
+                        <span id="footerPhoneText" class="text-bakery-100">60123456789</span>
                     </div>
                     <div class="flex items-center gap-3 text-sm">
                         <i class="fa-solid fa-location-dot text-bakery-400 text-lg w-5"></i>
@@ -222,9 +208,11 @@
                 
                 <!-- Secret Seller Access Icons -->
                 <div class="flex items-center gap-3">
+                    <!-- Monitor Dashboard Icon -->
                     <button onclick="openAdminModal('orders')" title="Seller Monitor Dashboard" class="opacity-60 hover:opacity-100 hover:scale-125 transition text-base p-1 text-bakery-300">
                         📺
                     </button>
+                    <!-- Admin Edit Products & Settings Lock Icon -->
                     <button onclick="openAdminModal('settings')" title="Akses Seller / Admin" class="opacity-50 hover:opacity-100 hover:scale-125 transition text-sm p-1 text-bakery-400">
                         🔒
                     </button>
@@ -233,18 +221,18 @@
         </footer>
 
         <!-- CART DRAWER / BUCKET -->
-        <div id="cartDrawer" class="fixed inset-0 z-[9990] overflow-hidden hidden transition-all duration-300">
-            <div id="cartOverlay" onclick="toggleCartDrawer(false)" class="absolute inset-0 bg-black/40 opacity-0 transition-opacity"></div>
+        <div id="cartDrawer" class="fixed inset-0 z-50 overflow-hidden pointer-events-none transition-all duration-300">
+            <div id="cartOverlay" onclick="toggleCartDrawer(false)" class="absolute inset-0 bg-black/40 opacity-0 transition-opacity pointer-events-none"></div>
 
             <div class="absolute inset-y-0 right-0 max-w-full flex pl-10">
-                <div id="cartPanel" class="w-screen max-w-md bg-bakery-50 shadow-2xl flex flex-col transform translate-x-full transition-transform">
+                <div id="cartPanel" class="w-screen max-w-md bg-bakery-50 shadow-2xl flex flex-col transform translate-x-full transition-transform pointer-events-auto">
                     <!-- Cart Header -->
                     <div class="p-4 sm:p-6 bg-bakery-100 border-b border-bakery-200 flex items-center justify-between">
                         <div class="flex items-center gap-2">
                             <i class="fa-solid fa-basket-shopping text-bakery-600 text-xl"></i>
                             <h2 class="text-lg font-bold text-bakery-900 serif">Troli Tempahan Anda</h2>
                         </div>
-                        <button type="button" onclick="toggleCartDrawer(false)" class="p-2 text-bakery-600 hover:text-bakery-900 rounded-lg hover:bg-bakery-200/50 transition cursor-pointer">
+                        <button onclick="toggleCartDrawer(false)" class="p-2 text-bakery-600 hover:text-bakery-900 rounded-lg hover:bg-bakery-200/50 transition">
                             <i class="fa-solid fa-xmark text-xl"></i>
                         </button>
                     </div>
@@ -258,7 +246,7 @@
                             <span>Jumlah Keseluruhan:</span>
                             <span id="cartTotalPrice" class="text-bakery-700">RM 0.00</span>
                         </div>
-                        <button type="button" onclick="proceedToCheckout()" id="btnCheckout" class="w-full py-3.5 bg-bakery-600 hover:bg-bakery-700 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2 text-center disabled:opacity-50 disabled:cursor-not-allowed">
+                        <button onclick="proceedToCheckout()" id="btnCheckout" class="w-full py-3.5 bg-bakery-600 hover:bg-bakery-700 text-white font-bold rounded-xl shadow-lg hover:shadow-xl transition flex items-center justify-center gap-2 text-center disabled:opacity-50 disabled:cursor-not-allowed">
                             <span>Isi Maklumat Penerima</span>
                             <i class="fa-solid fa-arrow-right"></i>
                         </button>
@@ -268,7 +256,7 @@
         </div>
 
         <!-- CUSTOM CAKE ORDER MODAL (DENGAN UPLOAD GAMBAR DESIGN) -->
-        <div id="customOrderModal" class="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/60 hidden backdrop-blur-sm">
+        <div id="customOrderModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 hidden backdrop-blur-sm">
             <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl animate-fade-in">
                 <div class="p-5 bg-gradient-to-r from-bakery-600 to-bakery-700 text-white flex justify-between items-center">
                     <h3 class="font-bold text-lg flex items-center gap-2">
@@ -333,7 +321,7 @@
         </div>
 
         <!-- CHECKOUT MODAL -->
-        <div id="checkoutModal" class="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/60 hidden backdrop-blur-sm">
+        <div id="checkoutModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 hidden backdrop-blur-sm">
             <div class="bg-white rounded-2xl max-w-xl w-full overflow-hidden shadow-2xl my-6 flex flex-col max-h-[90vh]">
                 <!-- Modal Header -->
                 <div class="p-5 bg-gradient-to-r from-bakery-700 to-bakery-900 text-white flex justify-between items-center">
@@ -443,7 +431,7 @@
         </div>
 
         <!-- WHATSAPP FINAL STEP CONFIRMATION MODAL -->
-        <div id="waConfirmModal" class="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/70 hidden backdrop-blur-sm">
+        <div id="waConfirmModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 hidden backdrop-blur-sm">
             <div class="bg-white rounded-2xl max-w-md w-full p-6 space-y-5 text-center shadow-2xl border border-bakery-200">
                 <div class="w-16 h-16 bg-emerald-100 text-emerald-600 rounded-full flex items-center justify-center mx-auto text-3xl shadow-inner">
                     <i class="fa-brands fa-whatsapp animate-bounce"></i>
@@ -469,7 +457,7 @@
             </div>
         </div>
 
-        <!-- POPUP LIHAT RESIT & PERINCIAN SELLER (PERBAIKAN: TETAP TAMPIL WALAUPUN RESIT KOSONG) -->
+        <!-- POPUP LIHAT RESIT & PERINCIAN SELLER (INTERAKTIF & CETAK) -->
         <div id="viewReceiptModal" class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/75 hidden backdrop-blur-sm">
             <div class="bg-white rounded-2xl max-w-xl w-full p-5 sm:p-6 space-y-4 text-center max-h-[92vh] overflow-y-auto shadow-2xl">
                 <div class="flex justify-between items-center border-b pb-3">
@@ -483,7 +471,7 @@
                 </div>
                 
                 <div id="receiptModalContent" class="space-y-4">
-                    <!-- Dynamic invoice & receipt content -->
+                    <!-- Dynamic image content (Receipt and/or Custom Design) -->
                 </div>
 
                 <div class="pt-3 flex justify-end gap-2 border-t">
@@ -497,7 +485,7 @@
             </div>
         </div>
 
-        <!-- POPUP KATEGORI JUALAN KEDAI -->
+        <!-- POPUP KATEGORI JUALAN KEDAI (SEPARATE TOP Z-INDEX MODAL z-[9999]) -->
         <div id="categoryModal" class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/70 hidden backdrop-blur-sm">
             <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-bakery-200">
                 <div class="p-4 bg-bakery-800 text-white flex justify-between items-center">
@@ -519,7 +507,7 @@
         </div>
 
         <!-- SELLER ADMIN LOGIN & DASHBOARD MODAL -->
-        <div id="adminModal" class="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/60 hidden backdrop-blur-sm">
+        <div id="adminModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 hidden backdrop-blur-sm">
             <div class="bg-white rounded-2xl max-w-5xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
                 
                 <!-- Admin Header -->
@@ -544,14 +532,15 @@
                     <form onsubmit="handleAdminLogin(event)" class="space-y-4">
                         <div>
                             <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Username</label>
-                            <input type="text" id="adminUser" required placeholder="Username" 
+                            <input type="text" id="adminUser" required placeholder="Default: admin" 
                                    class="w-full px-3.5 py-2.5 rounded-xl border border-bakery-300 focus:ring-2 focus:ring-bakery-500 text-sm">
                         </div>
                         <div>
                             <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Password</label>
                             <div class="relative">
-                                <input type="password" id="adminPass" required placeholder="Password" 
+                                <input type="password" id="adminPass" required placeholder="Default: admin123" 
                                        class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-bakery-300 focus:ring-2 focus:ring-bakery-500 text-sm">
+                                <!-- Press & Hold Eye Button -->
                                 <button type="button" id="btnShowLoginPass"
                                         title="Tekan & Tahan untuk lihat password"
                                         class="absolute right-3 top-3 text-bakery-400 hover:text-bakery-700 cursor-pointer select-none">
@@ -627,7 +616,7 @@
                                 </button>
                             </div>
 
-                            <!-- Filter Bulan & Tahun -->
+                            <!-- Filter Bulan & Tahun (Tunjuk Bila View History) -->
                             <div id="historyMonthFilterContainer" class="hidden flex items-center gap-2">
                                 <label class="text-xs font-bold text-bakery-800">Bulan/Tahun:</label>
                                 <input type="month" id="historyMonthPicker" onchange="renderAdminDashboard()" class="px-2.5 py-1.5 rounded-lg border border-bakery-300 text-xs bg-white font-bold text-bakery-900">
@@ -655,7 +644,7 @@
                                             <th class="p-3">Pengambilan / Due</th>
                                             <th class="p-3">Item Tempahan</th>
                                             <th class="p-3">Bayaran</th>
-                                            <th class="p-3">Tiket & Resit</th>
+                                            <th class="p-3">Resit/Lakaran</th>
                                             <th class="p-3">Status</th>
                                             <th class="p-3 text-right">Tindakan</th>
                                         </tr>
@@ -710,7 +699,7 @@
                         </div>
                     </div>
 
-                    <!-- TAB 3: SHOP SETTINGS, BRANDING & PAUTAN SOSIAL -->
+                    <!-- TAB 3: SHOP SETTINGS, BRANDING & QR UPLOAD -->
                     <div id="tabContentSettings" class="hidden space-y-6">
                         <form onsubmit="saveShopSettings(event)" class="bg-white border border-bakery-200 rounded-2xl p-6 space-y-6">
                             
@@ -739,7 +728,7 @@
                             <!-- General Shop Settings -->
                             <div class="space-y-4">
                                 <h4 class="font-bold text-bakery-900 text-sm border-b border-bakery-200 pb-2">
-                                    <i class="fa-solid fa-sliders text-bakery-600 mr-1"></i> Tetapan Maklumat Kedai & Media Sosial
+                                    <i class="fa-solid fa-sliders text-bakery-600 mr-1"></i> Tetapan Maklumat Kedai & WhatsApp
                                 </h4>
                                 
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -752,11 +741,12 @@
                                         <input type="text" id="settingShopTagline" required class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs">
                                     </div>
 
+                                    <!-- WhatsApp Phone Number with helper note -->
                                     <div>
                                         <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">No WhatsApp Owner *</label>
                                         <input type="text" id="settingWhatsapp" required placeholder="60123456789" class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs font-bold">
                                         <p class="text-[11px] text-amber-800 font-semibold mt-1">
-                                            ⚠️ Mesti bermula dengan kod negara <strong>60</strong> (Contoh: <strong>60123456789</strong>).
+                                            ⚠️ Mesti bermula dengan kod negara <strong>60</strong> (Contoh: <strong>60123456789</strong>). Sistem akan menukar nombor 01X secara automatik.
                                         </p>
                                     </div>
 
@@ -764,20 +754,6 @@
                                         <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Min. Hari Notis Tempahan (Hari)</label>
                                         <input type="number" id="settingMinDays" min="0" required class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs">
                                     </div>
-
-                                    <!-- Direct Social Links / Handles -->
-                                    <div>
-                                        <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Link Instagram Kedai (URL Penuh / Handle)</label>
-                                        <input type="text" id="settingIg" required placeholder="https://instagram.com/idaleecios atau @idaleecios" class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs">
-                                        <p class="text-[10px] text-bakery-500 mt-1">Pelanggan akan ditekan terus ke app Instagram kedai.</p>
-                                    </div>
-
-                                    <div>
-                                        <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Link TikTok Kedai (URL Penuh / Handle)</label>
-                                        <input type="text" id="settingTiktok" required placeholder="https://www.tiktok.com/@idaleecios atau @idaleecios" class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs">
-                                        <p class="text-[10px] text-bakery-500 mt-1">Pelanggan akan ditekan terus ke app TikTok kedai.</p>
-                                    </div>
-
                                     <div>
                                         <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Muat Naik Logo Kedai (Upload File)</label>
                                         <input type="file" accept="image/*" onchange="handleLogoFileUpload(event)" class="w-full text-xs text-bakery-800 file:mr-2 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:text-xs file:bg-bakery-200 file:text-bakery-900 cursor-pointer">
@@ -788,6 +764,7 @@
                                     </div>
                                 </div>
 
+                                <!-- Dynamic Footer Description Edit Field -->
                                 <div>
                                     <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Penerangan / Bio Footer Kedai *</label>
                                     <textarea id="settingFooterDesc" rows="2" required placeholder="Tuliskan ayat penerangan kedai di bahagian footer..." class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs"></textarea>
@@ -795,19 +772,24 @@
 
                                 <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
                                     <div>
+                                        <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Instagram Handle</label>
+                                        <input type="text" id="settingIg" required class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs">
+                                    </div>
+                                    <div>
                                         <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Waktu Operasi Kedai</label>
                                         <input type="text" id="settingHours" required class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs">
                                     </div>
-                                    <div>
-                                        <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Alamat Penuh Kedai</label>
-                                        <input type="text" id="settingAddress" required class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs">
-                                    </div>
+                                </div>
+
+                                <div>
+                                    <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Alamat Penuh Kedai</label>
+                                    <input type="text" id="settingAddress" required class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs">
                                 </div>
                             </div>
 
                             <hr class="border-bakery-200">
 
-                            <!-- Admin Credentials Change -->
+                            <!-- Admin Credentials Change with Hold Eye Button -->
                             <div class="space-y-4">
                                 <h4 class="font-bold text-bakery-900 text-sm">
                                     <i class="fa-solid fa-key text-bakery-600 mr-1"></i> Tukar Kelayakan Akses Seller (Login Admin)
@@ -822,6 +804,7 @@
                                         <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Password Baru</label>
                                         <div class="relative">
                                             <input type="password" id="settingAdminPass" required class="w-full pl-3 pr-9 py-2 rounded-xl border border-bakery-300 text-xs">
+                                            <!-- Press & Hold Eye Button for Setting Pass -->
                                             <button type="button" id="btnShowSettingPass"
                                                     title="Tekan & Tahan untuk lihat password"
                                                     class="absolute right-2.5 top-2 text-bakery-400 hover:text-bakery-700 cursor-pointer select-none">
@@ -845,7 +828,7 @@
         </div>
 
         <!-- ADD / EDIT PRODUCT MODAL FOR SELLER -->
-        <div id="productFormModal" class="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/60 hidden backdrop-blur-sm">
+        <div id="productFormModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 hidden backdrop-blur-sm">
             <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
                 <div class="p-4 bg-bakery-800 text-white flex justify-between items-center">
                     <h3 id="productFormTitle" class="font-bold text-base">Tambah Produk Jualan Baru</h3>
@@ -918,7 +901,7 @@
             </div>
         </div>
 
-        <!-- CONFIRM DIALOG MODAL -->
+        <!-- CONFIRM DIALOG MODAL (For Safe Delete) -->
         <div id="confirmDialogModal" class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/70 hidden backdrop-blur-sm">
             <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
                 <i class="fa-solid fa-triangle-exclamation text-4xl text-rose-500 animate-pulse"></i>
@@ -933,107 +916,62 @@
 
     </div>
 
-    <!-- JAVASCRIPT & FIREBASE REALTIME SYNC LOGIC -->
+    <!-- JAVASCRIPT APPLICATION LOGIC -->
     <script>
         /* ----------------------------------------------------
-           FIREBASE INITIALIZATION & REALTIME SYNC LOGIC
+           HELPER FNS: FILE READER TO DATA URL & SANITIZATION
         ---------------------------------------------------- */
-        const firebaseConfig = {
-            apiKey: "AIzaSyA90P9xq8X2fuANJqfot9kDIbFrQcZTdbk",
-            authDomain: "idaleecious.firebaseapp.com",
-            databaseURL: "https://idaleecious-default-rtdb.asia-southeast1.firebasedatabase.app",
-            projectId: "idaleecious",
-            storageBucket: "idaleecious.firebasestorage.app",
-            messagingSenderId: "759800418830",
-            appId: "1:759800418830:web:914e360c32bffdcbd1225f",
-            measurementId: "G-SNH5PYMVT7"
-        };
+        function fileToDataURL(file, maxWidth = 800, quality = 0.7) {
+            return new Promise((resolve, reject) => {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    const img = new Image();
+                    img.onload = function() {
+                        const canvas = document.createElement('canvas');
+                        let width = img.width;
+                        let height = img.height;
 
-        if (!firebase.apps.length) {
-            firebase.initializeApp(firebaseConfig);
+                        if (width > maxWidth) {
+                            height = Math.round((height * maxWidth) / width);
+                            width = maxWidth;
+                        }
+
+                        canvas.width = width;
+                        canvas.height = height;
+                        const ctx = canvas.getContext('2d');
+                        ctx.drawImage(img, 0, 0, width, height);
+                        resolve(canvas.toDataURL('image/jpeg', quality));
+                    };
+                    img.onerror = reject;
+                    img.src = e.target.result;
+                };
+                reader.onerror = reject;
+                reader.readAsDataURL(file);
+            });
         }
-        const db = firebase.database();
 
-        // Helper Toast Notification Moden
-        function showToast(msg, isError = false) {
-            const toast = document.getElementById('toastNotification');
-            const toastMsg = document.getElementById('toastMsg');
-            const toastIcon = document.getElementById('toastIcon');
-            if (!toast) {
-                console.log(msg);
-                return;
+        function createSvgDataUrl(text, bg="#f8ccaa", color="#76321b") {
+            const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="400" height="400" viewBox="0 0 400 400"><rect width="400" height="400" fill="${bg}"/><text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" font-family="sans-serif" font-size="26" font-weight="bold" fill="${color}">${text}</text></svg>`;
+            return 'data:image/svg+xml;base64,' + btoa(svg);
+        }
+
+        function formatTimestamp(isoString) {
+            if (!isoString) return '-';
+            const d = new Date(isoString);
+            const dateStr = d.toLocaleDateString('ms-MY', { day: '2-digit', month: '2-digit', year: 'numeric' });
+            const timeStr = d.toLocaleTimeString('ms-MY', { hour: '2-digit', minute: '2-digit', hour12: true });
+            return `${dateStr} (${timeStr})`;
+        }
+
+        function sanitizeMalaysiaPhone(phoneStr) {
+            if (!phoneStr) return '60123456789';
+            let clean = phoneStr.replace(/[^0-9]/g, '');
+            if (clean.startsWith('0')) {
+                clean = '60' + clean.slice(1);
+            } else if (!clean.startsWith('60')) {
+                clean = '60' + clean;
             }
-
-            toastMsg.textContent = msg;
-            if (isError) {
-                toast.className = "fixed top-5 right-5 z-[10000] flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-2xl text-white font-bold text-xs bg-rose-600 border border-rose-400";
-                toastIcon.className = "fa-solid fa-circle-xmark text-lg";
-            } else {
-                toast.className = "fixed top-5 right-5 z-[10000] flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-2xl text-white font-bold text-xs bg-emerald-600 border border-emerald-400";
-                toastIcon.className = "fa-solid fa-circle-check text-lg";
-            }
-
-            toast.classList.remove('hidden');
-            setTimeout(() => {
-                toast.classList.add('hidden');
-            }, 2800);
-        }
-
-        // Helper Tukar Data Firebase ke Array Sah (Kalis Error TypeError)
-        function toArray(val) {
-            if (!val) return [];
-            if (Array.isArray(val)) return val.filter(Boolean);
-            return Object.values(val);
-        }
-
-        // Helper Sync Terus Ke Folder idaleecios Dalam Firebase RTDB
-        function syncToFirebase(key, value) {
-            localStorage.setItem(key, JSON.stringify(value));
-            const firebaseKey = key.replace('bakery_', '');
-            db.ref('idaleecios/' + firebaseKey).set(value)
-                .then(() => console.log("✅ Berjaya sync ke Firebase: idaleecios/" + firebaseKey))
-                .catch(err => {
-                    console.error("❌ Ralat Firebase:", err);
-                    showToast("Ralat Firebase: " + err.message, true);
-                });
-        }
-
-        /* ----------------------------------------------------
-           CART / BUCKET DRAWER LOGIC
-        ---------------------------------------------------- */
-        function toggleCartDrawer(open) {
-            const drawer = document.getElementById('cartDrawer');
-            const overlay = document.getElementById('cartOverlay');
-            const panel = document.getElementById('cartPanel');
-
-            if (!drawer || !overlay || !panel) return;
-
-            if (open) {
-                drawer.classList.remove('hidden');
-                setTimeout(() => {
-                    overlay.classList.remove('opacity-0');
-                    overlay.classList.add('opacity-100');
-                    panel.classList.remove('translate-x-full');
-                }, 10);
-            } else {
-                overlay.classList.remove('opacity-100');
-                overlay.classList.add('opacity-0');
-                panel.classList.add('translate-x-full');
-                setTimeout(() => {
-                    drawer.classList.add('hidden');
-                }, 300);
-            }
-        }
-
-        function getSocialHandleDisplay(inputStr) {
-            if (!inputStr) return '@idaleecios';
-            let str = inputStr.trim();
-            if (str.startsWith('http://') || str.startsWith('https://')) {
-                const parts = str.split('/').filter(Boolean);
-                const last = parts[parts.length - 1];
-                return last.startsWith('@') ? last : `@${last}`;
-            }
-            return str.startsWith('@') ? str : `@${str}`;
+            return clean;
         }
 
         /* ----------------------------------------------------
@@ -1050,8 +988,7 @@
             minDaysNotice: 2,
             logoUrl: createSvgDataUrl("IDALEECIOS"),
             qrUrl: createSvgDataUrl("QR DuitNow IDALEECIOS", "#fce4cd", "#dc6129"),
-            ig: "https://instagram.com/idaleecios",
-            tiktok: "https://www.tiktok.com/@idaleecios",
+            ig: "@idaleecios",
             address: "No. 12, Jalan Bakeri 1, Taman Manisan, Kuala Lumpur",
             hours: "Isnin - Sabtu: 9:00 AM - 7:00 PM | Ahad: 10:00 AM - 4:00 PM",
             adminUser: "admin",
@@ -1098,10 +1035,10 @@
 
         // Persistent State
         let settings = JSON.parse(localStorage.getItem('bakery_settings')) || DEFAULT_SETTINGS;
-        let categories = toArray(JSON.parse(localStorage.getItem('bakery_categories')) || DEFAULT_CATEGORIES);
-        let products = toArray(JSON.parse(localStorage.getItem('bakery_products')) || INITIAL_PRODUCTS);
-        let orders = toArray(JSON.parse(localStorage.getItem('bakery_orders')) || []);
-        let cart = toArray(JSON.parse(localStorage.getItem('bakery_cart')) || []);
+        let categories = JSON.parse(localStorage.getItem('bakery_categories')) || DEFAULT_CATEGORIES;
+        let products = JSON.parse(localStorage.getItem('bakery_products')) || INITIAL_PRODUCTS;
+        let orders = JSON.parse(localStorage.getItem('bakery_orders')) || [];
+        let cart = JSON.parse(localStorage.getItem('bakery_cart')) || [];
         let queueCounter = parseInt(localStorage.getItem('bakery_queue_counter')) || 1001;
         
         let currentCategory = "All";
@@ -1116,7 +1053,7 @@
         let pendingOrderData = null;
 
         /* ----------------------------------------------------
-           INITIALIZATION & FIREBASE LIVE SYNC LISTENER
+           INITIALIZATION & EYE BUTTON SETUP
         ---------------------------------------------------- */
         window.onload = function() {
             document.getElementById('currentYear').textContent = new Date().getFullYear();
@@ -1127,47 +1064,6 @@
 
             setupHoldToViewPassword('btnShowLoginPass', 'adminPass');
             setupHoldToViewPassword('btnShowSettingPass', 'settingAdminPass');
-
-            // LISTEN TO FIREBASE REALTIME UPDATES LIVE FROM idaleecios NODE
-            db.ref('idaleecios').on('value', (snapshot) => {
-                const data = snapshot.val();
-                if (data) {
-                    if (data.settings) { 
-                        settings = Object.assign({}, DEFAULT_SETTINGS, data.settings); 
-                        localStorage.setItem('bakery_settings', JSON.stringify(settings)); 
-                    }
-                    if (data.categories) { 
-                        categories = toArray(data.categories); 
-                        localStorage.setItem('bakery_categories', JSON.stringify(categories)); 
-                    }
-                    if (data.products) { 
-                        products = toArray(data.products); 
-                        localStorage.setItem('bakery_products', JSON.stringify(products)); 
-                    }
-                    if (data.orders) { 
-                        orders = toArray(data.orders); 
-                        localStorage.setItem('bakery_orders', JSON.stringify(orders)); 
-                    }
-                } else {
-                    syncToFirebase('bakery_settings', settings);
-                    syncToFirebase('bakery_categories', categories);
-                    syncToFirebase('bakery_products', products);
-                }
-
-                products = toArray(products);
-                categories = toArray(categories);
-                orders = toArray(orders);
-
-                applyShopSettingsUI();
-                renderCategories();
-                renderProducts();
-
-                if (isAdminLoggedIn) {
-                    renderAdminCategoryPills();
-                    renderAdminProductsTable();
-                    renderAdminDashboard();
-                }
-            });
         };
 
         function setupHoldToViewPassword(btnId, inputId) {
@@ -1175,8 +1071,14 @@
             const input = document.getElementById(inputId);
             if (!btn || !input) return;
 
-            const showPass = (e) => { e.preventDefault(); input.type = 'text'; };
-            const hidePass = (e) => { e.preventDefault(); input.type = 'password'; };
+            const showPass = (e) => {
+                e.preventDefault();
+                input.type = 'text';
+            };
+            const hidePass = (e) => {
+                e.preventDefault();
+                input.type = 'password';
+            };
 
             btn.addEventListener('mousedown', showPass);
             btn.addEventListener('mouseup', hidePass);
@@ -1206,17 +1108,8 @@
             document.getElementById('footerCopyrightName').textContent = currentName;
             document.getElementById('adminModalShopTitle').textContent = `Panel Kawalan Seller Kedai (${currentName})`;
             
-            // Social Links Direct Clickable
-            const igUrl = getSocialUrl(settings.ig, 'ig');
-            const tiktokUrl = getSocialUrl(settings.tiktok, 'tiktok');
-
-            const footerIg = document.getElementById('footerIgLink');
-            footerIg.textContent = getSocialHandleDisplay(settings.ig);
-            footerIg.href = igUrl;
-
-            const footerTiktok = document.getElementById('footerTiktokLink');
-            footerTiktok.textContent = getSocialHandleDisplay(settings.tiktok);
-            footerTiktok.href = tiktokUrl;
+            document.getElementById('footerIgLink').textContent = settings.ig;
+            document.getElementById('footerIgLink').href = `https://instagram.com/${settings.ig.replace('@', '')}`;
             
             const cleanPhone = sanitizeMalaysiaPhone(settings.whatsapp);
             document.getElementById('footerPhoneText').textContent = `+${cleanPhone}`;
@@ -1231,7 +1124,6 @@
            CATEGORY & PRODUCT RENDER
         ---------------------------------------------------- */
         function renderCategories() {
-            categories = toArray(categories);
             const container = document.getElementById('categoryContainer');
             const catList = ["All", ...categories];
 
@@ -1257,15 +1149,13 @@
         }
 
         function renderProducts() {
-            products = toArray(products);
             const searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
             const grid = document.getElementById('productsGrid');
             const emptyState = document.getElementById('emptyState');
 
             const filtered = products.filter(p => {
-                if (!p) return false;
                 const matchesCategory = currentCategory === 'All' || p.category === currentCategory;
-                const matchesSearch = (p.name || '').toLowerCase().includes(searchQuery) || (p.description || '').toLowerCase().includes(searchQuery);
+                const matchesSearch = p.name.toLowerCase().includes(searchQuery) || p.description.toLowerCase().includes(searchQuery);
                 return matchesCategory && matchesSearch;
             });
 
@@ -1276,61 +1166,73 @@
             }
 
             emptyState.classList.add('hidden');
-            grid.innerHTML = filtered.map((p, idx) => {
-                const prodId = p.id || `prod-idx-${idx}`;
-                return `
-                    <div class="bg-white rounded-2xl overflow-hidden border border-bakery-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
-                        <div>
-                            <div class="relative h-48 overflow-hidden bg-bakery-100">
-                                <img src="${p.image || ''}" alt="${p.name || ''}" 
-                                     class="w-full h-full object-cover group-hover:scale-110 transition duration-500"
-                                     onerror="this.src='https://placehold.co/400x400/f8ccaa/76321b?text=Kek'">
-                                
-                                ${p.badge ? `
-                                    <span class="absolute top-3 right-3 bg-gradient-to-r from-bakery-600 to-bakery-700 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shadow-md tracking-wider">
-                                        ${p.badge}
-                                    </span>
-                                ` : ''}
+            grid.innerHTML = filtered.map(p => `
+                <div class="bg-white rounded-2xl overflow-hidden border border-bakery-200/80 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative h-48 overflow-hidden bg-bakery-100">
+                            <img src="${p.image}" alt="${p.name}" 
+                                 class="w-full h-full object-cover group-hover:scale-110 transition duration-500">
+                            
+                            ${p.badge ? `
+                                <span class="absolute top-3 right-3 bg-gradient-to-r from-bakery-600 to-bakery-700 text-white text-[10px] font-extrabold uppercase px-2.5 py-1 rounded-full shadow-md tracking-wider">
+                                    ${p.badge}
+                                </span>
+                            ` : ''}
 
-                                ${p.allowCustom ? `
-                                    <span class="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm text-bakery-900 text-[10px] font-bold px-2 py-0.5 rounded-md shadow flex items-center gap-1">
-                                        <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i> Boleh Custom 🎨
-                                    </span>
-                                ` : ''}
-                            </div>
-
-                            <div class="p-4 space-y-2">
-                                <div class="text-[11px] font-bold text-bakery-500 uppercase tracking-wider">${p.category || 'Umum'}</div>
-                                <h3 class="font-bold text-bakery-900 text-base group-hover:text-bakery-600 transition leading-snug">${p.name || 'Nama Kek'}</h3>
-                                <p class="text-xs text-bakery-700/80 line-clamp-2 leading-relaxed">${p.description || ''}</p>
-                            </div>
+                            ${p.allowCustom ? `
+                                <span class="absolute bottom-3 left-3 bg-white/90 backdrop-blur-sm text-bakery-900 text-[10px] font-bold px-2 py-0.5 rounded-md shadow flex items-center gap-1">
+                                    <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i> Boleh Custom 🎨
+                                </span>
+                            ` : ''}
                         </div>
 
-                        <div class="p-4 pt-0 flex items-center justify-between mt-3">
-                            <div>
-                                <span class="text-xs text-bakery-600 font-bold">RM</span>
-                                <span class="text-xl font-extrabold text-bakery-900">${parseFloat(p.price || 0).toFixed(2)}</span>
-                            </div>
-                            
-                            <button type="button" onclick="handleAddToCartClick('${prodId}')" 
-                                    class="px-3.5 py-2 rounded-xl ${p.allowCustom ? 'bg-amber-600 hover:bg-amber-700' : 'bg-bakery-600 hover:bg-bakery-700'} text-white font-bold text-xs shadow-md hover:shadow-lg transition flex items-center gap-1.5 cursor-pointer">
-                                <i class="fa-solid ${p.allowCustom ? 'fa-pen-to-square' : 'fa-cart-plus'} text-sm"></i>
-                                <span>${p.allowCustom ? 'Kustom Kek' : '+ Troli'}</span>
-                            </button>
+                        <div class="p-4 space-y-2">
+                            <div class="text-[11px] font-bold text-bakery-500 uppercase tracking-wider">${p.category}</div>
+                            <h3 class="font-bold text-bakery-900 text-base group-hover:text-bakery-600 transition leading-snug">${p.name}</h3>
+                            <p class="text-xs text-bakery-700/80 line-clamp-2 leading-relaxed">${p.description}</p>
                         </div>
                     </div>
-                `;
-            }).join('');
+
+                    <div class="p-4 pt-0 flex items-center justify-between mt-3">
+                        <div>
+                            <span class="text-xs text-bakery-600 font-bold">RM</span>
+                            <span class="text-xl font-extrabold text-bakery-900">${parseFloat(p.price).toFixed(2)}</span>
+                        </div>
+                        
+                        <button onclick="handleAddToCartClick('${p.id}')" 
+                                class="px-3.5 py-2 rounded-xl ${p.allowCustom ? 'bg-amber-600 hover:bg-amber-700' : 'bg-bakery-600 hover:bg-bakery-700'} text-white font-bold text-xs shadow-md hover:shadow-lg transition flex items-center gap-1.5">
+                            <i class="fa-solid ${p.allowCustom ? 'fa-pen-to-square' : 'fa-cart-plus'} text-sm"></i>
+                            <span>${p.allowCustom ? 'Kustom Kek' : '+ Troli'}</span>
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        /* ----------------------------------------------------
+           CART / BUCKET DRAWER LOGIC
+        ---------------------------------------------------- */
+        function toggleCartDrawer(open) {
+            const drawer = document.getElementById('cartDrawer');
+            const overlay = document.getElementById('cartOverlay');
+            const panel = document.getElementById('cartPanel');
+
+            if (open) {
+                drawer.classList.remove('pointer-events-none');
+                overlay.classList.remove('opacity-0', 'pointer-events-none');
+                overlay.classList.add('opacity-100');
+                panel.classList.remove('translate-x-full');
+            } else {
+                overlay.classList.remove('opacity-100');
+                overlay.classList.add('opacity-0', 'pointer-events-none');
+                panel.classList.add('translate-x-full');
+                setTimeout(() => drawer.classList.add('pointer-events-none'), 300);
+            }
         }
 
         function handleAddToCartClick(prodId) {
-            products = toArray(products);
-            let product = products.find((p, idx) => p && (String(p.id) === String(prodId) || `prod-idx-${idx}` === String(prodId)));
-            
-            if (!product) {
-                showToast("Ralat: Data produk tidak dijumpai. Sila refresh.", true);
-                return;
-            }
+            const product = products.find(p => p.id === prodId);
+            if (!product) return;
 
             if (product.allowCustom) {
                 openCustomOrderModal(product);
@@ -1340,7 +1242,6 @@
         }
 
         function addToCart(product, customDetails = null) {
-            cart = toArray(cart);
             const cartItemId = customDetails ? `${product.id}-custom-${Date.now()}` : product.id;
             const existingIndex = cart.findIndex(item => !item.customDetails && item.id === product.id);
 
@@ -1365,7 +1266,6 @@
         }
 
         function updateCartQty(cartItemId, delta) {
-            cart = toArray(cart);
             const item = cart.find(i => (i.cartItemId || i.id) === cartItemId);
             if (item) {
                 item.qty += delta;
@@ -1378,7 +1278,6 @@
         }
 
         function removeCartItem(cartItemId) {
-            cart = toArray(cart);
             cart = cart.filter(i => (i.cartItemId || i.id) !== cartItemId);
             saveCart();
             updateCartUI();
@@ -1389,7 +1288,6 @@
         }
 
         function updateCartUI() {
-            cart = toArray(cart);
             const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
             const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
 
@@ -1468,19 +1366,17 @@
             const file = e.target.files[0];
             if (file) {
                 try {
-                    // Kecilkan kompresi lakaran
-                    tempCustomDesignBase64 = await fileToDataURL(file, 350, 0.4);
+                    tempCustomDesignBase64 = await fileToDataURL(file, 600, 0.7);
                     document.getElementById('customDesignPreviewImg').src = tempCustomDesignBase64;
                     document.getElementById('customDesignPreviewContainer').classList.remove('hidden');
                 } catch (err) {
-                    showToast("Gagal membaca gambar lakaran!", true);
+                    alert("Gagal membaca gambar lakaran!");
                 }
             }
         }
 
         function confirmAddCustomProduct(e) {
             e.preventDefault();
-            products = toArray(products);
             const prodId = document.getElementById('customProductId').value;
             const product = products.find(p => p.id === prodId);
             if (!product) return;
@@ -1500,7 +1396,6 @@
            CHECKOUT & WHATSAPP CONFIRMATION FLOW
         ---------------------------------------------------- */
         function proceedToCheckout() {
-            cart = toArray(cart);
             if (cart.length === 0) return;
             toggleCartDrawer(false);
 
@@ -1570,16 +1465,16 @@
             const file = e.target.files[0];
             if (file) {
                 try {
-                    // PERBAIKAN: Kecilkan saiz kompresi resit (maxWidth: 350, quality: 0.4) supaya Firebase tak tendang Base64
-                    tempReceiptBase64 = await fileToDataURL(file, 350, 0.4);
+                    tempReceiptBase64 = await fileToDataURL(file, 600, 0.6);
                     document.getElementById('receiptPreviewImg').src = tempReceiptBase64;
                     document.getElementById('receiptPreviewContainer').classList.remove('hidden');
                 } catch (err) {
-                    showToast("Gagal membaca fail resit. Sila cuba lagi.", true);
+                    alert("Gagal membaca fail resit. Sila cuba lagi.");
                 }
             }
         }
 
+        // STEP 1: FORM SUBMIT -> SHOW WHATSAPP CONFIRMATION MODAL (NOT SAVED YET)
         function handleCheckoutFormSubmit(e) {
             e.preventDefault();
 
@@ -1591,7 +1486,7 @@
             const paymentMethod = document.querySelector('input[name="paymentMethod"]:checked').value;
 
             if (paymentMethod.includes('QR') && !tempReceiptBase64) {
-                showToast("Sila muat naik resit bayaran QR anda terlebih dahulu!", true);
+                alert("Sila muat naik resit bayaran QR anda terlebih dahulu!");
                 return;
             }
 
@@ -1600,6 +1495,7 @@
             const totalCost = cart.reduce((sum, i) => sum + ((i.costPrice || (i.price * 0.4)) * i.qty), 0);
             const createdTimestamp = new Date().toISOString();
 
+            // Prepare Order Object (Pending confirmation)
             pendingOrderData = {
                 queueNo: queueNo,
                 dateCreated: createdTimestamp,
@@ -1617,6 +1513,7 @@
                 status: 'Pending'
             };
 
+            // Display Summary in Final Confirmation Modal
             const waSummary = document.getElementById('waConfirmSummaryBox');
             waSummary.innerHTML = `
                 <div><strong>No. Giliran Tempahan:</strong> <span class="text-bakery-700 font-extrabold">${queueNo}</span></div>
@@ -1635,17 +1532,19 @@
             document.getElementById('checkoutModal').classList.remove('hidden');
         }
 
-        // STEP 2: USER CLICKS "HANTAR WA" -> SAVE TO FIREBASE & LOCALSTORAGE
+        // STEP 2: USER CLICKS "HANTAR WA" -> SAVE TO STORAGE & OPEN WA DIRECTLY
         function executeFinalWhatsAppOrder() {
             if (!pendingOrderData) return;
 
+            // Increment and persist counter
             queueCounter++;
             localStorage.setItem('bakery_queue_counter', queueCounter.toString());
 
-            orders = toArray(orders);
+            // Save order to LocalStorage
             orders.unshift(pendingOrderData);
-            syncToFirebase('bakery_orders', orders);
+            localStorage.setItem('bakery_orders', JSON.stringify(orders));
 
+            // Generate WhatsApp Text
             let waMsg = `*TEMPAHAN KEK BARU - ${pendingOrderData.queueNo}*\n`;
             waMsg += `Kedai: ${settings.shopName}\n`;
             waMsg += `Masa Order: ${formatTimestamp(pendingOrderData.dateCreated)}\n`;
@@ -1678,12 +1577,14 @@
             waMsg += `*JUMLAH KESELURUHAN:* RM ${pendingOrderData.totalAmount.toFixed(2)}\n\n`;
             waMsg += `Terima kasih! Sila semak tempahan saya.`;
 
+            // Reset cart & temporary state
             cart = [];
             saveCart();
             updateCartUI();
             pendingOrderData = null;
             document.getElementById('waConfirmModal').classList.add('hidden');
 
+            // Open WhatsApp
             const cleanPhone = sanitizeMalaysiaPhone(settings.whatsapp);
             const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(waMsg)}`;
             window.open(waUrl, '_blank');
@@ -1708,7 +1609,7 @@
         }
 
         /* ----------------------------------------------------
-           POPUP MODAL UNTUK TAMBAH / EDIT KATEGORI
+           POPUP MODAL UNTUK TAMBAH / EDIT KATEGORI (z-[9999])
         ---------------------------------------------------- */
         function openCategoryModal(oldCat = null) {
             document.getElementById('categoryForm').reset();
@@ -1729,8 +1630,6 @@
 
         function saveCategorySubmit(e) {
             e.preventDefault();
-            categories = toArray(categories);
-            products = toArray(products);
             const oldCat = document.getElementById('categoryOldName').value;
             const newCat = document.getElementById('categoryInputName').value.trim();
 
@@ -1740,7 +1639,7 @@
                 const index = categories.indexOf(oldCat);
                 if (index > -1) {
                     categories[index] = newCat;
-                    products.forEach(p => { if (p && p.category === oldCat) p.category = newCat; });
+                    products.forEach(p => { if (p.category === oldCat) p.category = newCat; });
                     if (currentAdminCategoryFilter === oldCat) currentAdminCategoryFilter = newCat;
                     if (currentCategory === oldCat) currentCategory = newCat;
                 }
@@ -1750,15 +1649,14 @@
                 }
             }
 
-            syncToFirebase('bakery_categories', categories);
-            syncToFirebase('bakery_products', products);
+            localStorage.setItem('bakery_categories', JSON.stringify(categories));
+            localStorage.setItem('bakery_products', JSON.stringify(products));
             
             renderCategories();
             renderProducts();
             renderAdminCategoryPills();
             renderAdminProductsTable();
             closeCategoryModal();
-            showToast("Kategori berjaya disimpan!");
         }
 
         /* ----------------------------------------------------
@@ -1789,7 +1687,6 @@
                 isAdminLoggedIn = true;
                 document.getElementById('loginErrorMsg').classList.add('hidden');
                 openAdminModal('orders');
-                showToast("Selamat Datang, Seller!");
             } else {
                 document.getElementById('loginErrorMsg').classList.remove('hidden');
             }
@@ -1822,7 +1719,7 @@
             if (tab === 'settings') loadSettingsFormValues();
         }
 
-        /* TAB 1: ORDER MONITORING & HISTORY */
+        /* TAB 1: ORDER MONITORING & HISTORY WITH MONTH/YEAR FILTER */
         function setOrderFilter(filter) {
             currentOrderFilter = filter;
             document.getElementById('orderFilterActiveBtn').className = filter === 'active' ? "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-bakery-600 text-white shadow-sm" : "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-bakery-100 text-bakery-800";
@@ -1854,12 +1751,10 @@
         }
 
         function renderAdminDashboard() {
-            orders = toArray(orders);
             const searchQuery = (document.getElementById('adminOrderSearchInput')?.value || '').toLowerCase().trim();
             const selectedMonthVal = document.getElementById('historyMonthPicker')?.value;
 
             const targetOrders = orders.filter(o => {
-                if (!o) return false;
                 const isHistory = o.status === 'Completed';
                 const matchesTab = (currentOrderFilter === 'history') ? isHistory : !isHistory;
                 
@@ -1878,8 +1773,8 @@
             });
 
             const count = targetOrders.length;
-            const totalRevenue = targetOrders.reduce((sum, o) => sum + (o.totalAmount || 0), 0);
-            const totalProfit = targetOrders.reduce((sum, o) => sum + (o.profit || 0), 0);
+            const totalRevenue = targetOrders.reduce((sum, o) => sum + o.totalAmount, 0);
+            const totalProfit = targetOrders.reduce((sum, o) => sum + o.profit, 0);
 
             document.getElementById('statTotalOrders').textContent = count;
             document.getElementById('statTotalRevenue').textContent = `RM ${totalRevenue.toFixed(2)}`;
@@ -1893,9 +1788,10 @@
 
             tableBody.innerHTML = targetOrders.map(o => {
                 const originalIndex = orders.findIndex(item => item.queueNo === o.queueNo);
-                const itemsList = toArray(o.items);
+                
+                const hasDesignImg = o.items.some(i => i.customDetails && i.customDetails.designImg);
+                const hasReceipt = !!o.receiptImg;
 
-                // PERBAIKAN: Tunjukkan BUTANG LIHAT UNTUK SEMUA ORDER (Sama ada Tunai atau QR)
                 return `
                     <tr class="hover:bg-bakery-50">
                         <td class="p-3 font-extrabold text-bakery-700">${o.queueNo}</td>
@@ -1910,17 +1806,19 @@
                         </td>
                         <td class="p-3">
                             <div class="space-y-0.5">
-                                ${itemsList.map(i => `<div class="text-[11px]">• ${i.qty}x ${i.name}</div>`).join('')}
+                                ${o.items.map(i => `<div class="text-[11px]">• ${i.qty}x ${i.name}</div>`).join('')}
                             </div>
                         </td>
                         <td class="p-3 font-bold text-bakery-900">
-                            <div>RM ${(o.totalAmount || 0).toFixed(2)}</div>
+                            <div>RM ${o.totalAmount.toFixed(2)}</div>
                             <div class="text-[9px] text-bakery-500">${o.paymentMethod}</div>
                         </td>
                         <td class="p-3">
-                            <button onclick="viewOrderDetailsAndReceipt('${o.queueNo}')" class="px-2.5 py-1 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg text-[10px] font-bold flex items-center gap-1 shadow-sm">
-                                <i class="fa-solid fa-receipt"></i> Lihat Tiket
-                            </button>
+                            ${(hasReceipt || hasDesignImg) ? `
+                                <button onclick="viewOrderDetailsAndReceipt('${o.queueNo}')" class="px-2.5 py-1 bg-amber-100 hover:bg-amber-200 text-amber-900 rounded-lg text-[10px] font-bold flex items-center gap-1 shadow-sm">
+                                    <i class="fa-solid fa-eye"></i> Lihat
+                                </button>
+                            ` : '<span class="text-gray-400 text-[10px]">-</span>'}
                         </td>
                         <td class="p-3">
                             <select onchange="updateOrderStatus(${originalIndex}, this.value)" class="text-[11px] font-bold p-1 rounded border border-bakery-300 bg-white">
@@ -1938,16 +1836,14 @@
             }).join('');
         }
 
-        /* POPUP LIHAT RESIT & TIKET ORDER SELLER */
+        /* POPUP LIHAT RESIT & DESIGN IMAGE (HIGH Z-INDEX z-[9999]) */
         function viewOrderDetailsAndReceipt(queueNo) {
-            orders = toArray(orders);
             const order = orders.find(o => o.queueNo === queueNo);
             if (!order) return;
 
             const content = document.getElementById('receiptModalContent');
-            const itemsList = toArray(order.items);
             
-            let itemsHtml = itemsList.map((item, idx) => `
+            let itemsHtml = order.items.map((item, idx) => `
                 <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-bakery-50/50'} text-xs text-bakery-900">
                     <td class="p-2.5 font-bold text-left border-b border-bakery-100">
                         ${item.name}
@@ -2029,14 +1925,14 @@
                                 <tfoot>
                                     <tr class="bg-bakery-100/70 font-extrabold text-xs text-bakery-900">
                                         <td colspan="3" class="p-2.5 text-right uppercase">Jumlah Keseluruhan:</td>
-                                        <td class="p-2.5 text-right text-emerald-700 text-sm">RM ${parseFloat(order.totalAmount || 0).toFixed(2)}</td>
+                                        <td class="p-2.5 text-right text-emerald-700 text-sm">RM ${order.totalAmount.toFixed(2)}</td>
                                     </tr>
                                 </tfoot>
                             </table>
                         </div>
                     </div>
 
-                    <!-- Lampiran Resit QR / Transfer -->
+                    <!-- Lampiran Resit / Design -->
                     ${order.receiptImg ? `
                         <div class="space-y-1.5 pt-2">
                             <div class="text-xs font-bold text-bakery-900 flex items-center gap-1.5">
@@ -2047,26 +1943,21 @@
                                 <img src="${order.receiptImg}" class="max-h-64 object-contain rounded-lg shadow-sm">
                             </div>
                         </div>
-                    ` : `
-                        <div class="p-3 bg-amber-50 border border-amber-200 rounded-xl text-center text-xs text-amber-800 font-medium">
-                            <i class="fa-solid fa-info-circle mr-1"></i> Pelanggan memilih kaedah bayaran Tunai (Tiada resit QR).
-                        </div>
-                    `}
+                    ` : ''}
 
-                    <!-- Lampiran Lakaran Custom -->
-                    ${itemsList.some(i => i.customDetails && i.customDetails.designImg) ? `
+                    ${order.items.some(i => i.customDetails && i.customDetails.designImg) ? `
                         <div class="space-y-1.5 pt-2">
                             <div class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
                                 <i class="fa-solid fa-image text-amber-600"></i>
                                 <span>Lakaran Contoh Design Custom Pelanggan:</span>
                             </div>
                             <div class="grid grid-cols-1 gap-2">
-                                ${itemsList.filter(i => i.customDetails && i.customDetails.designImg).map(i => `
+                                ${order.items.filter(i => i.customDetails && i.customDetails.designImg).map(i => `
                                     <div class="p-2 bg-amber-50/60 border border-amber-200 rounded-xl text-center space-y-1">
                                         <div class="text-[11px] font-bold text-amber-900">${i.name}</div>
                                         <img src="${i.customDetails.designImg}" class="max-h-64 mx-auto object-contain rounded-lg shadow-sm">
                                     </div>
-                                `).join('')}
+                                me`).join('')}
                             </div>
                         </div>
                     ` : ''}
@@ -2082,36 +1973,28 @@
         }
 
         function updateOrderStatus(index, status) {
-            orders = toArray(orders);
-            if (orders[index]) {
-                orders[index].status = status;
-                syncToFirebase('bakery_orders', orders);
-                renderAdminDashboard();
-                showToast("Status tempahan dikemaskini!");
-            }
+            orders[index].status = status;
+            localStorage.setItem('bakery_orders', JSON.stringify(orders));
+            renderAdminDashboard();
         }
 
         function deleteSingleOrder(index) {
             openConfirmDialog("Padam Order Ini?", "Adakah anda pasti mahu memadam rekod tempahan ini?", () => {
-                orders = toArray(orders);
                 orders.splice(index, 1);
-                syncToFirebase('bakery_orders', orders);
+                localStorage.setItem('bakery_orders', JSON.stringify(orders));
                 renderAdminDashboard();
-                showToast("Order berjaya dipadam!");
             });
         }
 
         function confirmClearSelectedViewOrders() {
-            orders = toArray(orders);
             if (currentOrderFilter === 'history') {
                 openConfirmDialog(
                     "Padam SEJARAH Order Selesai?",
                     "AMARAN: Ini akan memadam semua rekod Sejarah Order Selesai sahaja. Data order aktif TIDAK akan terjejas.",
                     () => {
                         orders = orders.filter(o => o.status !== 'Completed');
-                        syncToFirebase('bakery_orders', orders);
+                        localStorage.setItem('bakery_orders', JSON.stringify(orders));
                         renderAdminDashboard();
-                        showToast("Sejarah order dipadam!");
                     }
                 );
             } else {
@@ -2120,9 +2003,8 @@
                     "AMARAN: Ini akan memadam semua rekod Order Aktif yang sedang berjalan. Sejarah Order Selesai TIDAK akan terjejas.",
                     () => {
                         orders = orders.filter(o => o.status === 'Completed');
-                        syncToFirebase('bakery_orders', orders);
+                        localStorage.setItem('bakery_orders', JSON.stringify(orders));
                         renderAdminDashboard();
-                        showToast("Order aktif dipadam!");
                     }
                 );
             }
@@ -2130,7 +2012,6 @@
 
         /* TAB 2: PRODUCT MANAGEMENT & CATEGORIES */
         function renderAdminCategoryPills() {
-            categories = toArray(categories);
             const container = document.getElementById('adminCategoryPills');
             const catList = ["All", ...categories];
 
@@ -2158,22 +2039,20 @@
 
         function deleteCategory(cat) {
             openConfirmDialog(`Padam Kategori '${cat}'?`, "Kategori ini akan dipadamkan daripada pilihan kedai.", () => {
-                categories = toArray(categories).filter(c => c !== cat);
-                syncToFirebase('bakery_categories', categories);
+                categories = categories.filter(c => c !== cat);
+                localStorage.setItem('bakery_categories', JSON.stringify(categories));
                 if (currentAdminCategoryFilter === cat) currentAdminCategoryFilter = 'All';
                 if (currentCategory === cat) currentCategory = 'All';
                 renderCategories();
                 renderProducts();
                 renderAdminCategoryPills();
                 renderAdminProductsTable();
-                showToast("Kategori dipadam!");
             });
         }
 
         function renderAdminProductsTable() {
-            products = toArray(products);
             const tableBody = document.getElementById('adminProductsTableBody');
-            const filteredProducts = products.filter(p => p && (currentAdminCategoryFilter === 'All' || p.category === currentAdminCategoryFilter));
+            const filteredProducts = products.filter(p => currentAdminCategoryFilter === 'All' || p.category === currentAdminCategoryFilter);
 
             tableBody.innerHTML = filteredProducts.map(p => `
                 <tr class="hover:bg-bakery-50">
@@ -2182,7 +2061,7 @@
                     </td>
                     <td class="p-3 font-bold text-bakery-900">${p.name}</td>
                     <td class="p-3"><span class="bg-bakery-100 px-2 py-0.5 rounded text-[10px] font-semibold">${p.category}</span></td>
-                    <td class="p-3 font-bold text-emerald-700">RM ${parseFloat(p.price || 0).toFixed(2)}</td>
+                    <td class="p-3 font-bold text-emerald-700">RM ${parseFloat(p.price).toFixed(2)}</td>
                     <td class="p-3 text-bakery-600">RM ${parseFloat(p.costPrice || 0).toFixed(2)}</td>
                     <td class="p-3">
                         ${p.badge ? `<span class="bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded font-bold">${p.badge}</span>` : '-'}
@@ -2199,45 +2078,34 @@
         }
 
         function populateCategoryDropdown(selectedCat = "") {
-            categories = toArray(categories);
             const select = document.getElementById('prodCategorySelect');
             select.innerHTML = categories.map(c => `<option value="${c}" ${c === selectedCat ? 'selected' : ''}>${c}</option>`).join('');
         }
 
         function openProductFormModal(prodId = null) {
-            products = toArray(products);
             document.getElementById('productForm').reset();
             document.getElementById('prodEditId').value = '';
             tempProductImgBase64 = null;
             document.getElementById('prodImgPreviewContainer').classList.add('hidden');
+            populateCategoryDropdown();
 
             if (prodId) {
-                const p = products.find((item, idx) => item && (String(item.id) === String(prodId) || `prod-idx-${idx}` === String(prodId)));
-                
+                const p = products.find(item => item.id === prodId);
                 if (p) {
                     document.getElementById('productFormTitle').textContent = "Edit Jualan Produk";
-                    document.getElementById('prodEditId').value = p.id || prodId;
-                    document.getElementById('prodName').value = p.name || '';
-                    document.getElementById('prodPrice').value = p.price || 0;
-                    document.getElementById('prodCost').value = p.costPrice || (p.price * 0.4) || 0;
-                    
-                    populateCategoryDropdown(p.category || '');
-                    
+                    document.getElementById('prodEditId').value = p.id;
+                    document.getElementById('prodName').value = p.name;
+                    document.getElementById('prodPrice').value = p.price;
+                    document.getElementById('prodCost').value = p.costPrice || (p.price * 0.4);
+                    populateCategoryDropdown(p.category);
                     document.getElementById('prodBadge').value = p.badge || '';
                     document.getElementById('prodDesc').value = p.description || '';
                     document.getElementById('prodAllowCustom').checked = !!p.allowCustom;
-                    
-                    if (p.image) {
-                        tempProductImgBase64 = p.image;
-                        document.getElementById('prodImgPreview').src = p.image;
-                        document.getElementById('prodImgPreviewContainer').classList.remove('hidden');
-                    }
-                } else {
-                    populateCategoryDropdown();
-                    document.getElementById('productFormTitle').textContent = "Tambah Produk Jualan Baru";
+                    tempProductImgBase64 = p.image;
+                    document.getElementById('prodImgPreview').src = p.image;
+                    document.getElementById('prodImgPreviewContainer').classList.remove('hidden');
                 }
             } else {
-                populateCategoryDropdown();
                 document.getElementById('productFormTitle').textContent = "Tambah Produk Jualan Baru";
             }
             document.getElementById('productFormModal').classList.remove('hidden');
@@ -2251,38 +2119,29 @@
             const file = e.target.files[0];
             if (file) {
                 try {
-                    tempProductImgBase64 = await fileToDataURL(file, 400, 0.5);
+                    tempProductImgBase64 = await fileToDataURL(file, 600, 0.7);
                     document.getElementById('prodImgPreview').src = tempProductImgBase64;
                     document.getElementById('prodImgPreviewContainer').classList.remove('hidden');
                 } catch (err) {
-                    showToast("Gagal membaca gambar produk!", true);
+                    alert("Gagal membaca gambar produk!");
                 }
             }
         }
 
         function saveProduct(e) {
             e.preventDefault();
-            products = toArray(products);
             const editId = document.getElementById('prodEditId').value;
             
-            if (!tempProductImgBase64 && editId) {
-                const existing = products.find((p, idx) => p && (String(p.id) === String(editId) || `prod-idx-${idx}` === String(editId)));
-                if (existing) tempProductImgBase64 = existing.image;
-            }
-
             if (!tempProductImgBase64) {
-                showToast("Sila muat naik gambar produk terlebih dahulu!", true);
+                alert("Sila muat naik gambar produk terlebih dahulu!");
                 return;
             }
-
-            const priceVal = parseFloat(document.getElementById('prodPrice').value);
-            const costVal = parseFloat(document.getElementById('prodCost').value);
 
             const newProd = {
                 id: editId || `prod-${Date.now()}`,
                 name: document.getElementById('prodName').value.trim(),
-                price: isNaN(priceVal) ? 0 : priceVal,
-                costPrice: isNaN(costVal) ? 0 : costVal,
+                price: parseFloat(document.getElementById('prodPrice').value),
+                costPrice: parseFloat(document.getElementById('prodCost').value),
                 category: document.getElementById('prodCategorySelect').value,
                 badge: document.getElementById('prodBadge').value.trim(),
                 image: tempProductImgBase64,
@@ -2291,23 +2150,17 @@
             };
 
             if (editId) {
-                const index = products.findIndex((p, idx) => p && (String(p.id) === String(editId) || `prod-idx-${idx}` === String(editId)));
+                const index = products.findIndex(p => p.id === editId);
                 if (index > -1) products[index] = newProd;
-                else products.push(newProd);
             } else {
                 products.push(newProd);
             }
 
-            try {
-                syncToFirebase('bakery_products', products);
-                renderCategories();
-                renderProducts();
-                renderAdminProductsTable();
-                closeProductFormModal();
-                showToast("✅ Jualan berjaya disimpan & disync ke Cloud!");
-            } catch (err) {
-                showToast("❌ Ralat masa simpan: " + err.message, true);
-            }
+            localStorage.setItem('bakery_products', JSON.stringify(products));
+            renderCategories();
+            renderProducts();
+            renderAdminProductsTable();
+            closeProductFormModal();
         }
 
         function editProduct(id) {
@@ -2316,16 +2169,15 @@
 
         function deleteProduct(id) {
             openConfirmDialog("Padam Produk Ini?", "Item jualan ini akan dipadamkan daripada katalog kedai.", () => {
-                products = toArray(products).filter(p => p.id !== id);
-                syncToFirebase('bakery_products', products);
+                products = products.filter(p => p.id !== id);
+                localStorage.setItem('bakery_products', JSON.stringify(products));
                 renderCategories();
                 renderProducts();
                 renderAdminProductsTable();
-                showToast("Produk dipadam!");
             });
         }
 
-        /* TAB 3: SHOP SETTINGS & BRANDING */
+        /* TAB 3: SHOP SETTINGS, BRANDING & FILE UPLOADS */
         function loadSettingsFormValues() {
             document.getElementById('settingShopName').value = settings.shopName || "IDALEECIOS";
             document.getElementById('settingShopTagline').value = settings.shopTagline;
@@ -2338,8 +2190,7 @@
 
             document.getElementById('settingWhatsapp').value = settings.whatsapp;
             document.getElementById('settingMinDays').value = settings.minDaysNotice;
-            document.getElementById('settingIg').value = settings.ig || "https://instagram.com/idaleecios";
-            document.getElementById('settingTiktok').value = settings.tiktok || "https://www.tiktok.com/@idaleecios";
+            document.getElementById('settingIg').value = settings.ig;
             document.getElementById('settingAddress').value = settings.address;
             document.getElementById('settingHours').value = settings.hours;
             document.getElementById('settingAdminUser').value = settings.adminUser;
@@ -2349,14 +2200,14 @@
         async function handleLogoFileUpload(e) {
             const file = e.target.files[0];
             if (file) {
-                settings.logoUrl = await fileToDataURL(file, 400, 0.5);
+                settings.logoUrl = await fileToDataURL(file, 400, 0.7);
             }
         }
 
         async function handleQrFileUpload(e) {
             const file = e.target.files[0];
             if (file) {
-                settings.qrUrl = await fileToDataURL(file, 400, 0.5);
+                settings.qrUrl = await fileToDataURL(file, 600, 0.8);
             }
         }
 
@@ -2376,15 +2227,14 @@
 
             settings.minDaysNotice = parseInt(document.getElementById('settingMinDays').value) || 2;
             settings.ig = document.getElementById('settingIg').value.trim();
-            settings.tiktok = document.getElementById('settingTiktok').value.trim();
             settings.address = document.getElementById('settingAddress').value.trim();
             settings.hours = document.getElementById('settingHours').value.trim();
             settings.adminUser = document.getElementById('settingAdminUser').value.trim();
             settings.adminPass = document.getElementById('settingAdminPass').value.trim();
 
-            syncToFirebase('bakery_settings', settings);
+            localStorage.setItem('bakery_settings', JSON.stringify(settings));
             applyShopSettingsUI();
-            showToast("Tetapan kedai & Pautan Sosial berjaya disync ke Cloud!");
+            alert("Tetapan kedai & branding berjaya dikemaskini di SELURUH laman web!");
         }
     </script>
 </body>
