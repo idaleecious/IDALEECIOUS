@@ -221,16 +221,16 @@
             </div>
 
             <!-- Bottom Copyright & Hidden Seller Logins -->
-            <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-bakery-800/60 flex items-center justify-between text-xs text-bakery-400">
+            <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-bakery-800/60 flex items-center justify-between text-xs text-bakery-400 relative z-[80]">
                 <p>&copy; <span id="currentYear"></span> <span id="footerCopyrightName">IDALEECIOS</span>. Hak Cipta Dipelihara.</p>
                 
                 <!-- Secret Seller Access Icons -->
-                <div class="flex items-center gap-3">
-                    <button type="button" onclick="openAdminModal('orders')" title="Seller Monitor Dashboard" class="opacity-70 hover:opacity-100 hover:scale-125 transition text-base p-1 text-bakery-300 cursor-pointer">
-                        📺
+                <div class="flex items-center gap-3 relative z-[90]">
+                    <button type="button" id="btnFooterMonitor" onclick="openAdminModal('orders')" title="Seller Monitor Dashboard" class="opacity-80 hover:opacity-100 hover:scale-125 transition text-base p-1.5 text-bakery-300 cursor-pointer relative z-[95] select-none">
+                        <span class="pointer-events-none">📺</span>
                     </button>
-                    <button type="button" onclick="openAdminModal('settings')" title="Akses Seller / Admin" class="opacity-65 hover:opacity-100 hover:scale-125 transition text-sm p-1 text-bakery-400 cursor-pointer">
-                        🔒
+                    <button type="button" id="btnFooterAdminLock" onclick="openAdminModal('settings')" title="Akses Seller / Admin" class="opacity-75 hover:opacity-100 hover:scale-125 transition text-sm p-1.5 text-bakery-400 cursor-pointer relative z-[95] select-none">
+                        <span class="pointer-events-none">🔒</span>
                     </button>
                 </div>
             </div>
@@ -523,7 +523,7 @@
         </div>
 
         <!-- SELLER ADMIN LOGIN & DASHBOARD MODAL -->
-        <div id="adminModal" class="fixed inset-0 z-[1000] flex items-center justify-center p-4 bg-black/60 hidden backdrop-blur-sm">
+        <div id="adminModal" class="fixed inset-0 z-[9995] flex items-center justify-center p-4 bg-black/60 hidden backdrop-blur-sm">
             <div class="bg-white rounded-2xl max-w-5xl w-full overflow-hidden shadow-2xl flex flex-col max-h-[92vh]">
                 
                 <!-- Admin Header -->
@@ -1889,14 +1889,39 @@
            SELLER ADMIN DASHBOARD & MONITORING
         ---------------------------------------------------- */
         function openAdminModal(defaultTab = 'orders') {
-            document.getElementById('adminModal').classList.remove('hidden');
-            if (isAdminLoggedIn) {
-                document.getElementById('adminLoginSection').classList.add('hidden');
-                document.getElementById('adminDashboardSection').classList.remove('hidden');
-                switchAdminTab(defaultTab);
-            } else {
-                document.getElementById('adminLoginSection').classList.remove('hidden');
-                document.getElementById('adminDashboardSection').classList.add('hidden');
+            try {
+                // Tutup troli drawer jika sedang terbuka supaya tidak menghalang modal admin
+                if (typeof toggleCartDrawer === 'function') {
+                    const drawer = document.getElementById('cartDrawer');
+                    if (drawer && !drawer.classList.contains('hidden')) {
+                        toggleCartDrawer(false);
+                    }
+                }
+
+                const adminModalEl = document.getElementById('adminModal');
+                if (!adminModalEl) {
+                    showToast("Ralat: Panel Admin tidak dijumpai.", true);
+                    return;
+                }
+
+                adminModalEl.classList.remove('hidden');
+
+                if (isAdminLoggedIn) {
+                    document.getElementById('adminLoginSection')?.classList.add('hidden');
+                    document.getElementById('adminDashboardSection')?.classList.remove('hidden');
+                    switchAdminTab(defaultTab);
+                } else {
+                    document.getElementById('adminLoginSection')?.classList.remove('hidden');
+                    document.getElementById('adminDashboardSection')?.classList.add('hidden');
+                    const loginErr = document.getElementById('loginErrorMsg');
+                    if (loginErr) loginErr.classList.add('hidden');
+                    setTimeout(() => {
+                        document.getElementById('adminUser')?.focus();
+                    }, 50);
+                }
+            } catch (err) {
+                console.error("openAdminModal error:", err);
+                showToast("Ralat membuka panel seller: " + err.message, true);
             }
         }
 
