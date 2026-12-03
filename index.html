@@ -13,7 +13,7 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- Firebase SDK Browser Compat Version (Wajib Ada Untuk Browser) -->
+    <!-- Firebase SDK Browser Compat Version (Wajib Untuk Browser) -->
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
 
@@ -461,7 +461,7 @@
             </div>
         </div>
 
-        <!-- POPUP LIHAT RESIT & PERINCIAN SELLER (INTERAKTIF & CETAK) -->
+        <!-- POPUP LIHAT RESIT & PERINCIAN SELLER -->
         <div id="viewReceiptModal" class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/75 hidden backdrop-blur-sm">
             <div class="bg-white rounded-2xl max-w-xl w-full p-5 sm:p-6 space-y-4 text-center max-h-[92vh] overflow-y-auto shadow-2xl">
                 <div class="flex justify-between items-center border-b pb-3">
@@ -475,7 +475,7 @@
                 </div>
                 
                 <div id="receiptModalContent" class="space-y-4">
-                    <!-- Dynamic image content -->
+                    <!-- Dynamic invoice content -->
                 </div>
 
                 <div class="pt-3 flex justify-end gap-2 border-t">
@@ -937,18 +937,22 @@
         }
         const db = firebase.database();
 
-        // Helper untuk sync terus ke Storan Awan Firebase & LocalStorage
+        // Helper Sync Terus Ke Folder idaleecios Dalam Firebase RTDB
         function syncToFirebase(key, value) {
             localStorage.setItem(key, JSON.stringify(value));
             const firebaseKey = key.replace('bakery_', '');
             db.ref('idaleecios/' + firebaseKey).set(value)
-                .catch(err => console.error("Firebase sync error:", err));
+                .then(() => console.log("✅ Berjaya sync ke Firebase: idaleecios/" + firebaseKey))
+                .catch(err => {
+                    console.error("❌ Ralat Firebase:", err);
+                    alert("Ralat Firebase: " + err.message);
+                });
         }
 
         /* ----------------------------------------------------
-           HELPER FNS: FILE READER TO DATA URL & SANITIZATION
+           HELPER FNS: FILE READER TO DATA URL (AUTO-COMPRESS)
         ---------------------------------------------------- */
-        function fileToDataURL(file, maxWidth = 800, quality = 0.7) {
+        function fileToDataURL(file, maxWidth = 400, quality = 0.5) {
             return new Promise((resolve, reject) => {
                 const reader = new FileReader();
                 reader.onload = function(e) {
@@ -1092,7 +1096,7 @@
             setupHoldToViewPassword('btnShowLoginPass', 'adminPass');
             setupHoldToViewPassword('btnShowSettingPass', 'settingAdminPass');
 
-            // LISTEN TO FIREBASE REALTIME UPDATES FROM OTHER DEVICES
+            // LISTEN TO FIREBASE REALTIME UPDATES LIVE FROM idaleecios NODE
             db.ref('idaleecios').on('value', (snapshot) => {
                 const data = snapshot.val();
                 if (data) {
@@ -1408,7 +1412,7 @@
             const file = e.target.files[0];
             if (file) {
                 try {
-                    tempCustomDesignBase64 = await fileToDataURL(file, 600, 0.7);
+                    tempCustomDesignBase64 = await fileToDataURL(file, 400, 0.5);
                     document.getElementById('customDesignPreviewImg').src = tempCustomDesignBase64;
                     document.getElementById('customDesignPreviewContainer').classList.remove('hidden');
                 } catch (err) {
@@ -1507,7 +1511,7 @@
             const file = e.target.files[0];
             if (file) {
                 try {
-                    tempReceiptBase64 = await fileToDataURL(file, 600, 0.6);
+                    tempReceiptBase64 = await fileToDataURL(file, 400, 0.5);
                     document.getElementById('receiptPreviewImg').src = tempReceiptBase64;
                     document.getElementById('receiptPreviewContainer').classList.remove('hidden');
                 } catch (err) {
@@ -2152,7 +2156,7 @@
             const file = e.target.files[0];
             if (file) {
                 try {
-                    tempProductImgBase64 = await fileToDataURL(file, 600, 0.7);
+                    tempProductImgBase64 = await fileToDataURL(file, 400, 0.5);
                     document.getElementById('prodImgPreview').src = tempProductImgBase64;
                     document.getElementById('prodImgPreviewContainer').classList.remove('hidden');
                 } catch (err) {
@@ -2165,16 +2169,25 @@
             e.preventDefault();
             const editId = document.getElementById('prodEditId').value;
             
+            // Jika edit barang & tak upload gambar baru, guna balik gambar asal
+            if (!tempProductImgBase64 && editId) {
+                const existing = products.find(p => p.id === editId);
+                if (existing) tempProductImgBase64 = existing.image;
+            }
+
             if (!tempProductImgBase64) {
                 alert("Sila muat naik gambar produk terlebih dahulu!");
                 return;
             }
 
+            const priceVal = parseFloat(document.getElementById('prodPrice').value);
+            const costVal = parseFloat(document.getElementById('prodCost').value);
+
             const newProd = {
                 id: editId || `prod-${Date.now()}`,
                 name: document.getElementById('prodName').value.trim(),
-                price: parseFloat(document.getElementById('prodPrice').value),
-                costPrice: parseFloat(document.getElementById('prodCost').value),
+                price: isNaN(priceVal) ? 0 : priceVal,
+                costPrice: isNaN(costVal) ? 0 : costVal,
                 category: document.getElementById('prodCategorySelect').value,
                 badge: document.getElementById('prodBadge').value.trim(),
                 image: tempProductImgBase64,
@@ -2189,11 +2202,16 @@
                 products.push(newProd);
             }
 
-            syncToFirebase('bakery_products', products);
-            renderCategories();
-            renderProducts();
-            renderAdminProductsTable();
-            closeProductFormModal();
+            try {
+                syncToFirebase('bakery_products', products);
+                renderCategories();
+                renderProducts();
+                renderAdminProductsTable();
+                closeProductFormModal();
+                alert("✅ Jualan berjaya disimpan!");
+            } catch (err) {
+                alert("❌ Ralat masa simpan: " + err.message);
+            }
         }
 
         function editProduct(id) {
@@ -2233,14 +2251,14 @@
         async function handleLogoFileUpload(e) {
             const file = e.target.files[0];
             if (file) {
-                settings.logoUrl = await fileToDataURL(file, 400, 0.7);
+                settings.logoUrl = await fileToDataURL(file, 400, 0.5);
             }
         }
 
         async function handleQrFileUpload(e) {
             const file = e.target.files[0];
             if (file) {
-                settings.qrUrl = await fileToDataURL(file, 600, 0.8);
+                settings.qrUrl = await fileToDataURL(file, 400, 0.5);
             }
         }
 
