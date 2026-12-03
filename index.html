@@ -941,7 +941,7 @@
         function syncToFirebase(key, value) {
             localStorage.setItem(key, JSON.stringify(value));
             const firebaseKey = key.replace('bakery_', '');
-            db.ref('bakery_store/' + firebaseKey).set(value)
+            db.ref('idaleecios/' + firebaseKey).set(value)
                 .catch(err => console.error("Firebase sync error:", err));
         }
 
@@ -1093,7 +1093,7 @@
             setupHoldToViewPassword('btnShowSettingPass', 'settingAdminPass');
 
             // LISTEN TO FIREBASE REALTIME UPDATES FROM OTHER DEVICES
-            db.ref('bakery_store').on('value', (snapshot) => {
+            db.ref('idaleecios').on('value', (snapshot) => {
                 const data = snapshot.val();
                 if (data) {
                     if (data.settings) { settings = data.settings; localStorage.setItem('bakery_settings', JSON.stringify(settings)); }
