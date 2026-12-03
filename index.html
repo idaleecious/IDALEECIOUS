@@ -13,6 +13,10 @@
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,800;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
+    <!-- Firebase SDK Browser Compat Version (Wajib Ada Untuk Browser) -->
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+    <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-database-compat.js"></script>
+
     <script>
         tailwind.config = {
             theme: {
@@ -255,7 +259,7 @@
             </div>
         </div>
 
-        <!-- CUSTOM CAKE ORDER MODAL (DENGAN UPLOAD GAMBAR DESIGN) -->
+        <!-- CUSTOM CAKE ORDER MODAL -->
         <div id="customOrderModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 hidden backdrop-blur-sm">
             <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl animate-fade-in">
                 <div class="p-5 bg-gradient-to-r from-bakery-600 to-bakery-700 text-white flex justify-between items-center">
@@ -471,7 +475,7 @@
                 </div>
                 
                 <div id="receiptModalContent" class="space-y-4">
-                    <!-- Dynamic image content (Receipt and/or Custom Design) -->
+                    <!-- Dynamic image content -->
                 </div>
 
                 <div class="pt-3 flex justify-end gap-2 border-t">
@@ -485,7 +489,7 @@
             </div>
         </div>
 
-        <!-- POPUP KATEGORI JUALAN KEDAI (SEPARATE TOP Z-INDEX MODAL z-[9999]) -->
+        <!-- POPUP KATEGORI JUALAN KEDAI -->
         <div id="categoryModal" class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/70 hidden backdrop-blur-sm">
             <div class="bg-white rounded-2xl max-w-md w-full overflow-hidden shadow-2xl border border-bakery-200">
                 <div class="p-4 bg-bakery-800 text-white flex justify-between items-center">
@@ -540,7 +544,6 @@
                             <div class="relative">
                                 <input type="password" id="adminPass" required placeholder="Password" 
                                        class="w-full pl-3.5 pr-10 py-2.5 rounded-xl border border-bakery-300 focus:ring-2 focus:ring-bakery-500 text-sm">
-                                <!-- Press & Hold Eye Button -->
                                 <button type="button" id="btnShowLoginPass"
                                         title="Tekan & Tahan untuk lihat password"
                                         class="absolute right-3 top-3 text-bakery-400 hover:text-bakery-700 cursor-pointer select-none">
@@ -616,7 +619,7 @@
                                 </button>
                             </div>
 
-                            <!-- Filter Bulan & Tahun (Tunjuk Bila View History) -->
+                            <!-- Filter Bulan & Tahun -->
                             <div id="historyMonthFilterContainer" class="hidden flex items-center gap-2">
                                 <label class="text-xs font-bold text-bakery-800">Bulan/Tahun:</label>
                                 <input type="month" id="historyMonthPicker" onchange="renderAdminDashboard()" class="px-2.5 py-1.5 rounded-lg border border-bakery-300 text-xs bg-white font-bold text-bakery-900">
@@ -741,12 +744,11 @@
                                         <input type="text" id="settingShopTagline" required class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs">
                                     </div>
 
-                                    <!-- WhatsApp Phone Number with helper note -->
                                     <div>
                                         <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">No WhatsApp Owner *</label>
                                         <input type="text" id="settingWhatsapp" required placeholder="60123456789" class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs font-bold">
                                         <p class="text-[11px] text-amber-800 font-semibold mt-1">
-                                            ⚠️ Mesti bermula dengan kod negara <strong>60</strong> (Contoh: <strong>60123456789</strong>). Sistem akan menukar nombor 01X secara automatik.
+                                            ⚠️ Mesti bermula dengan kod negara <strong>60</strong> (Contoh: <strong>60123456789</strong>).
                                         </p>
                                     </div>
 
@@ -764,7 +766,6 @@
                                     </div>
                                 </div>
 
-                                <!-- Dynamic Footer Description Edit Field -->
                                 <div>
                                     <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Penerangan / Bio Footer Kedai *</label>
                                     <textarea id="settingFooterDesc" rows="2" required placeholder="Tuliskan ayat penerangan kedai di bahagian footer..." class="w-full px-3 py-2 rounded-xl border border-bakery-300 text-xs"></textarea>
@@ -789,7 +790,7 @@
 
                             <hr class="border-bakery-200">
 
-                            <!-- Admin Credentials Change with Hold Eye Button -->
+                            <!-- Admin Credentials Change -->
                             <div class="space-y-4">
                                 <h4 class="font-bold text-bakery-900 text-sm">
                                     <i class="fa-solid fa-key text-bakery-600 mr-1"></i> Tukar Kelayakan Akses Seller (Login Admin)
@@ -804,7 +805,6 @@
                                         <label class="block text-xs font-bold text-bakery-800 uppercase mb-1">Password Baru</label>
                                         <div class="relative">
                                             <input type="password" id="settingAdminPass" required class="w-full pl-3 pr-9 py-2 rounded-xl border border-bakery-300 text-xs">
-                                            <!-- Press & Hold Eye Button for Setting Pass -->
                                             <button type="button" id="btnShowSettingPass"
                                                     title="Tekan & Tahan untuk lihat password"
                                                     class="absolute right-2.5 top-2 text-bakery-400 hover:text-bakery-700 cursor-pointer select-none">
@@ -827,7 +827,7 @@
             </div>
         </div>
 
-        <!-- ADD / EDIT PRODUCT MODAL FOR SELLER -->
+        <!-- ADD / EDIT PRODUCT MODAL -->
         <div id="productFormModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/60 hidden backdrop-blur-sm">
             <div class="bg-white rounded-2xl max-w-lg w-full overflow-hidden shadow-2xl">
                 <div class="p-4 bg-bakery-800 text-white flex justify-between items-center">
@@ -901,7 +901,7 @@
             </div>
         </div>
 
-        <!-- CONFIRM DIALOG MODAL (For Safe Delete) -->
+        <!-- CONFIRM DIALOG MODAL -->
         <div id="confirmDialogModal" class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-black/70 hidden backdrop-blur-sm">
             <div class="bg-white rounded-2xl max-w-sm w-full p-6 text-center space-y-4 shadow-2xl">
                 <i class="fa-solid fa-triangle-exclamation text-4xl text-rose-500 animate-pulse"></i>
@@ -916,8 +916,35 @@
 
     </div>
 
-    <!-- JAVASCRIPT APPLICATION LOGIC -->
+    <!-- JAVASCRIPT & FIREBASE REALTIME SYNC LOGIC -->
     <script>
+        /* ----------------------------------------------------
+           FIREBASE INITIALIZATION & REALTIME SYNC LOGIC
+        ---------------------------------------------------- */
+        const firebaseConfig = {
+            apiKey: "AIzaSyA90P9xq8X2fuANJqfot9kDIbFrQcZTdbk",
+            authDomain: "idaleecious.firebaseapp.com",
+            databaseURL: "https://idaleecious-default-rtdb.asia-southeast1.firebasedatabase.app",
+            projectId: "idaleecious",
+            storageBucket: "idaleecious.firebasestorage.app",
+            messagingSenderId: "759800418830",
+            appId: "1:759800418830:web:914e360c32bffdcbd1225f",
+            measurementId: "G-SNH5PYMVT7"
+        };
+
+        if (!firebase.apps.length) {
+            firebase.initializeApp(firebaseConfig);
+        }
+        const db = firebase.database();
+
+        // Helper untuk sync terus ke Storan Awan Firebase & LocalStorage
+        function syncToFirebase(key, value) {
+            localStorage.setItem(key, JSON.stringify(value));
+            const firebaseKey = key.replace('bakery_', '');
+            db.ref('bakery_store/' + firebaseKey).set(value)
+                .catch(err => console.error("Firebase sync error:", err));
+        }
+
         /* ----------------------------------------------------
            HELPER FNS: FILE READER TO DATA URL & SANITIZATION
         ---------------------------------------------------- */
@@ -1053,7 +1080,7 @@
         let pendingOrderData = null;
 
         /* ----------------------------------------------------
-           INITIALIZATION & EYE BUTTON SETUP
+           INITIALIZATION & FIREBASE LIVE SYNC LISTENER
         ---------------------------------------------------- */
         window.onload = function() {
             document.getElementById('currentYear').textContent = new Date().getFullYear();
@@ -1064,6 +1091,27 @@
 
             setupHoldToViewPassword('btnShowLoginPass', 'adminPass');
             setupHoldToViewPassword('btnShowSettingPass', 'settingAdminPass');
+
+            // LISTEN TO FIREBASE REALTIME UPDATES FROM OTHER DEVICES
+            db.ref('bakery_store').on('value', (snapshot) => {
+                const data = snapshot.val();
+                if (data) {
+                    if (data.settings) { settings = data.settings; localStorage.setItem('bakery_settings', JSON.stringify(settings)); }
+                    if (data.categories) { categories = data.categories; localStorage.setItem('bakery_categories', JSON.stringify(categories)); }
+                    if (data.products) { products = data.products; localStorage.setItem('bakery_products', JSON.stringify(products)); }
+                    if (data.orders) { orders = data.orders; localStorage.setItem('bakery_orders', JSON.stringify(orders)); }
+
+                    applyShopSettingsUI();
+                    renderCategories();
+                    renderProducts();
+
+                    if (isAdminLoggedIn) {
+                        renderAdminCategoryPills();
+                        renderAdminProductsTable();
+                        renderAdminDashboard();
+                    }
+                }
+            });
         };
 
         function setupHoldToViewPassword(btnId, inputId) {
@@ -1071,14 +1119,8 @@
             const input = document.getElementById(inputId);
             if (!btn || !input) return;
 
-            const showPass = (e) => {
-                e.preventDefault();
-                input.type = 'text';
-            };
-            const hidePass = (e) => {
-                e.preventDefault();
-                input.type = 'password';
-            };
+            const showPass = (e) => { e.preventDefault(); input.type = 'text'; };
+            const hidePass = (e) => { e.preventDefault(); input.type = 'password'; };
 
             btn.addEventListener('mousedown', showPass);
             btn.addEventListener('mouseup', hidePass);
@@ -1474,7 +1516,6 @@
             }
         }
 
-        // STEP 1: FORM SUBMIT -> SHOW WHATSAPP CONFIRMATION MODAL (NOT SAVED YET)
         function handleCheckoutFormSubmit(e) {
             e.preventDefault();
 
@@ -1495,7 +1536,6 @@
             const totalCost = cart.reduce((sum, i) => sum + ((i.costPrice || (i.price * 0.4)) * i.qty), 0);
             const createdTimestamp = new Date().toISOString();
 
-            // Prepare Order Object (Pending confirmation)
             pendingOrderData = {
                 queueNo: queueNo,
                 dateCreated: createdTimestamp,
@@ -1513,7 +1553,6 @@
                 status: 'Pending'
             };
 
-            // Display Summary in Final Confirmation Modal
             const waSummary = document.getElementById('waConfirmSummaryBox');
             waSummary.innerHTML = `
                 <div><strong>No. Giliran Tempahan:</strong> <span class="text-bakery-700 font-extrabold">${queueNo}</span></div>
@@ -1532,19 +1571,16 @@
             document.getElementById('checkoutModal').classList.remove('hidden');
         }
 
-        // STEP 2: USER CLICKS "HANTAR WA" -> SAVE TO STORAGE & OPEN WA DIRECTLY
+        // STEP 2: USER CLICKS "HANTAR WA" -> SAVE TO FIREBASE & LOCALSTORAGE
         function executeFinalWhatsAppOrder() {
             if (!pendingOrderData) return;
 
-            // Increment and persist counter
             queueCounter++;
             localStorage.setItem('bakery_queue_counter', queueCounter.toString());
 
-            // Save order to LocalStorage
             orders.unshift(pendingOrderData);
-            localStorage.setItem('bakery_orders', JSON.stringify(orders));
+            syncToFirebase('bakery_orders', orders);
 
-            // Generate WhatsApp Text
             let waMsg = `*TEMPAHAN KEK BARU - ${pendingOrderData.queueNo}*\n`;
             waMsg += `Kedai: ${settings.shopName}\n`;
             waMsg += `Masa Order: ${formatTimestamp(pendingOrderData.dateCreated)}\n`;
@@ -1577,14 +1613,12 @@
             waMsg += `*JUMLAH KESELURUHAN:* RM ${pendingOrderData.totalAmount.toFixed(2)}\n\n`;
             waMsg += `Terima kasih! Sila semak tempahan saya.`;
 
-            // Reset cart & temporary state
             cart = [];
             saveCart();
             updateCartUI();
             pendingOrderData = null;
             document.getElementById('waConfirmModal').classList.add('hidden');
 
-            // Open WhatsApp
             const cleanPhone = sanitizeMalaysiaPhone(settings.whatsapp);
             const waUrl = `https://wa.me/${cleanPhone}?text=${encodeURIComponent(waMsg)}`;
             window.open(waUrl, '_blank');
@@ -1609,7 +1643,7 @@
         }
 
         /* ----------------------------------------------------
-           POPUP MODAL UNTUK TAMBAH / EDIT KATEGORI (z-[9999])
+           POPUP MODAL UNTUK TAMBAH / EDIT KATEGORI
         ---------------------------------------------------- */
         function openCategoryModal(oldCat = null) {
             document.getElementById('categoryForm').reset();
@@ -1649,8 +1683,8 @@
                 }
             }
 
-            localStorage.setItem('bakery_categories', JSON.stringify(categories));
-            localStorage.setItem('bakery_products', JSON.stringify(products));
+            syncToFirebase('bakery_categories', categories);
+            syncToFirebase('bakery_products', products);
             
             renderCategories();
             renderProducts();
@@ -1719,7 +1753,7 @@
             if (tab === 'settings') loadSettingsFormValues();
         }
 
-        /* TAB 1: ORDER MONITORING & HISTORY WITH MONTH/YEAR FILTER */
+        /* TAB 1: ORDER MONITORING & HISTORY */
         function setOrderFilter(filter) {
             currentOrderFilter = filter;
             document.getElementById('orderFilterActiveBtn').className = filter === 'active' ? "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-bakery-600 text-white shadow-sm" : "px-3.5 py-1.5 rounded-lg text-xs font-bold bg-bakery-100 text-bakery-800";
@@ -1788,7 +1822,6 @@
 
             tableBody.innerHTML = targetOrders.map(o => {
                 const originalIndex = orders.findIndex(item => item.queueNo === o.queueNo);
-                
                 const hasDesignImg = o.items.some(i => i.customDetails && i.customDetails.designImg);
                 const hasReceipt = !!o.receiptImg;
 
@@ -1836,7 +1869,7 @@
             }).join('');
         }
 
-        /* POPUP LIHAT RESIT & DESIGN IMAGE (HIGH Z-INDEX z-[9999]) */
+        /* POPUP LIHAT RESIT & DESIGN IMAGE */
         function viewOrderDetailsAndReceipt(queueNo) {
             const order = orders.find(o => o.queueNo === queueNo);
             if (!order) return;
@@ -1957,7 +1990,7 @@
                                         <div class="text-[11px] font-bold text-amber-900">${i.name}</div>
                                         <img src="${i.customDetails.designImg}" class="max-h-64 mx-auto object-contain rounded-lg shadow-sm">
                                     </div>
-                                me`).join('')}
+                                `).join('')}
                             </div>
                         </div>
                     ` : ''}
@@ -1974,14 +2007,14 @@
 
         function updateOrderStatus(index, status) {
             orders[index].status = status;
-            localStorage.setItem('bakery_orders', JSON.stringify(orders));
+            syncToFirebase('bakery_orders', orders);
             renderAdminDashboard();
         }
 
         function deleteSingleOrder(index) {
             openConfirmDialog("Padam Order Ini?", "Adakah anda pasti mahu memadam rekod tempahan ini?", () => {
                 orders.splice(index, 1);
-                localStorage.setItem('bakery_orders', JSON.stringify(orders));
+                syncToFirebase('bakery_orders', orders);
                 renderAdminDashboard();
             });
         }
@@ -1993,7 +2026,7 @@
                     "AMARAN: Ini akan memadam semua rekod Sejarah Order Selesai sahaja. Data order aktif TIDAK akan terjejas.",
                     () => {
                         orders = orders.filter(o => o.status !== 'Completed');
-                        localStorage.setItem('bakery_orders', JSON.stringify(orders));
+                        syncToFirebase('bakery_orders', orders);
                         renderAdminDashboard();
                     }
                 );
@@ -2003,7 +2036,7 @@
                     "AMARAN: Ini akan memadam semua rekod Order Aktif yang sedang berjalan. Sejarah Order Selesai TIDAK akan terjejas.",
                     () => {
                         orders = orders.filter(o => o.status === 'Completed');
-                        localStorage.setItem('bakery_orders', JSON.stringify(orders));
+                        syncToFirebase('bakery_orders', orders);
                         renderAdminDashboard();
                     }
                 );
@@ -2040,7 +2073,7 @@
         function deleteCategory(cat) {
             openConfirmDialog(`Padam Kategori '${cat}'?`, "Kategori ini akan dipadamkan daripada pilihan kedai.", () => {
                 categories = categories.filter(c => c !== cat);
-                localStorage.setItem('bakery_categories', JSON.stringify(categories));
+                syncToFirebase('bakery_categories', categories);
                 if (currentAdminCategoryFilter === cat) currentAdminCategoryFilter = 'All';
                 if (currentCategory === cat) currentCategory = 'All';
                 renderCategories();
@@ -2156,7 +2189,7 @@
                 products.push(newProd);
             }
 
-            localStorage.setItem('bakery_products', JSON.stringify(products));
+            syncToFirebase('bakery_products', products);
             renderCategories();
             renderProducts();
             renderAdminProductsTable();
@@ -2170,14 +2203,14 @@
         function deleteProduct(id) {
             openConfirmDialog("Padam Produk Ini?", "Item jualan ini akan dipadamkan daripada katalog kedai.", () => {
                 products = products.filter(p => p.id !== id);
-                localStorage.setItem('bakery_products', JSON.stringify(products));
+                syncToFirebase('bakery_products', products);
                 renderCategories();
                 renderProducts();
                 renderAdminProductsTable();
             });
         }
 
-        /* TAB 3: SHOP SETTINGS, BRANDING & FILE UPLOADS */
+        /* TAB 3: SHOP SETTINGS & BRANDING */
         function loadSettingsFormValues() {
             document.getElementById('settingShopName').value = settings.shopName || "IDALEECIOS";
             document.getElementById('settingShopTagline').value = settings.shopTagline;
@@ -2232,9 +2265,9 @@
             settings.adminUser = document.getElementById('settingAdminUser').value.trim();
             settings.adminPass = document.getElementById('settingAdminPass').value.trim();
 
-            localStorage.setItem('bakery_settings', JSON.stringify(settings));
+            syncToFirebase('bakery_settings', settings);
             applyShopSettingsUI();
-            alert("Tetapan kedai & branding berjaya dikemaskini di SELURUH laman web!");
+            alert("Tetapan kedai & branding berjaya dikemaskini di SELURUH laman web dan disync ke Cloud!");
         }
     </script>
 </body>
