@@ -937,6 +937,13 @@
         }
         const db = firebase.database();
 
+        // Helper Tukar Data Firebase ke Array Sah (Kalis Error TypeError: products.filter is not a function)
+        function toArray(val) {
+            if (!val) return [];
+            if (Array.isArray(val)) return val.filter(Boolean);
+            return Object.values(val);
+        }
+
         // Helper Sync Terus Ke Folder idaleecios Dalam Firebase RTDB
         function syncToFirebase(key, value) {
             localStorage.setItem(key, JSON.stringify(value));
@@ -1066,10 +1073,10 @@
 
         // Persistent State
         let settings = JSON.parse(localStorage.getItem('bakery_settings')) || DEFAULT_SETTINGS;
-        let categories = JSON.parse(localStorage.getItem('bakery_categories')) || DEFAULT_CATEGORIES;
-        let products = JSON.parse(localStorage.getItem('bakery_products')) || INITIAL_PRODUCTS;
-        let orders = JSON.parse(localStorage.getItem('bakery_orders')) || [];
-        let cart = JSON.parse(localStorage.getItem('bakery_cart')) || [];
+        let categories = toArray(JSON.parse(localStorage.getItem('bakery_categories')) || DEFAULT_CATEGORIES);
+        let products = toArray(JSON.parse(localStorage.getItem('bakery_products')) || INITIAL_PRODUCTS);
+        let orders = toArray(JSON.parse(localStorage.getItem('bakery_orders')) || []);
+        let cart = toArray(JSON.parse(localStorage.getItem('bakery_cart')) || []);
         let queueCounter = parseInt(localStorage.getItem('bakery_queue_counter')) || 1001;
         
         let currentCategory = "All";
@@ -1100,20 +1107,42 @@
             db.ref('idaleecios').on('value', (snapshot) => {
                 const data = snapshot.val();
                 if (data) {
-                    if (data.settings) { settings = data.settings; localStorage.setItem('bakery_settings', JSON.stringify(settings)); }
-                    if (data.categories) { categories = data.categories; localStorage.setItem('bakery_categories', JSON.stringify(categories)); }
-                    if (data.products) { products = data.products; localStorage.setItem('bakery_products', JSON.stringify(products)); }
-                    if (data.orders) { orders = data.orders; localStorage.setItem('bakery_orders', JSON.stringify(orders)); }
-
-                    applyShopSettingsUI();
-                    renderCategories();
-                    renderProducts();
-
-                    if (isAdminLoggedIn) {
-                        renderAdminCategoryPills();
-                        renderAdminProductsTable();
-                        renderAdminDashboard();
+                    if (data.settings) { 
+                        settings = Object.assign({}, DEFAULT_SETTINGS, data.settings); 
+                        localStorage.setItem('bakery_settings', JSON.stringify(settings)); 
                     }
+                    if (data.categories) { 
+                        categories = toArray(data.categories); 
+                        localStorage.setItem('bakery_categories', JSON.stringify(categories)); 
+                    }
+                    if (data.products) { 
+                        products = toArray(data.products); 
+                        localStorage.setItem('bakery_products', JSON.stringify(products)); 
+                    }
+                    if (data.orders) { 
+                        orders = toArray(data.orders); 
+                        localStorage.setItem('bakery_orders', JSON.stringify(orders)); 
+                    }
+                } else {
+                    // Kalau database kosong, terus muat naik default data ke Firebase
+                    syncToFirebase('bakery_settings', settings);
+                    syncToFirebase('bakery_categories', categories);
+                    syncToFirebase('bakery_products', products);
+                }
+
+                // Paksa convert Array untuk elak sebarang ralat TypeError
+                products = toArray(products);
+                categories = toArray(categories);
+                orders = toArray(orders);
+
+                applyShopSettingsUI();
+                renderCategories();
+                renderProducts();
+
+                if (isAdminLoggedIn) {
+                    renderAdminCategoryPills();
+                    renderAdminProductsTable();
+                    renderAdminDashboard();
                 }
             });
         };
@@ -1170,6 +1199,7 @@
            CATEGORY & PRODUCT RENDER
         ---------------------------------------------------- */
         function renderCategories() {
+            categories = toArray(categories);
             const container = document.getElementById('categoryContainer');
             const catList = ["All", ...categories];
 
@@ -1195,13 +1225,15 @@
         }
 
         function renderProducts() {
+            products = toArray(products);
             const searchQuery = document.getElementById('searchInput').value.toLowerCase().trim();
             const grid = document.getElementById('productsGrid');
             const emptyState = document.getElementById('emptyState');
 
             const filtered = products.filter(p => {
+                if (!p) return false;
                 const matchesCategory = currentCategory === 'All' || p.category === currentCategory;
-                const matchesSearch = p.name.toLowerCase().includes(searchQuery) || p.description.toLowerCase().includes(searchQuery);
+                const matchesSearch = (p.name || '').toLowerCase().includes(searchQuery) || (p.description || '').toLowerCase().includes(searchQuery);
                 return matchesCategory && matchesSearch;
             });
 
@@ -1242,7 +1274,7 @@
                     <div class="p-4 pt-0 flex items-center justify-between mt-3">
                         <div>
                             <span class="text-xs text-bakery-600 font-bold">RM</span>
-                            <span class="text-xl font-extrabold text-bakery-900">${parseFloat(p.price).toFixed(2)}</span>
+                            <span class="text-xl font-extrabold text-bakery-900">${parseFloat(p.price || 0).toFixed(2)}</span>
                         </div>
                         
                         <button onclick="handleAddToCartClick('${p.id}')" 
@@ -1277,6 +1309,7 @@
         }
 
         function handleAddToCartClick(prodId) {
+            products = toArray(products);
             const product = products.find(p => p.id === prodId);
             if (!product) return;
 
@@ -1288,6 +1321,7 @@
         }
 
         function addToCart(product, customDetails = null) {
+            cart = toArray(cart);
             const cartItemId = customDetails ? `${product.id}-custom-${Date.now()}` : product.id;
             const existingIndex = cart.findIndex(item => !item.customDetails && item.id === product.id);
 
@@ -1312,6 +1346,7 @@
         }
 
         function updateCartQty(cartItemId, delta) {
+            cart = toArray(cart);
             const item = cart.find(i => (i.cartItemId || i.id) === cartItemId);
             if (item) {
                 item.qty += delta;
@@ -1324,6 +1359,7 @@
         }
 
         function removeCartItem(cartItemId) {
+            cart = toArray(cart);
             cart = cart.filter(i => (i.cartItemId || i.id) !== cartItemId);
             saveCart();
             updateCartUI();
@@ -1334,6 +1370,7 @@
         }
 
         function updateCartUI() {
+            cart = toArray(cart);
             const totalCount = cart.reduce((sum, item) => sum + item.qty, 0);
             const totalPrice = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
 
@@ -1423,6 +1460,7 @@
 
         function confirmAddCustomProduct(e) {
             e.preventDefault();
+            products = toArray(products);
             const prodId = document.getElementById('customProductId').value;
             const product = products.find(p => p.id === prodId);
             if (!product) return;
@@ -1442,6 +1480,7 @@
            CHECKOUT & WHATSAPP CONFIRMATION FLOW
         ---------------------------------------------------- */
         function proceedToCheckout() {
+            cart = toArray(cart);
             if (cart.length === 0) return;
             toggleCartDrawer(false);
 
@@ -1582,6 +1621,7 @@
             queueCounter++;
             localStorage.setItem('bakery_queue_counter', queueCounter.toString());
 
+            orders = toArray(orders);
             orders.unshift(pendingOrderData);
             syncToFirebase('bakery_orders', orders);
 
@@ -1668,6 +1708,8 @@
 
         function saveCategorySubmit(e) {
             e.preventDefault();
+            categories = toArray(categories);
+            products = toArray(products);
             const oldCat = document.getElementById('categoryOldName').value;
             const newCat = document.getElementById('categoryInputName').value.trim();
 
@@ -1677,7 +1719,7 @@
                 const index = categories.indexOf(oldCat);
                 if (index > -1) {
                     categories[index] = newCat;
-                    products.forEach(p => { if (p.category === oldCat) p.category = newCat; });
+                    products.forEach(p => { if (p && p.category === oldCat) p.category = newCat; });
                     if (currentAdminCategoryFilter === oldCat) currentAdminCategoryFilter = newCat;
                     if (currentCategory === oldCat) currentCategory = newCat;
                 }
@@ -1789,10 +1831,12 @@
         }
 
         function renderAdminDashboard() {
+            orders = toArray(orders);
             const searchQuery = (document.getElementById('adminOrderSearchInput')?.value || '').toLowerCase().trim();
             const selectedMonthVal = document.getElementById('historyMonthPicker')?.value;
 
             const targetOrders = orders.filter(o => {
+                if (!o) return false;
                 const isHistory = o.status === 'Completed';
                 const matchesTab = (currentOrderFilter === 'history') ? isHistory : !isHistory;
                 
@@ -1811,8 +1855,8 @@
             });
 
             const count = targetOrders.length;
-            const totalRevenue = targetOrders.reduce((sum, o) => sum + o.totalAmount, 0);
-            const totalProfit = targetOrders.reduce((sum, o) => sum + o.profit, 0);
+            const totalRevenue = targetOrders.reduce((sum, o) => sum + (o.totalAmount || 0), 0);
+            const totalProfit = targetOrders.reduce((sum, o) => sum + (o.profit || 0), 0);
 
             document.getElementById('statTotalOrders').textContent = count;
             document.getElementById('statTotalRevenue').textContent = `RM ${totalRevenue.toFixed(2)}`;
@@ -1826,7 +1870,8 @@
 
             tableBody.innerHTML = targetOrders.map(o => {
                 const originalIndex = orders.findIndex(item => item.queueNo === o.queueNo);
-                const hasDesignImg = o.items.some(i => i.customDetails && i.customDetails.designImg);
+                const itemsList = toArray(o.items);
+                const hasDesignImg = itemsList.some(i => i.customDetails && i.customDetails.designImg);
                 const hasReceipt = !!o.receiptImg;
 
                 return `
@@ -1843,11 +1888,11 @@
                         </td>
                         <td class="p-3">
                             <div class="space-y-0.5">
-                                ${o.items.map(i => `<div class="text-[11px]">• ${i.qty}x ${i.name}</div>`).join('')}
+                                ${itemsList.map(i => `<div class="text-[11px]">• ${i.qty}x ${i.name}</div>`).join('')}
                             </div>
                         </td>
                         <td class="p-3 font-bold text-bakery-900">
-                            <div>RM ${o.totalAmount.toFixed(2)}</div>
+                            <div>RM ${(o.totalAmount || 0).toFixed(2)}</div>
                             <div class="text-[9px] text-bakery-500">${o.paymentMethod}</div>
                         </td>
                         <td class="p-3">
@@ -1875,12 +1920,14 @@
 
         /* POPUP LIHAT RESIT & DESIGN IMAGE */
         function viewOrderDetailsAndReceipt(queueNo) {
+            orders = toArray(orders);
             const order = orders.find(o => o.queueNo === queueNo);
             if (!order) return;
 
             const content = document.getElementById('receiptModalContent');
+            const itemsList = toArray(order.items);
             
-            let itemsHtml = order.items.map((item, idx) => `
+            let itemsHtml = itemsList.map((item, idx) => `
                 <tr class="${idx % 2 === 0 ? 'bg-white' : 'bg-bakery-50/50'} text-xs text-bakery-900">
                     <td class="p-2.5 font-bold text-left border-b border-bakery-100">
                         ${item.name}
@@ -1962,7 +2009,7 @@
                                 <tfoot>
                                     <tr class="bg-bakery-100/70 font-extrabold text-xs text-bakery-900">
                                         <td colspan="3" class="p-2.5 text-right uppercase">Jumlah Keseluruhan:</td>
-                                        <td class="p-2.5 text-right text-emerald-700 text-sm">RM ${order.totalAmount.toFixed(2)}</td>
+                                        <td class="p-2.5 text-right text-emerald-700 text-sm">RM ${parseFloat(order.totalAmount || 0).toFixed(2)}</td>
                                     </tr>
                                 </tfoot>
                             </table>
@@ -1982,14 +2029,14 @@
                         </div>
                     ` : ''}
 
-                    ${order.items.some(i => i.customDetails && i.customDetails.designImg) ? `
+                    ${itemsList.some(i => i.customDetails && i.customDetails.designImg) ? `
                         <div class="space-y-1.5 pt-2">
                             <div class="text-xs font-bold text-amber-900 flex items-center gap-1.5">
                                 <i class="fa-solid fa-image text-amber-600"></i>
                                 <span>Lakaran Contoh Design Custom Pelanggan:</span>
                             </div>
                             <div class="grid grid-cols-1 gap-2">
-                                ${order.items.filter(i => i.customDetails && i.customDetails.designImg).map(i => `
+                                ${itemsList.filter(i => i.customDetails && i.customDetails.designImg).map(i => `
                                     <div class="p-2 bg-amber-50/60 border border-amber-200 rounded-xl text-center space-y-1">
                                         <div class="text-[11px] font-bold text-amber-900">${i.name}</div>
                                         <img src="${i.customDetails.designImg}" class="max-h-64 mx-auto object-contain rounded-lg shadow-sm">
@@ -2010,13 +2057,17 @@
         }
 
         function updateOrderStatus(index, status) {
-            orders[index].status = status;
-            syncToFirebase('bakery_orders', orders);
-            renderAdminDashboard();
+            orders = toArray(orders);
+            if (orders[index]) {
+                orders[index].status = status;
+                syncToFirebase('bakery_orders', orders);
+                renderAdminDashboard();
+            }
         }
 
         function deleteSingleOrder(index) {
             openConfirmDialog("Padam Order Ini?", "Adakah anda pasti mahu memadam rekod tempahan ini?", () => {
+                orders = toArray(orders);
                 orders.splice(index, 1);
                 syncToFirebase('bakery_orders', orders);
                 renderAdminDashboard();
@@ -2024,6 +2075,7 @@
         }
 
         function confirmClearSelectedViewOrders() {
+            orders = toArray(orders);
             if (currentOrderFilter === 'history') {
                 openConfirmDialog(
                     "Padam SEJARAH Order Selesai?",
@@ -2049,6 +2101,7 @@
 
         /* TAB 2: PRODUCT MANAGEMENT & CATEGORIES */
         function renderAdminCategoryPills() {
+            categories = toArray(categories);
             const container = document.getElementById('adminCategoryPills');
             const catList = ["All", ...categories];
 
@@ -2076,7 +2129,7 @@
 
         function deleteCategory(cat) {
             openConfirmDialog(`Padam Kategori '${cat}'?`, "Kategori ini akan dipadamkan daripada pilihan kedai.", () => {
-                categories = categories.filter(c => c !== cat);
+                categories = toArray(categories).filter(c => c !== cat);
                 syncToFirebase('bakery_categories', categories);
                 if (currentAdminCategoryFilter === cat) currentAdminCategoryFilter = 'All';
                 if (currentCategory === cat) currentCategory = 'All';
@@ -2088,8 +2141,9 @@
         }
 
         function renderAdminProductsTable() {
+            products = toArray(products);
             const tableBody = document.getElementById('adminProductsTableBody');
-            const filteredProducts = products.filter(p => currentAdminCategoryFilter === 'All' || p.category === currentAdminCategoryFilter);
+            const filteredProducts = products.filter(p => p && (currentAdminCategoryFilter === 'All' || p.category === currentAdminCategoryFilter));
 
             tableBody.innerHTML = filteredProducts.map(p => `
                 <tr class="hover:bg-bakery-50">
@@ -2098,7 +2152,7 @@
                     </td>
                     <td class="p-3 font-bold text-bakery-900">${p.name}</td>
                     <td class="p-3"><span class="bg-bakery-100 px-2 py-0.5 rounded text-[10px] font-semibold">${p.category}</span></td>
-                    <td class="p-3 font-bold text-emerald-700">RM ${parseFloat(p.price).toFixed(2)}</td>
+                    <td class="p-3 font-bold text-emerald-700">RM ${parseFloat(p.price || 0).toFixed(2)}</td>
                     <td class="p-3 text-bakery-600">RM ${parseFloat(p.costPrice || 0).toFixed(2)}</td>
                     <td class="p-3">
                         ${p.badge ? `<span class="bg-amber-100 text-amber-800 text-[10px] px-2 py-0.5 rounded font-bold">${p.badge}</span>` : '-'}
@@ -2115,6 +2169,7 @@
         }
 
         function populateCategoryDropdown(selectedCat = "") {
+            categories = toArray(categories);
             const select = document.getElementById('prodCategorySelect');
             select.innerHTML = categories.map(c => `<option value="${c}" ${c === selectedCat ? 'selected' : ''}>${c}</option>`).join('');
         }
@@ -2127,6 +2182,7 @@
             populateCategoryDropdown();
 
             if (prodId) {
+                products = toArray(products);
                 const p = products.find(item => item.id === prodId);
                 if (p) {
                     document.getElementById('productFormTitle').textContent = "Edit Jualan Produk";
@@ -2167,6 +2223,7 @@
 
         function saveProduct(e) {
             e.preventDefault();
+            products = toArray(products);
             const editId = document.getElementById('prodEditId').value;
             
             // Jika edit barang & tak upload gambar baru, guna balik gambar asal
@@ -2198,6 +2255,7 @@
             if (editId) {
                 const index = products.findIndex(p => p.id === editId);
                 if (index > -1) products[index] = newProd;
+                else products.push(newProd);
             } else {
                 products.push(newProd);
             }
@@ -2220,7 +2278,7 @@
 
         function deleteProduct(id) {
             openConfirmDialog("Padam Produk Ini?", "Item jualan ini akan dipadamkan daripada katalog kedai.", () => {
-                products = products.filter(p => p.id !== id);
+                products = toArray(products).filter(p => p.id !== id);
                 syncToFirebase('bakery_products', products);
                 renderCategories();
                 renderProducts();
